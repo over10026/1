@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenScapes | Premium Landscaping & Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1558905619-17254261bc65?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                <span class="text-2xl font-bold tracking-tight">GREEN<span class="text-green-600">SCAPES</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#services" class="hover:text-green-600 transition">Services</a>
+                <a href="#portfolio" class="hover:text-green-600 transition">Portfolio</a>
+                <a href="#testimonials" class="hover:text-green-600 transition">Reviews</a>
+            </div>
+            <a href="#contact" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full font-bold transition shadow-lg">
+                Get a Free Quote
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-gradient h-[80vh] flex items-center text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl">
+                <span class="uppercase tracking-widest text-green-400 font-bold mb-4 block">Voted #1 in Local Landscaping</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">Your Dream Yard, <br>Handcrafted.</h1>
+                <p class="text-xl mb-8 text-gray-200">Professional landscape design, installation, and maintenance for premium residential properties.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="bg-green-600 hover:bg-green-700 text-center px-8 py-4 rounded-lg text-lg font-bold transition">Start Your Project</a>
+                    <a href="#portfolio" class="bg-white/10 backdrop-blur-md border border-white/30 text-center px-8 py-4 rounded-lg text-lg font-bold hover:bg-white/20 transition">View Our Work</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <section class="bg-white py-8 border-b">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-50 grayscale">
+                <div class="flex items-center space-x-2"><i class="fas fa-award text-2xl"></i> <span class="font-bold">Licensed & Insured</span></div>
+                <div class="flex items-center space-x-2"><i class="fas fa-star text-2xl"></i> <span class="font-bold">5-Star Rated</span></div>
+                <div class="flex items-center space-x-2"><i class="fas fa-calendar-check text-2xl"></i> <span class="font-bold">15+ Years Exp.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!
