@@ -25,6 +25,10 @@ class BudgetExceeded(ApiError):
     pass
 
 
+class AccountBlocked(ApiError):
+    """Key invalid/missing or account suspended: stop the whole run, never keep calling."""
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -109,6 +113,8 @@ class ApiClient:
             if resp.status_code == 429:
                 time.sleep(61)
                 continue
+            if resp.status_code in (401, 403):
+                raise AccountBlocked(f"HTTP {resp.status_code} from API — check key/account: {resp.text[:200]}")
             if resp.status_code != 200:
                 raise ApiError(f"{endpoint} HTTP {resp.status_code}: {resp.text[:300]}")
             payload = resp.json()
@@ -118,6 +124,8 @@ class ApiClient:
                 if "rateLimit" in msg or "Too many requests" in msg:
                     time.sleep(61)
                     continue
+                if "access" in errors or "token" in errors or "suspended" in msg.lower():
+                    raise AccountBlocked(f"API account problem — stopping all calls: {msg}")
                 raise ApiError(f"{endpoint} {params}: {msg}")
             t = ttl(payload) if callable(ttl) else ttl
             self._store(endpoint, params, payload, t)

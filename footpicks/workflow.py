@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
 from . import ingest, notes
-from .api import ApiClient, ApiError
+from .api import AccountBlocked, ApiClient, ApiError
 from .config import LEAGUES, Settings, season_for
 from .db import meta_get, meta_set
 from .obsidian import Vault, link, match_note_name
@@ -39,6 +39,8 @@ class Ctx:
     def safe(self, label, fn, *a, **k):
         try:
             return fn(*a, **k)
+        except AccountBlocked:
+            raise
         except ApiError as e:
             self.log(f"! {label}: {e}")
             return None

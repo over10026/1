@@ -299,6 +299,14 @@ def research_fixture(con, cfg: Settings, fx) -> dict:
            "opp_profiles": opp_profiles}
     props = {fx["home_id"]: player_props(con, cfg, fx, fx["home_id"], away, ctx, news_rows),
              fx["away_id"]: player_props(con, cfg, fx, fx["away_id"], home, ctx, news_rows)}
+    for tp in (home, away):
+        with_players = con.execute(
+            """SELECT COUNT(DISTINCT pm.fixture_id) c FROM player_match pm JOIN fixtures f ON f.id=pm.fixture_id
+               WHERE pm.team_id=? AND f.league_key=? AND f.season=? AND f.ts<?""",
+            (tp.team_id, lk, season, before)).fetchone()["c"]
+        if with_players < tp.games:
+            gaps.append(f"{tp.name}: player stats loaded for only {with_players}/{tp.games} matches — "
+                        f"props unreliable/missing until sync completes")
     mm = match_model(home, away, league)
     if mm is None:
         gaps.append("Too few matches for the match-market model (needs 20 league / 4 per team)")

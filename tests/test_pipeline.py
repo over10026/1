@@ -262,3 +262,17 @@ def test_sync_keeps_budget_reserve(env, tmp_path):
     out = ingest.sync(api, con, "championship", 2026, log=lambda *_: None, reserve=5)
     assert api.used_today() == 12 - 5
     assert out["details_pending"] > 0
+
+
+def test_suspended_account_stops_everything(env, tmp_path):
+    from footpicks.api import AccountBlocked
+    from tests.fake_api import FakeResponse
+    cfg = Settings(api_key="k", data_dir=tmp_path / "d5", min_interval=0.0)
+    con = connect(cfg.db_path)
+    fake = FakeApi()
+    fake.get = lambda *a, **k: (fake.calls.append(a), FakeResponse(
+        {"errors": {"access": "Your account is suspended"}, "response": []}))[1]
+    ctx = Ctx(con, cfg, ApiClient(con, cfg, session=fake), "championship", log=lambda *_: None)
+    with pytest.raises(AccountBlocked):
+        research(ctx, DATE)
+    assert len(fake.calls) == 1
