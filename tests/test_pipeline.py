@@ -251,3 +251,14 @@ def test_free_plan_falls_back_to_single_fixture_calls(env):
     assert con.execute("SELECT COUNT(*) c FROM fixtures WHERE details_loaded=1").fetchone()["c"] == finished
     assert len([c for c in fake.calls if "ids" in c[1]]) == 1          # tried once, remembered
     assert len([c for c in fake.calls if "id" in c[1]]) == finished
+
+
+def test_sync_keeps_budget_reserve(env, tmp_path):
+    cfg = Settings(api_key="k", data_dir=tmp_path / "d4", daily_limit=12, min_interval=0.0)
+    con = connect(cfg.db_path)
+    fake = FakeApi()
+    fake.no_ids = True
+    api = ApiClient(con, cfg, session=fake)
+    out = ingest.sync(api, con, "championship", 2026, log=lambda *_: None, reserve=5)
+    assert api.used_today() == 12 - 5
+    assert out["details_pending"] > 0

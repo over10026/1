@@ -140,13 +140,17 @@ def _store_items(con, items) -> int:
     return len(items)
 
 
-def pull_details(api: ApiClient, con, fixture_ids: list[int], refresh=False, ttl=None) -> int:
+def pull_details(api: ApiClient, con, fixture_ids: list[int], refresh=False, ttl=None, reserve: int = 0) -> int:
     """Full match details. Uses `ids=` (20 per call) where the plan allows it; the free plan rejects
-    `ids`, so it falls back to one call per fixture (`id=`) and remembers that."""
+    `ids`, so it falls back to one call per fixture (`id=`) and remembers that.
+    Stops (without error) when only `reserve` calls are left today."""
     from .db import meta_set
     ttl = ttl if ttl is not None else _fixtures_ttl
     n, todo = 0, list(fixture_ids)
-    while todo and _ids_supported(con):
+    def budget_ok():
+        return api.cfg.daily_limit - api.used_today() > reserve
+
+    while todo and _ids_supported(con) and budget_ok():
         chunk = todo[:20]
         try:
             payload = api.get("fixtures", {"ids": "-".join(map(str, chunk))}, ttl=ttl, refresh=refresh)
@@ -158,6 +162,8 @@ def pull_details(api: ApiClient, con, fixture_ids: list[int], refresh=False, ttl
         n += _store_items(con, payload["response"])
         todo = todo[20:]
     for fid in todo:
+        if not api.cached("fixtures", {"id": fid}) and not budget_ok():
+            break
         n += _store_items(con, api.get("fixtures", {"id": fid}, ttl=ttl, refresh=refresh)["response"])
     return n
 
@@ -179,7 +185,7 @@ def missing_details(con, league_key: str, seasons: list[int], before_ts: int | N
 
 
 def sync(api: ApiClient, con, league_key: str, season: int, include_previous=True, log=print,
-         before_ts: int | None = None) -> dict:
+         before_ts: int | None = None, reserve: int = 0) -> dict:
     """Bring the local DB up to date: fixture lists + details of finished matches (before `before_ts`).
     If the daily budget runs out part-way, what was fetched is kept; re-run to continue."""
     seasons = [season - 1, season] if include_previous else [season]
@@ -190,7 +196,11 @@ def sync(api: ApiClient, con, league_key: str, season: int, include_previous=Tru
     per = 20 if _ids_supported(con) else 1
     log(f"  {len(todo)} finished fixtures need details (~{(len(todo) + per - 1) // per} API calls; "
         f"{api.cfg.daily_limit - api.used_today()} left today)")
-    out["details_loaded"] = pull_details(api, con, todo)
+    out["details_loaded"] = pull_details(api, con, todo, reserve=reserve)
+    left = len(todo) - out["details_loaded"]
+    if left:
+        log(f"  ! {left} fixtures still need details (budget reserve {reserve} kept) — re-run tomorrow to continue")
+    out["details_pending"] = left
     return out
 
 

@@ -50,7 +50,10 @@ def research(ctx: Ctx, d: str) -> list[dict]:
     if ctx.online():
         ctx.log(f"Syncing {LEAGUES[ctx.league]['name']} {season - 1}-{season}…")
         end_ts = int(datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp())
-        ctx.safe("sync", ingest.sync, ctx.api, ctx.con, ctx.league, season, log=ctx.log, before_ts=end_ts)
+        n_today = ctx.con.execute("SELECT COUNT(*) c FROM fixtures WHERE league_key=? AND substr(date_utc,1,10)=?",
+                                  (ctx.league, d)).fetchone()["c"] or 12
+        ctx.safe("sync", ingest.sync, ctx.api, ctx.con, ctx.league, season, log=ctx.log, before_ts=end_ts,
+                 reserve=2 * n_today + 2)
     else:
         ctx.log("! No API key — using cached data only.")
     fixtures = ctx.fixtures_on(d)
