@@ -49,7 +49,8 @@ def research(ctx: Ctx, d: str) -> list[dict]:
     season = season_for(date.fromisoformat(d))
     if ctx.online():
         ctx.log(f"Syncing {LEAGUES[ctx.league]['name']} {season - 1}-{season}…")
-        ctx.safe("sync", ingest.sync, ctx.api, ctx.con, ctx.league, season, log=ctx.log)
+        end_ts = int(datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp())
+        ctx.safe("sync", ingest.sync, ctx.api, ctx.con, ctx.league, season, log=ctx.log, before_ts=end_ts)
     else:
         ctx.log("! No API key — using cached data only.")
     fixtures = ctx.fixtures_on(d)

@@ -25,6 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("test", help="Check API key, connection, quota and cache")
     s = sub.add_parser("sync", help="Pull season fixtures + details of finished matches into SQLite")
     s.add_argument("--season", type=int)
+    s.add_argument("--until", type=_date, help="only load matches before this date")
     for name, h in (("research", "Research all fixtures on a date and write match notes"),
                     ("picks", "Produce picks (or NO BET) from the research"),
                     ("lineups", "Re-check confirmed lineups; update or cancel picks"),
@@ -111,7 +112,9 @@ def _run(args, cfg, con, api, ctx):
         return 0
     if args.cmd == "sync":
         season = args.season or season_for(date.today())
-        print(ingest.sync(api, con, args.league, season))
+        from datetime import datetime, timezone
+        until = int(datetime.fromisoformat(args.until).replace(tzinfo=timezone.utc).timestamp()) if args.until else None
+        print(ingest.sync(api, con, args.league, season, before_ts=until))
         return 0
     if args.cmd == "research":
         research(ctx, args.date)

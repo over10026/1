@@ -157,6 +157,11 @@ class FakeApi:
             return FakeResponse({"errors": [], "response": [{"seasons": [{"year": 2026, "coverage": {
                 "fixtures": {"statistics_players": True, "statistics_fixtures": True, "lineups": True},
                 "injuries": True, "odds": True}}]}]})
+        if ep == "fixtures" and "ids" in params and getattr(self, "no_ids", False):
+            return FakeResponse({"errors": {"plan": "Free plans do not have access to the Ids parameter."},
+                                 "response": []})
+        if ep == "fixtures" and "id" in params:
+            return FakeResponse({"errors": [], "response": [self._full(self.fixtures[int(params["id"])])]})
         if ep == "fixtures" and "ids" in params:
             ids = [int(x) for x in str(params["ids"]).split("-")]
             assert len(ids) <= 20

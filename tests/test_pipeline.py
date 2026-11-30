@@ -241,3 +241,13 @@ def test_bookmaker_coverage_reports_unmapped(env):
     rep = odds.pull_api_odds(api, con, _first_target(env), refresh=True)
     assert "bet365" in rep["user_bookmakers"] and "paddypower" not in rep["user_bookmakers"]
     assert "Player Fouls Committed" in rep["unmapped_bets"]
+
+
+def test_free_plan_falls_back_to_single_fixture_calls(env):
+    con, fake, api = env["con"], env["fake"], env["api"]
+    fake.no_ids = True
+    ingest.sync(api, con, "championship", 2026, log=lambda *_: None)
+    finished = sum(1 for f in fake.fixtures.values() if f["status"] == "FT")
+    assert con.execute("SELECT COUNT(*) c FROM fixtures WHERE details_loaded=1").fetchone()["c"] == finished
+    assert len([c for c in fake.calls if "ids" in c[1]]) == 1          # tried once, remembered
+    assert len([c for c in fake.calls if "id" in c[1]]) == finished

@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timezone
 
-from .api import ApiClient
+from .api import ApiClient, ApiError
 from .config import LEAGUES
 
 FINISHED = {"FT", "AET", "PEN", "AWD", "WO"}
@@ -127,17 +127,38 @@ def pull_season(api: ApiClient, con, league_key: str, season: int, refresh=False
     return len(payload["response"])
 
 
+def _ids_supported(con) -> bool:
+    from .db import meta_get
+    return meta_get(con, "ids_param") != "unsupported"
+
+
+def _store_items(con, items) -> int:
+    for item in items:
+        upsert_fixture(con, _league_key_for(item["league"]["id"]), item)
+        store_details(con, item)
+    con.commit()
+    return len(items)
+
+
 def pull_details(api: ApiClient, con, fixture_ids: list[int], refresh=False, ttl=None) -> int:
-    n = 0
-    for i in range(0, len(fixture_ids), 20):
-        chunk = fixture_ids[i:i + 20]
-        payload = api.get("fixtures", {"ids": "-".join(map(str, chunk))},
-                          ttl=ttl if ttl is not None else _fixtures_ttl, refresh=refresh)
-        for item in payload["response"]:
-            upsert_fixture(con, _league_key_for(item["league"]["id"]), item)
-            store_details(con, item)
-            n += 1
-        con.commit()
+    """Full match details. Uses `ids=` (20 per call) where the plan allows it; the free plan rejects
+    `ids`, so it falls back to one call per fixture (`id=`) and remembers that."""
+    from .db import meta_set
+    ttl = ttl if ttl is not None else _fixtures_ttl
+    n, todo = 0, list(fixture_ids)
+    while todo and _ids_supported(con):
+        chunk = todo[:20]
+        try:
+            payload = api.get("fixtures", {"ids": "-".join(map(str, chunk))}, ttl=ttl, refresh=refresh)
+        except ApiError as e:
+            if "Ids parameter" in str(e):
+                meta_set(con, "ids_param", "unsupported")
+                break
+            raise
+        n += _store_items(con, payload["response"])
+        todo = todo[20:]
+    for fid in todo:
+        n += _store_items(con, api.get("fixtures", {"id": fid}, ttl=ttl, refresh=refresh)["response"])
     return n
 
 
@@ -145,23 +166,30 @@ def _league_key_for(league_id: int) -> str:
     return next((k for k, v in LEAGUES.items() if v["id"] == league_id), str(league_id))
 
 
-def missing_details(con, league_key: str, seasons: list[int]) -> list[int]:
-    q = ",".join("?" * len(seasons))
-    rows = con.execute(
-        f"SELECT id FROM fixtures WHERE league_key=? AND season IN ({q}) AND details_loaded=0 "
-        f"AND status IN ({','.join('?' * len(FINISHED))}) ORDER BY ts",
-        (league_key, *seasons, *FINISHED)).fetchall()
-    return [r["id"] for r in rows]
+def missing_details(con, league_key: str, seasons: list[int], before_ts: int | None = None) -> list[int]:
+    """Finished fixtures without details; the latest season first (most useful if the budget runs out)."""
+    out = []
+    for s in sorted(seasons, reverse=True):
+        rows = con.execute(
+            f"SELECT id FROM fixtures WHERE league_key=? AND season=? AND details_loaded=0 AND ts<? "
+            f"AND status IN ({','.join('?' * len(FINISHED))}) ORDER BY ts",
+            (league_key, s, before_ts or 2**62, *FINISHED)).fetchall()
+        out += [r["id"] for r in rows]
+    return out
 
 
-def sync(api: ApiClient, con, league_key: str, season: int, include_previous=True, log=print) -> dict:
-    """Bring the local DB up to date for a league: fixtures list + details of every finished match."""
+def sync(api: ApiClient, con, league_key: str, season: int, include_previous=True, log=print,
+         before_ts: int | None = None) -> dict:
+    """Bring the local DB up to date: fixture lists + details of finished matches (before `before_ts`).
+    If the daily budget runs out part-way, what was fetched is kept; re-run to continue."""
     seasons = [season - 1, season] if include_previous else [season]
     out = {}
     for s in seasons:
         out[f"fixtures_{s}"] = pull_season(api, con, league_key, s)
-    todo = missing_details(con, league_key, seasons)
-    log(f"  {len(todo)} finished fixtures need details ({(len(todo) + 19) // 20} API calls)")
+    todo = missing_details(con, league_key, seasons, before_ts)
+    per = 20 if _ids_supported(con) else 1
+    log(f"  {len(todo)} finished fixtures need details (~{(len(todo) + per - 1) // per} API calls; "
+        f"{api.cfg.daily_limit - api.used_today()} left today)")
     out["details_loaded"] = pull_details(api, con, todo)
     return out
 
