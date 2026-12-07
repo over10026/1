@@ -137,6 +137,17 @@ def crack():
     return norm(x, 0.95)
 
 
+def tear():
+    """Quick paper flip: a few band-passed noise flutters plus a soft swish."""
+    d = 0.35
+    x = np.zeros(int(d * SR))
+    for i, s0 in enumerate([0, 0.035, 0.075, 0.12]):
+        n = int(0.05 * SR); a = int(s0 * SR)
+        x[a:a + n] += bp(noise(n / SR), 1800, 7000) * env_ad(n, 0.001, 0.02) * (1 - 0.18 * i)
+    sw = bp(noise(d), 600, 3500) * np.sin(np.pi * np.linspace(0, 1, len(x))) ** 2
+    return norm(x + 0.5 * sw, 0.6)
+
+
 def down():
     d = 1.0
     x = sweep(620, 110, d) * env_ad(int(d * SR), 0.02, 0.5)
@@ -172,7 +183,7 @@ def bed(d, kind, fade_in=0.15, fade_out=0.4):
 
 
 GAIN = {"whoosh": 0.42, "pop": 0.4, "tick": 0.32, "click": 0.55, "zip": 0.5, "impact": 0.6, "wobble": 0.4, "riser": 0.35,
-        "count": 0.35, "crack": 0.65, "down": 0.45, "rain": 0.4, "fire": 0.45, "rumble": 0.45}
+        "count": 0.35, "crack": 0.65, "down": 0.45, "tear": 0.45, "rain": 0.4, "fire": 0.45, "rumble": 0.45}
 
 
 def make_sfx(c):
@@ -188,6 +199,7 @@ def make_sfx(c):
     if k == "count": return count(c["dur"])
     if k == "crack": return crack()
     if k == "down": return down()
+    if k == "tear": return tear()
     if k in ("rain", "fire", "rumble"):
         return bed(c["dur"], k, fade_in=c.get("fadeIn", 0.15), fade_out=0.08 if k == "rain" and c["t"] == 0 else 0.5)
     raise ValueError(k)

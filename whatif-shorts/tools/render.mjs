@@ -5,6 +5,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import http from 'node:http';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -13,7 +14,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const epDir = path.resolve(args[0] || 'episodes/amazon-no-rain');
 const ep = path.basename(epDir);
 const FPS = Number(opt('--fps', 30));
-const WORKERS = Number(opt('--workers', 3));
+const WORKERS = Number(opt('--workers', 4));
 const outDir = path.join(ROOT, 'out');
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -21,7 +22,22 @@ const data = {
   script: JSON.parse(fs.readFileSync(path.join(epDir, 'script.json'), 'utf8')),
   timings: JSON.parse(fs.readFileSync(path.join(epDir, 'timings.json'), 'utf8')),
 };
-const url = pathToFileURL(path.join(ROOT, 'engine/index.html')).href + `?ep=${encodeURIComponent(ep)}`;
+// 3D episodes (shots.js) use ES modules, which need http://; 2D episodes load from file://
+const is3d = fs.existsSync(path.join(epDir, 'shots.js'));
+const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json' };
+let server = null, url;
+if (is3d) {
+  server = http.createServer((req, res) => {
+    const f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
+    fs.createReadStream(f).pipe(res);
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  url = `http://127.0.0.1:${server.address().port}/engine3d/index.html?ep=${encodeURIComponent(ep)}`;
+} else {
+  url = pathToFileURL(path.join(ROOT, 'engine/index.html')).href + `?ep=${encodeURIComponent(ep)}`;
+}
 
 async function openPage(browser) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -30,6 +46,7 @@ async function openPage(browser) {
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   await page.addInitScript(d => { window.__DATA = d; }, data);
   await page.goto(url);
+  await page.waitForFunction(() => window.ready, null, { timeout: 60000 });
   await page.evaluate(() => window.ready);
   if (errors.length) throw new Error('page errors:\n' + errors.join('\n'));
   page.__errors = errors;
@@ -51,6 +68,7 @@ try {
     }
     if (page.__errors.length) throw new Error(page.__errors.join('\n'));
     console.log(`stills -> ${dir}`);
+    await browser.close(); if (server) server.close();
     process.exit(0);
   }
 
@@ -84,4 +102,5 @@ try {
   console.log(`video: ${silent} (${N} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
 } finally {
   await browser.close();
+  if (server) server.close();
 }

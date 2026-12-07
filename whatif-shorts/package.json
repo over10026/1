@@ -2,6 +2,11 @@
   "name": "whatif-shorts",
   "private": true,
   "type": "module",
-  "scripts": { "render": "node tools/render.mjs" },
-  "dependencies": { "playwright": "^1.63.0" }
+  "scripts": {
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.63.0",
+    "three": "^0.170.0"
+  }
 }
