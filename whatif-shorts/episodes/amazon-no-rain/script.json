@@ -1,0 +1,29 @@
+{
+  "title": "What if the Amazon never got rain again?",
+  "voice": {
+    "elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+    "elevenlabs_voice_name": "Brian (premade)",
+    "elevenlabs_model": "eleven_v4",
+    "scratch_voice": "am_michael",
+    "scratch_speed": 1.12
+  },
+  "beats": [
+    { "id": "hook",   "label": "",          "text": "What if the Amazon rainforest never got another drop of rain?" },
+    { "id": "day1",   "label": "DAY 1",     "text": "Day one: nothing happens. The forest is a giant sponge, living off its savings." },
+    { "id": "week2",  "label": "WEEK 2",    "text": "Week two: the trees panic. A big tree sweats out hundreds of liters a day, so they slam their leaf pores shut." },
+    { "id": "month3", "label": "MONTH 3",   "text": "Month three: the rivers shrink. In a real 2023 drought, one lake hit 39 degrees Celsius, and over a hundred river dolphins died.",
+      "say": "Month three: the rivers shrink. In a real twenty twenty-three drought, one lake hit thirty-nine degrees Celsius, and over a hundred river dolphins died." },
+    { "id": "month6", "label": "MONTH 6",   "text": "Month six: a forest too wet to burn... starts burning." },
+    { "id": "year1",  "label": "YEAR 1",    "text": "Year one: the point of no return. The Amazon makes up to half its own rain, so even if the clouds came back, a dying forest couldn't restart the cycle." },
+    { "id": "year5",  "label": "YEAR 5",    "text": "Year five: the rivers in the sky vanish. This forest used to pump 20 billion tons of water into the air every day. More than the Amazon River itself. That rain watered farms and cities across South America.",
+      "say": "Year five: the rivers in the sky vanish. This forest used to pump twenty billion tons of water into the air every day. More than the Amazon River itself. That rain watered farms and cities across South America." },
+    { "id": "year30", "label": "YEAR 30",   "text": "Year thirty: the rainforest becomes a savanna, and billions of tons of carbon go up in smoke, heating the whole planet." },
+    { "id": "outro",  "label": "",          "text": "The Amazon doesn't just get rain. It makes it. Follow for more what-ifs." }
+  ],
+  "sources": [
+    "Lake Tefé 2023: water reached ~39°C; 100+ river dolphins died (NPR, Oct 3 2023; Smithsonian)",
+    "Large Amazon tree transpires ~300 L/day (Nobre via Amazon Watch; National Geographic)",
+    "Amazon evapotranspiration ~20 billion t/day vs ~17 billion t/day river discharge (Nobre, TED Ideas)",
+    "Up to ~50% of Amazon rainfall is recycled from the forest itself (Discover Wildlife / flying-rivers research)"
+  ]
+}

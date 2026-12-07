@@ -1,0 +1,10 @@
+models/
+out/frames/
+*.tmp24k.wav
+node_modules/
+__pycache__/
+out/stills/
+out/*_video.mp4
+out/*_part*.mp4
+episodes/*/mix.wav
+episodes/*/mix_pre.wav
