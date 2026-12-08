@@ -7,7 +7,7 @@
 Grow a TikTok channel of animated "What if…?" science shorts: low-poly 3D sets, flat 2D cartoon people, a recurring capybara mascot, AI narration. Cadence: start at 1 a day, go to 2 a day once quality holds.
 
 ## Now
-- **Topical batch:** [[05 Geminids asteroid]] (v1.1, **post by 12 Dec**) and [[06 Blind 60 seconds]] (v1) rendered, captions in each `caption.txt`. Ep 01 posted (~400 views, 16 likes in ~1 h); 02–04 delivered.
+- **Topical batch:** [[05 Geminids asteroid]] (v1.1, **post by 12 Dec**) and [[06 Blind 60 seconds]] (v1) rendered and delivered, captions in each `caption.txt`. Ep 01 posted (~400 views, 16 likes in ~1 h); 02–04 delivered.
 - **Daily trends scan** runs as a scheduled task (06:43 UTC, first run 9 Dec) → `vault/Trends/`. See [[Trends]].
 - **Blender verdict:** don't render in Blender (5–20 h a video here); upgrade three.js post-FX instead. See [[Style and Blender]].
 - Engine additions: `space.js`, `places.js`, toon mask/scrub/shades, `EP.post` desaturation. See [[Pipeline]].
