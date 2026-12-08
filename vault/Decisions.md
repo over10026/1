@@ -1,6 +1,15 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-08 · Ep 01 posted: ~400 views, 16 likes in ~1 h. User feedback: voice flow, SFX and visuals need work → this round fixes all three and makes 2 episodes to compare (friction = myth-flip countdown like ep 01; trench = descent with a depth counter).
+- 2026-12-08 · Voice flow: trim silence per beat and join with 0.3 s gaps (was ~1 s), Kokoro sentence pause 0.2 s, clause 0.07 s. Bigger pauses only where a beat sets `pause`.
+- 2026-12-08 · Audio rebuilt: stereo panned SFX with room reverb, voice EQ/de-ess/compression, procedural music that follows the story (levels 0–3, drops to silence before reveals), all ducked under the voice.
+- 2026-12-08 · Look: punch-in on every cut and light film grain for all episodes. 2D close-ups (hands, knots, screws, fingertips) go on white cards.
+- 2026-12-08 · Friction ep: the counter hides during close-up vignettes; the car shows its own 5 s (SPEED 50 km/h, DISTANCE 0 → 69 m) so numbers never contradict. "Every fault slips at once" is labelled our extrapolation in the caption.
+- 2026-12-08 · Trench ep: no depth gates/rings (clutter); widths in the Everest cutaway are labelled not to scale.
+- 2026-12-08 · Episode 02 is "all the ice melted tonight" (Backlog #14): one night on one clock (midnight → sunrise) with a SEA LEVEL counter. It uses source numbers (0.32 + 7.42 + 58 ≈ 66 m), not USGS's rounder 70 m, so the counter matches the chips.
+- 2026-12-08 · Town water stops just over the roofs (the real +66 m would hide the set). Labelled NOT TO SCALE; the counter carries the real number.
+- 2026-12-08 · Globe shots under the HUD use a smaller, lower globe (top edge below y 800). Place labels sit off the patch they point at.
 - 2026-12-08 · Voice locked: Kokoro `bm_fable` (en-gb, speed 1.05) for all episodes. The user compared it with Chatterbox (default voice and Fable clone) and preferred Fable. It is also free, fast and Apache-2.0.
 - 2026-12-08 · Gravity counter runs in slow motion (shown ~4× slower, labelled on screen). It hits 0.00 on the word "247" so the readout matches the narration, then holds until "gravity comes back".
 - 2026-12-08 · Planet swell and the crust are drawn exaggerated, labelled "NOT TO SCALE". Real numbers come from the readouts and chips only.

@@ -125,7 +125,7 @@ const ARM = {
   pour: [[235, -600], [330, -760]],
 };
 function arm(side, pose, t) {
-  const p = ARM[pose] || ARM.down;
+  const p = Array.isArray(pose) ? pose : (ARM[pose] || ARM.down); // or custom [[elbowX, elbowY], [handX, handY]]
   let [e, h] = [p[0].slice(), p[1].slice()];
   if (pose === 'wave') h[0] += Math.sin(t * 14) * 40;
   if (pose === 'shrug') h[1] += Math.sin(t * 6) * 8;
@@ -206,6 +206,7 @@ export function person(x, y, h, spec, pose = {}, t = 0) {
   torso(spec.top || {});
   const arms = Array.isArray(pose.arms) ? pose.arms : [pose.arms || 'down', pose.arms || 'down'];
   const hands = [arm(-1, arms[0], t), arm(1, arms[1], t)];
+  if (pose.prop) { ctx.save(); pose.prop(ctx); ctx.restore(); } // held object, drawn between body and hands (local units)
   // head
   ctx.save();
   ctx.translate(0, -600); ctx.rotate(pose.tilt || 0); ctx.translate(0, 600);

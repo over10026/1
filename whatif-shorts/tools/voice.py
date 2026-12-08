@@ -206,6 +206,17 @@ def timings_from_transcript(words_json, beats):
     return out
 
 
+def trim_silence(a, thresh=0.012, keep=0.03):
+    """Cut leading/trailing silence, keeping a few ms so consonants aren't clipped."""
+    hop = int(SR * 0.005)
+    env = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, max(1, len(a) - hop), hop)])
+    loud = np.nonzero(env > thresh)[0]
+    if not len(loud):
+        return a
+    i0 = max(0, loud[0] * hop - int(keep * SR)); i1 = min(len(a), (loud[-1] + 1) * hop + int(keep * 2 * SR))
+    return a[i0:i1]
+
+
 def write_timings(ep, beats, words, duration, audio_name, end_pad=1.0):
     res = []
     for i, (b, ws) in enumerate(zip(beats, words)):
@@ -223,14 +234,18 @@ def cmd_scratch(ep, spec):
     from kokoro_onnx import Kokoro
     v = spec.get("voice", {})
     k = Kokoro(str(MODELS / "kokoro-v1.0.int8.onnx"), str(MODELS / "voices-v1.0.bin"))
-    gap = np.zeros(int(SR * 0.28), dtype=np.float32)
+    # Flow: each beat is trimmed to its speech and joined with a short, even gap (per-beat "pause" overrides it).
+    # Untrimmed beats left ~0.9-1.0 s of dead air at every join, which made the read sound choppy.
+    beat_gap = v.get("beat_gap", 0.3)
     parts, words, t = [], [], 0.0
     for b in spec["beats"]:
         audio, sr = k.create(b.get("say", b["text"]), voice=v.get("scratch_voice", "af_heart"),
-                             speed=v.get("scratch_speed", 1.1), lang=v.get("scratch_lang", "en-us"))
+                             speed=v.get("scratch_speed", 1.1), lang=v.get("scratch_lang", "en-us"),
+                             sentence_pause=v.get("sentence_pause", 0.2), clause_pause=v.get("clause_pause", 0.07))
         if sr != SR:
             raise SystemExit(f"unexpected sample rate {sr}")
-        audio = audio.astype(np.float32)
+        audio = trim_silence(audio.astype(np.float32))
+        gap = np.zeros(int(SR * b.get("pause", beat_gap)), dtype=np.float32)
         words += timings_from_audio(audio, [b], offset=t)
         parts += [audio, gap]
         t += (len(audio) + len(gap)) / SR

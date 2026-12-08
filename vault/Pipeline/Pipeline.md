@@ -10,16 +10,28 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 ## Engine (`whatif-shorts/engine3d/`)
 - `core3d.js`: renderer, camera (`cam: {from,to,look,lookTo,fov,ease,handheld}`, a function, or `camPath(points, looks)`), shots keyed to words via `wt(beat, word)`, captions (`captionStyle:'line'` = house one-liner; `captionsOff(t)`), `hud(t, shot)` hook, cue export.
 - `kit.js`: scene parts (sky, forest, rain, clouds, fire, smoke, vapour, streams) and the capybara mascot `capybara()` → `{group, update(t,{mood,float})}`.
-- `sets.js`: reusable sets `globeSet()` (swell, cracks, quakes, rings from a lon/lat, face), `townSquareSet()` (myth float, cracks, café, trampoline, capybara; `floatY` for 2D actors), `crustSet()` (rock stretches, springs, dashed ground line). `geo.js`: continent outlines.
-- `toon.js`: 2D characters (arm poses incl. `pour`), faces, callouts.
+- `sets.js`: reusable sets `globeSet()` (swell, cracks, quakes, rings from a lon/lat, face), `townSquareSet()` (myth float, cracks, café, trampoline, capybara; `floatY` for 2D actors), `crustSet()` (rock stretches, springs, dashed ground line). `iceSheetSet()` (ice cliff with vertex-coloured jittered blocks; `st: melt, retreat, collapse, calve, level, bulge, L, sky`; `waterAt(x, st)` for the bulge). `globeSet({iceLayers:true})` adds `st.ice {n,s,g}` and `st.flood`. Town: `st.water`, `st.sky`, `st.under`, `st.capyY`. `geo.js`: continent outlines.
+- `toon.js`: 2D characters (arm poses incl. `pour`, or custom `[[elbowX,elbowY],[handX,handY]]`; `pose.prop(ctx)` draws a held object between body and hands), faces, callouts.
+- `sets.js` (new for ep 03): `roadSet()` (road bends left at x 0; `st: carX, brake, steer, wheelAng, trail, x0`), `faultSet()` (strike-slip block; `st: stress, slip, glow, arrows, dust`), globe `st.faults` (plate lines `FAULTS`) + `st.faultQuakes` (rings on `FAULT_PTS`), town `{bunting:true}` + `st.bunting` drop, `st.slide` myth (`slideXZ` for 2D actors).
+- `ocean.js` (ep 04): `oceanSet()` (st: depth, lights, mood, creatures, floor, bag, puff, sink, subYaw, pitch), `makeSub()`, `trenchCutawaySet()` (1 unit = 1 km). `M2U = 0.06`.
 - `hud.js`: `titleCard`, `counter`, `readouts`, `chip`, `endCard`, `flash`, `richText` (`*word*` = italic yellow accent). `await hudReady` at the top of `shots.js`.
-- `tools/mix.py` SFX types: whoosh, pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell; beds rain/fire/rumble.
+- `tools/mix.py` SFX types: whoosh (stereo sweep), pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell, ping, bubbles; beds rain/fire/rumble/waves. Any cue takes `gain`, `pan` (−1..1), `shake`. Room reverb on voice and SFX, voice EQ/de-ess/compress chain, −14 LUFS.
+- Music: procedural score from cues `{type:'music', t, level 0–3, mood (curious|tense|wonder), bpm}` (first cue sets mood/bpm; 0 = silent drop on the beat, 1 pad, 2 + bass/plucks, 3 + drums). Ducked under the voice.
+- `tools/voice.py`: trims each beat's silence, joins with `voice.beat_gap` (0.3 s) or a beat's `pause`. `tools/cuecheck.py episodes/<ep>` prints every `wt()` cue with context (or MISSING): run before rendering.
+- Look: punch-in on every cut (`shot.punch`/`EP.punch`, default 2.5° fov), film grain (`EP.grain`, 0 = off).
 - `fonts/`: DM Serif Display (OFL), served as .woff2 by `render.mjs`.
 
 ## Gotchas
 - Never scale a TubeGeometry mesh along its length (coils smear into a solid column): build the curve at full size.
 - Portrait framing: horizontal FOV is only ~23° at fov 40, so wide sets need distance or fov 44–46.
 - Keep HUD at y 300–800 and subjects at y 850–1300; captions sit at 1335.
+- `wt(beat, word, n)` matches case-insensitively by prefix: 'The', 1 also counts lowercase 'the'. Check cues with a quick resolver script before rendering.
+- `S.setSky()` copies its bottom colour into the *active* fog. Switch fogs before calling it, or a swapped-in fog gets overwritten (the underwater shot turned pale).
+- Plain box columns read as tower blocks. Ice needs jittered corners, white tops and blue lower faces.
+- `THREE.Points` without a `map` draw squares; a point near the lens becomes a big grey square. Use `softTex` and cull points near the camera.
+- 2D actors (`person`) always draw over the 3D render: keep their lanes clear of props they'd pass behind.
+- 2D close-ups read best on a white `card()` over a dimmed 3D background, kept inside y 840–1300.
+- Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
 
 ## Environment gotchas
 - Use the global Playwright. A local `node_modules/playwright` breaks rendering (version mismatch). Don't `npm install` packages; use `npm pack` and copy files.

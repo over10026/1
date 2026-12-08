@@ -55,27 +55,43 @@ def norm(x, peak=1.0):
 
 
 # ---------------------------------------------------------------- SFX
-def whoosh(d=0.5):
-    n = noise(d)
+def pink(d):
+    """Pink-ish noise (-3 dB/oct) via a 3-pole filter: warmer than white noise for air sounds."""
+    w = noise(d)
+    b = [0.049922035, -0.095993537, 0.050612699, -0.004408786]; a = [1, -2.494956002, 2.017265875, -0.522189400]
+    return lfilter(b, a, w)
+
+
+def whoosh(d=0.55):
+    """Air pass-by: pink noise through a rising-then-falling band, panned left to right (returns stereo)."""
+    n = pink(d)
     out = np.zeros_like(n)
-    seg = int(SR * 0.02)
-    for i in range(0, len(n), seg):  # band-pass whose centre rises then falls
+    seg = int(SR * 0.015)
+    for i in range(0, len(n), seg):
         k = i / len(n)
-        c = 300 + 2500 * np.sin(np.pi * k) ** 1.5
-        out[i:i + seg] = bp(n[max(0, i - 2000):i + seg], c * 0.6, min(c * 1.6, 20000))[-len(n[i:i + seg]):]
-    e = np.sin(np.pi * np.linspace(0, 1, len(n))) ** 2
-    return norm(out * e, 0.8)
+        c = 250 + 1800 * np.sin(np.pi * k) ** 1.6
+        out[i:i + seg] = bp(n[max(0, i - 2400):i + seg], c * 0.55, min(c * 1.8, 16000))[-len(n[i:i + seg]):]
+    e = np.sin(np.pi * np.linspace(0, 1, len(n)) ** 0.8) ** 2
+    m = norm(out * e, 0.8)
+    pan_t = np.linspace(-0.7, 0.7, len(m))
+    return np.stack([m * np.cos((pan_t + 1) * np.pi / 4), m * np.sin((pan_t + 1) * np.pi / 4)], 1) * 1.3
 
 
 def pop():
-    d = 0.11
-    x = sweep(950, 320, d) * env_ad(int(d * SR), 0.002, 0.03)
-    return norm(x, 0.7)
+    """Soft bubble blip (used for labels and numbers)."""
+    d = 0.16
+    t = tt(d)
+    f = 620 * (1 + 0.55 * np.exp(-t * 45))
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30) + 0.3 * np.sin(2 * np.pi * np.cumsum(2.01 * f) / SR) * np.exp(-t * 50)
+    x += 0.12 * hp(noise(d), 4000) * np.exp(-t * 350)
+    return norm(x, 0.6)
 
 
 def tick():
-    d = 0.05
-    x = np.sin(2 * np.pi * 2200 * tt(d)) * env_ad(int(d * SR), 0.001, 0.008) + 0.4 * hp(noise(d), 3000) * env_ad(int(d * SR), 0.0005, 0.004)
+    """Wooden clock tick."""
+    d = 0.08
+    t = tt(d)
+    x = bp(noise(d), 1800, 4200) * np.exp(-t * 260) + 0.5 * np.sin(2 * np.pi * 950 * t) * np.exp(-t * 90)
     return norm(x, 0.5)
 
 
@@ -92,12 +108,13 @@ def zip_():
     return norm(x, 0.55)
 
 
-def impact(d=0.9):
+def impact(d=1.4):
+    """Cinematic hit: sub drop + body thump + short noise burst (the reverb send adds the tail)."""
     t = tt(d)
-    boom = np.sin(2 * np.pi * np.cumsum(38 + 30 * np.exp(-t * 10)) / SR) * np.exp(-t * 4.5)
-    hit = lp(noise(d), 1800) * np.exp(-t * 18)
-    tr = hp(noise(d), 4000) * np.exp(-t * 90)
-    return norm(boom * 1.0 + hit * 0.5 + tr * 0.25, 0.95)
+    boom = np.sin(2 * np.pi * np.cumsum(32 + 55 * np.exp(-t * 9)) / SR) * np.exp(-t * 2.6)
+    body = lp(noise(d), 900) * np.exp(-t * 14)
+    tr = hp(noise(d), 3000) * np.exp(-t * 70)
+    return norm(np.tanh(1.6 * boom) * 1.0 + body * 0.55 + tr * 0.2, 0.95)
 
 
 def wobble():
@@ -155,6 +172,24 @@ def down():
     return norm(lp(x, 2500), 0.45)
 
 
+def ping():
+    """Sonar ping: clean sine with a slight droop (the reverb send gives the echo)."""
+    d = 1.4
+    t = tt(d)
+    x = np.sin(2 * np.pi * np.cumsum(1180 - 40 * t) / SR) * env_ad(len(t), 0.003, 0.35)
+    return norm(x, 0.5)
+
+
+def bubbles(d=1.6):
+    """Rising bubble chirps."""
+    out = np.zeros(int(d * SR) + SR // 4)
+    for i in range(int(d * 18)):
+        s = int(RNG.uniform(0, d) * SR); dd = RNG.uniform(0.03, 0.08); f0 = RNG.uniform(500, 1400)
+        x = sweep(f0, f0 * 2.2, dd) * env_ad(int(dd * SR), 0.004, dd * 0.4)
+        out[s:s + len(x)] += x * RNG.uniform(0.3, 1)
+    return norm(out, 0.5)
+
+
 def bell(d=3.2):
     """Struck bell: inharmonic partials with long decays (gravity returns / Earth rings)."""
     t = tt(d)
@@ -186,6 +221,11 @@ def bed(d, kind, fade_in=0.15, fade_out=0.4):
             cr[i:i + 900] += bp(noise(900 / SR), 1200, 7000) * env_ad(900, 0.0003, 0.003) * RNG.uniform(0.2, 1.4)
         x = x + cr * 2.2
         peak = 0.75
+    elif kind == "waves":  # slow surf
+        t = np.arange(len(n)) / SR
+        swell = 0.55 + 0.45 * np.sin(2 * np.pi * t / 4.2) ** 2
+        x = (lp(n, 700) + 0.25 * bp(n, 1500, 6000)) * swell
+        peak = 0.6
     else:  # rumble
         x = lp(n, 160, 4)
         peak = 0.8
@@ -196,7 +236,7 @@ def bed(d, kind, fade_in=0.15, fade_out=0.4):
 
 
 GAIN = {"whoosh": 0.42, "pop": 0.4, "tick": 0.32, "click": 0.55, "zip": 0.5, "impact": 0.6, "wobble": 0.4, "riser": 0.35,
-        "count": 0.35, "crack": 0.65, "down": 0.45, "tear": 0.45, "rain": 0.4, "fire": 0.45, "rumble": 0.45, "bell": 0.5}
+        "count": 0.35, "crack": 0.65, "down": 0.45, "tear": 0.45, "rain": 0.4, "fire": 0.45, "rumble": 0.45, "bell": 0.5, "waves": 0.35, "ping": 0.35, "bubbles": 0.35}
 
 
 def make_sfx(c):
@@ -214,68 +254,166 @@ def make_sfx(c):
     if k == "down": return down()
     if k == "tear": return tear()
     if k == "bell": return bell(c.get("dur", 3.2))
-    if k in ("rain", "fire", "rumble"):
+    if k == "ping": return ping()
+    if k == "bubbles": return bubbles(c.get("dur", 1.6))
+    if k in ("rain", "fire", "rumble", "waves"):
         return bed(c["dur"], k, fade_in=c.get("fadeIn", 0.15), fade_out=0.08 if k == "rain" and c["t"] == 0 else 0.5)
     raise ValueError(k)
 
 
-# ---------------------------------------------------------------- music bed
-def music(d, bpm=100):
-    """Original loop: i–VI–III–VII in A minor, soft pad + bass + pluck + light drums."""
-    beat = 60 / bpm
-    bar = beat * 4
+# ---------------------------------------------------------------- space: pan + reverb
+def pan(x, p):
+    """Mono -> stereo, constant power. p in [-1, 1]."""
+    if x.ndim == 2:
+        return x
+    a = (p + 1) * np.pi / 4
+    return np.stack([x * np.cos(a), x * np.sin(a)], 1)
+
+
+def reverb_ir(dur=2.4, seed=3, predelay=0.014):
+    """Decorrelated stereo noise tail: bright early, darker late (cheap but smooth hall)."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR); t = np.arange(n) / SR
+    ir = np.zeros((n, 2))
+    for c in range(2):
+        x = r.standard_normal(n) * np.exp(-t * 6.9 / dur)
+        dark = lp(x, 2800)
+        k = np.exp(-t * 2.5)
+        ir[:, c] = x * k + dark * (1 - k)
+    ir[: int(predelay * SR)] = 0
+    return ir / np.sqrt(np.sum(ir ** 2) / 2)
+
+
+def reverb(x, ir, wet):
+    from scipy.signal import fftconvolve
+    out = np.stack([fftconvolve(x[:, c], ir[:, c])[: len(x)] for c in range(2)], 1)
+    return out * wet
+
+
+# ---------------------------------------------------------------- music: original, procedural, follows the story
+MOODS = {  # chord progressions as MIDI note lists (low to high)
+    "curious": [[45, 52, 57, 60, 64, 71], [41, 48, 53, 57, 60, 67], [48, 55, 60, 64, 67, 74], [43, 50, 55, 59, 62, 69]],  # Am9 Fmaj9 Cadd9 G6/9
+    "tense": [[45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [38, 45, 50, 53, 57], [40, 47, 52, 56, 59]],                    # Am F Dm E
+    "wonder": [[38, 45, 50, 54, 57, 64], [43, 50, 55, 59, 62, 69], [47, 54, 59, 62, 66, 73], [45, 52, 57, 61, 64, 71]],     # D G Bm A (add9s)
+}
+_KS = {}
+
+
+def ks_pluck(midi, d=1.2, bright=0.6):
+    """Karplus-Strong plucked string, cached per pitch."""
+    key = (midi, d, bright)
+    if key in _KS:
+        return _KS[key]
+    f = 440 * 2 ** ((midi - 69) / 12)
+    N = max(2, int(SR / f))
+    exc = lp(np.random.default_rng(midi).standard_normal(N), 1500 + 6000 * bright)
+    x = np.zeros(int(d * SR)); x[:N] = exc
+    dec = 0.996
+    a = np.zeros(N + 2); a[0] = 1; a[N] = -0.5 * dec; a[N + 1] = -0.5 * dec
+    y = lfilter([1.0], a, x)
+    y *= np.minimum(1, (len(y) - np.arange(len(y))) / (0.05 * SR))
+    _KS[key] = norm(y, 1.0)
+    return _KS[key]
+
+
+def saw_pad(midi, n, detunes=(-0.09, -0.03, 0.03, 0.09)):
+    """Additive band-limited saw stack -> stereo (alternate detuned voices left/right)."""
+    t = np.arange(n) / SR
+    f0 = 440 * 2 ** ((midi - 69) / 12)
+    L = np.zeros(n); R = np.zeros(n)
+    for j, det in enumerate(detunes):
+        f = f0 * 2 ** (det / 12)
+        ph = RNG.uniform(0, 6.28)
+        v = sum(np.sin(2 * np.pi * f * h * t + ph * h) / h for h in range(1, 9) if f * h < 9000)
+        (L if j % 2 == 0 else R)[:] += v
+    return np.stack([L, R], 1)
+
+
+def score(d, plan, bpm=96, mood="curious"):
+    """Music that follows the story. plan = [(t, level)], level 0 silent, 1 pad, 2 + bass and plucks, 3 + drums.
+    Changes land on the next bar, except drops to 0, which cut on the beat for drama."""
+    beat = 60 / bpm; bar = beat * 4
+    chords = MOODS.get(mood, MOODS["curious"])
     n = int(d * SR)
-    out = np.zeros(n + SR * 3)
-    chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G (MIDI)
+    out = np.zeros((n + SR * 4, 2)); wet = np.zeros_like(out)
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
 
-    def put(x, t0):
+    def put(x, t0, buf=out, p=0.0):
         i = int(t0 * SR)
-        if i < len(out):
-            out[i:i + len(x)] += x[: len(out) - i]
+        if i >= len(buf): return
+        x = pan(x, p); m = min(len(x), len(buf) - i)
+        buf[i:i + m] += x[:m]
 
-    nb = int(np.ceil(d / bar))
+    plan = sorted(plan) or [(0, 2)]
+    def level_at(t):
+        lv = plan[0][1]
+        for tp, l in plan:
+            if t + 1e-6 >= tp: lv = l
+        return lv
+
+    nb = int(np.ceil(d / bar)) + 1
     for b in range(nb):
-        ch = chords[b % 4]
         t0 = b * bar
-        # pad: stacked detuned partials, slow swell
-        tp = tt(bar + 0.6)
-        pad = np.zeros(len(tp))
-        for m in ch:
-            for det in (-0.12, 0.12):
-                f = hz(m + 12) * 2 ** (det / 12)
-                for h, amp in ((1, 1), (2, 0.35), (3, 0.15)):
-                    pad += amp * np.sin(2 * np.pi * f * h * tp + RNG.uniform(0, 6.28))
-        e = np.minimum(1, tp / 0.5) * np.minimum(1, np.maximum(0, (bar + 0.6 - tp) / 0.6))
-        put(lp(pad * e, 2200) * 0.05, t0)
-        # bass on 1 and 3
-        for q in (0, 2):
-            tb = tt(beat * 1.8)
-            bs = np.sin(2 * np.pi * hz(ch[0] - 24) * tb) + 0.3 * np.sin(2 * np.pi * hz(ch[0] - 12) * tb)
-            put(bs * env_ad(len(tb), 0.01, 0.45) * 0.22, t0 + q * beat)
-        # pluck arpeggio, 8ths
-        arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24]
-        for s in range(8):
-            tq = tt(0.4)
-            f = hz(arp[s % 4])
-            pl = (np.sin(2 * np.pi * f * tq) + 0.4 * np.sin(4 * np.pi * f * tq)) * env_ad(len(tq), 0.003, 0.12)
-            put(pl * 0.07, t0 + s * beat / 2)
-        # drums: soft kick each beat, hat on off-beats
+        lv_bar = level_at(t0)
+        ch = chords[b % len(chords)]
+        if lv_bar >= 1:  # pad
+            m = int((bar + 1.2) * SR)
+            pad = sum(saw_pad(x, m) for x in ch[1:4])
+            tp = np.arange(m) / SR
+            env = np.minimum(1, tp / 0.9) * np.clip((bar + 1.2 - tp) / 1.1, 0, 1)
+            pad = np.stack([lp(pad[:, c], 1100 + 500 * np.sin(np.pi * b / 8) ** 2) for c in range(2)], 1) * env[:, None]
+            put(pad * 0.034, t0); put(pad * 0.026, t0, wet)
+            if b % 2 == 0:  # glimmer: soft high bell on the chord's top note
+                tg = np.arange(int(2.5 * SR)) / SR; fg = hz(ch[-1] + 12)
+                g = (np.sin(2 * np.pi * fg * tg) + 0.3 * np.sin(2 * np.pi * fg * 2.76 * tg) * np.exp(-tg * 3)) * np.exp(-tg * 1.6)
+                put(g * 0.035, t0 + beat * 2, p=0.35); put(g * 0.05, t0 + beat * 2, wet, p=0.35)
         for q in range(4):
-            tk = tt(0.3)
-            kick = np.sin(2 * np.pi * np.cumsum(45 + 90 * np.exp(-tk * 30)) / SR) * np.exp(-tk * 14)
-            put(kick * 0.35, t0 + q * beat)
-            hat = hp(noise(0.06), 7000) * env_ad(int(0.06 * SR), 0.001, 0.015)
-            put(hat * 0.06, t0 + q * beat + beat / 2)
+            tq = t0 + q * beat
+            lv = level_at(tq)
+            if lv == 0 or lv_bar == 0:
+                continue
+            if lv >= 2:  # bass: root, pulsing 8ths with a pumping envelope
+                for e in range(2):
+                    m = int(beat / 2 * SR); tb = np.arange(m) / SR
+                    f = hz(ch[0] - 12)
+                    bs = np.tanh(1.5 * (np.sin(2 * np.pi * f * tb) + 0.25 * np.sin(4 * np.pi * f * tb)))
+                    bs *= np.minimum(1, tb / 0.02) * np.exp(-tb * 5)
+                    put(bs * (0.16 if e == 0 else 0.1), tq + e * beat / 2)
+                arp = [ch[2] + 12, ch[3] + 12, ch[4] + 12, ch[3] + 12]  # plucks, 8ths
+                for e in range(2):
+                    k = q * 2 + e
+                    pl = ks_pluck(arp[k % 4], 1.1, 0.5)
+                    p = -0.45 if k % 2 == 0 else 0.45
+                    put(pl * 0.13, tq + e * beat / 2, p=p); put(pl * 0.09, tq + e * beat / 2, wet, p=p)
+            if lv >= 3:  # drums: kick 1 and 3, soft clap 2 and 4, shaker 8ths
+                if q % 2 == 0:
+                    tk = tt(0.35); kick = np.sin(2 * np.pi * np.cumsum(48 + 110 * np.exp(-tk * 35)) / SR) * np.exp(-tk * 11)
+                    put(np.tanh(2 * kick) * 0.3, tq)
+                else:
+                    tc = tt(0.2); clap = bp(noise(0.2), 900, 3500) * np.exp(-tc * 28)
+                    put(clap * 0.07, tq); put(clap * 0.08, tq, wet)
+                for e in range(2):
+                    sh = hp(noise(0.05), 6500) * env_ad(int(0.05 * SR), 0.004, 0.012)
+                    put(sh * (0.035 if e else 0.02), tq + e * beat / 2, p=0.25)
+    # silence (level 0) cuts the dry sound with a short ramp; reverb tails still ring out
+    g = np.array([1.0 if level_at(i / 100) > 0 else 0.0 for i in range(len(out) * 100 // SR + 1)])
+    g = np.repeat(g, SR // 100)[: len(out)]; g = np.pad(g, (0, len(out) - len(g)), constant_values=g[-1])
+    r = int(0.03 * SR); g = np.convolve(g, np.ones(r) / r, "same")
+    out *= g[:, None]; wet *= g[:, None]
+    out = out + reverb(wet, reverb_ir(3.0, seed=11), 0.9)
     out = out[:n]
-    f = int(1.5 * SR)
-    out[-f:] *= np.linspace(1, 0, f)
-    return out
+    fo = int(1.5 * SR)
+    out[-fo:] *= np.linspace(1, 0, fo)[:, None]
+    return norm(out, 1.0)
 
 
 # ---------------------------------------------------------------- mixdown
-def load48(path):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+VOICE_CHAIN = ("highpass=f=80,equalizer=f=250:t=q:w=1.1:g=-2.5,equalizer=f=3000:t=q:w=1.0:g=2.5,"
+               "deesser=i=0.35,acompressor=threshold=0.1:ratio=3:attack=6:release=120:makeup=2")
+
+
+def load48(path, af=None):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path)] + (["-af", af] if af else []) + ["-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 
@@ -303,33 +441,48 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--no-music", action="store_true")
-    ap.add_argument("--music-gain", type=float, default=0.13)
+    ap.add_argument("--music-gain", type=float, default=0.14)
     o = ap.parse_args()
     ep = Path(o.episode)
     root = Path(__file__).resolve().parent.parent
     cues = json.loads((ep / "cues.json").read_text())
     tim = json.loads((ep / "timings.json").read_text())
     n = int(cues["duration"] * SR)
+    room = reverb_ir(1.6, seed=5)
 
+    # voice: EQ + de-ess + compression, centred, a touch of room
     vo = np.zeros(n)
-    v = norm(load48(ep / tim["audio"]), 0.7)
+    v = norm(load48(ep / tim["audio"], VOICE_CHAIN), 0.7)
     vo[: min(n, len(v))] = v[:n]
+    vo2 = pan(vo, 0)
+    vo2 = vo2 + reverb(vo2, room, 0.05)
 
-    sfx = np.zeros(n + SR * 3)
+    # SFX: panned, with a shared reverb send
+    sfx = np.zeros((n + SR * 3, 2))
+    music_plan, style = [], {}
     for c in cues["cues"]:
-        x = make_sfx(c) * GAIN[c["type"]] * c.get("gain", 1)
+        if c["type"] == "music":
+            music_plan.append((c["t"], c.get("level", 2)))
+            style.update({k: c[k] for k in ("bpm", "mood") if k in c})
+            continue
+        x = pan(make_sfx(c), c.get("pan", 0.0)) * GAIN[c["type"]] * c.get("gain", 1)
         i = int(c["t"] * SR)
-        sfx[i:i + len(x)] += x[: len(sfx) - i]
+        m = min(len(x), len(sfx) - i)
+        sfx[i:i + m] += x[:m]
     sfx = sfx[:n]
+    sfx = sfx + reverb(sfx, room, 0.22)
 
-    # duck music + beds under the voice
+    # duck music + SFX under the voice
     win = int(0.05 * SR)
     venv = np.sqrt(np.convolve(vo ** 2, np.ones(win) / win, "same"))
     duck = 1 - 0.6 * np.clip(venv / 0.08, 0, 1)
-    duck = np.convolve(duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), "same")
+    duck = np.convolve(duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), "same")[:, None]
 
-    mus = np.zeros(n) if o.no_music else music(cues["duration"]) * o.music_gain
-    mixd = vo + sfx * (0.55 + 0.45 * duck) + mus * duck
+    if o.no_music:
+        mus = np.zeros((n, 2))
+    else:
+        mus = score(cues["duration"], music_plan, bpm=style.get("bpm", 96), mood=style.get("mood", "curious")) * o.music_gain
+    mixd = vo2 + sfx * (0.5 + 0.5 * duck) + mus * duck
     mixd = np.tanh(mixd * 0.9) / 0.9  # soft clip safety
     tmp = ep / "mix_pre.wav"
     sf.write(tmp, mixd.astype(np.float32), SR)

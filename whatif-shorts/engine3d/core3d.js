@@ -179,12 +179,23 @@ function applyCamera(shot, t) {
   const amp = hh + sh * 0.35;
   _look.x += (noise(t * 0.7, 11) - 0.5) * amp * 2 + (noise(t * 22, 3) - 0.5) * sh * 0.5;
   _look.y += (noise(t * 0.6, 12) - 0.5) * amp * 2 + (noise(t * 22, 4) - 0.5) * sh * 0.5;
-  const fov = lerp(c.fov || 40, c.fovTo || c.fov || 40, k);
+  // punch-in on every cut: start ~2.5° wider and settle (energy at cuts); shots can opt out with punch: 0
+  const pk = shot.punch ?? EP.punch ?? 2.5, pu = lt < 0.45 ? pk * (1 - ease.out(lt / 0.45)) : 0;
+  const fov = lerp(c.fov || 40, c.fovTo || c.fov || 40, k) + pu;
   if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
   camera.lookAt(_look);
   camera.updateMatrixWorld();
 }
 
+let _grain = null;
+function grainPat() {
+  if (_grain) return _grain;
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'), im = g.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (rnd(i >> 2, 53) - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  return (_grain = ctx.createPattern(c, 'repeat'));
+}
 function render(t) {
   const shot = shotAt(t);
   const lt = t - shot.start, d = shot.end - shot.start;
@@ -199,6 +210,12 @@ function render(t) {
   ctx.drawImage(glCanvas, 0, 0);
   if (shot.draw) shot.draw(t, lt, d, st);
   if (EP.post) EP.post(t, shot);
+  // film grain: a pre-made noise tile at a random offset each frame (takes the CG flatness off)
+  if (EP.grain !== 0) {
+    ctx.save(); ctx.globalAlpha = EP.grain ?? 0.06; ctx.globalCompositeOperation = 'overlay';
+    const ox = -Math.floor(rnd(Math.floor(t * 30), 51) * 256), oy = -Math.floor(rnd(Math.floor(t * 30), 52) * 256);
+    ctx.fillStyle = grainPat(); ctx.translate(ox, oy); ctx.fillRect(-ox, -oy, W, H); ctx.restore();
+  }
   // soft vignette
   const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.28)');

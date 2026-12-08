@@ -1,0 +1,74 @@
+{
+ "title": "What if friction vanished for 5 seconds?",
+ "titleCard": "What if *friction* vanished for 5 seconds?",
+ "endCard": {
+  "question": "What should we switch *off* next?",
+  "ask": "Comment one thing",
+  "sub": "Sources in the caption"
+ },
+ "end_pad": 2.6,
+ "voice": {
+  "scratch_voice": "bm_fable",
+  "scratch_speed": 1.05,
+  "scratch_lang": "en-gb",
+  "beat_gap": 0.3,
+  "sentence_pause": 0.2,
+  "clause_pause": 0.07
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "text": "What if friction vanished for 5 seconds? You'd think everything would slide away. Most things wouldn't. The danger is what's already moving.",
+   "say": "What if friction vanished for five seconds? You'd think everything would slide away. Most things wouldn't. The danger is what's already moving."
+  },
+  {
+   "id": "rules",
+   "text": "Friction is the grip between things that touch: your shoes, your brakes, every knot and screw. In three, two, one, it's gone.",
+   "pause": 0.35
+  },
+  {
+   "id": "still",
+   "text": "Standing still? Nothing happens. Your coffee stays put, because nothing is pushing it sideways."
+  },
+  {
+   "id": "walk",
+   "text": "But anyone walking has nothing to push against, so the whole street goes down at once."
+  },
+  {
+   "id": "grip",
+   "text": "You can't even hold your phone. It slides straight through your fingers, and squeezing harder just makes it shoot out."
+  },
+  {
+   "id": "cars",
+   "text": "Cars can't brake or steer. One doing 50 km/h keeps going straight, for 69 m.",
+   "say": "Cars can't brake or steer. One doing fifty kilometres an hour keeps going straight, for sixty-nine metres."
+  },
+  {
+   "id": "knots",
+   "text": "Knots hold only because of friction, so shoelaces open and ropes let go. Anything hanging from a screw starts to unwind.",
+   "pause": 0.45
+  },
+  {
+   "id": "faults",
+   "text": "But the scariest part is underground. Faults in Earth's crust are locked by friction, with centuries of stress behind them. Switch it off, and every one slips at once.",
+   "pause": 0.5
+  },
+  {
+   "id": "back",
+   "text": "Five seconds later, friction is back. Everything sliding grinds to a stop, but the ground keeps shaking."
+  },
+  {
+   "id": "outro",
+   "text": "So what should we switch off next? Tell me in the comments."
+  }
+ ],
+ "sources": [
+  "Standing objects stay put: static friction only acts when something pushes sideways (basic mechanics).",
+  "Holding something needs grip friction to beat its weight; with none, squeezing a tapered object pushes it out (like wet soap).",
+  "Car: 50 km/h = 13.9 m/s, so 5 s carries it 69 m.",
+  "Knots hold by friction between strands (Patil et al., Science 2020, 'Topological mechanics of knots and tangles').",
+  "A loaded screw stays put only because thread friction beats the thread's slope (self-locking screws; basic engineering).",
+  "Earthquakes: faults stay locked while friction resists the built-up stress, and slip when stress wins (USGS).",
+  "'Every stressed fault slips at once' is our extrapolation, not a measured result."
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "title": "What if all the ice on Earth melted tonight?",
+ "titleCard": "What if all the *ice* on Earth melted tonight?",
+ "endCard": {"question": "Would your home stay *dry*?", "ask": "Comment your city", "sub": "Sources and maths in the caption"},
+ "end_pad": 2.6,
+ "voice": {"scratch_voice": "bm_fable", "scratch_speed": 1.05, "scratch_lang": "en-gb"},
+ "beats": [
+  {"id": "hook", "text": "What if all the ice on Earth melted tonight? Every glacier, all of Greenland, all of Antarctica. Gone by sunrise."},
+  {"id": "rules", "text": "Midnight. The ice starts to go. Melting it this fast would take two years of all the sunlight that hits Earth."},
+  {"id": "glaciers", "text": "First, the mountain glaciers. The Alps, the Himalayas, Alaska. All of them add just 32 cm.",
+   "say": "First, the mountain glaciers. The Alps, the Himalayas, Alaska. All of them add just thirty-two centimetres."},
+  {"id": "greenland", "text": "Then Greenland. Another 7.4 m. Venice, Miami and Shanghai go under.",
+   "say": "Then Greenland. Another seven point four metres. Venice, Miami and Shanghai go under."},
+  {"id": "antarctica", "text": "Then the big one. Antarctica holds 58 m of sea level. By sunrise, the ocean is 66 m higher.",
+   "say": "Then the big one. Antarctica holds fifty-eight metres of sea level. By sunrise, the ocean is sixty-six metres higher."},
+  {"id": "map", "text": "Florida, the Netherlands, London, Bangladesh. Gone. The Amazon becomes a giant bay."},
+  {"id": "capy", "text": "Our capybara is fine. Capybaras can hold their breath for five minutes."},
+  {"id": "weird", "text": "But here's the weird part. Right next to the melting ice, the sea actually drops. The ice sheet's gravity was pulling the ocean towards it. Without it, the water slides away."},
+  {"id": "day", "text": "And as that water spreads towards the equator, Earth spins slower, like a skater opening their arms. Your day gets about half a second longer."},
+  {"id": "real", "text": "Real ice would take thousands of years to melt. But it's already started."},
+  {"id": "outro", "text": "So would your home stay dry? Comment your city."}
+ ],
+ "sources": [
+  "Mountain glaciers: 0.32 ± 0.08 m sea-level equivalent (Farinotti et al., Nature Geoscience 2019).",
+  "Greenland: 7.42 ± 0.05 m (Morlighem et al., BedMachine v3, GRL 2017).",
+  "Antarctica: 58 m (Fretwell et al., Bedmap2, The Cryosphere 2013). Total ≈ 66 m, matching National Geographic's 216 ft 'If All the Ice Melted' map (2013); USGS gives ~70 m.",
+  "Places lost and the Amazon inlet: National Geographic 2013 map, as reported by Scientific American and Business Insider.",
+  "Energy: ~2.7e19 kg of ice × (334 kJ/kg to melt + ~50 kJ/kg to warm) ≈ 1e25 J; sunlight intercepted by Earth ≈ 1.74e17 W ≈ 5.5e24 J/yr, so about 2 years (our estimate).",
+  "Sea level falls next to melting ice because the ice's gravity no longer pulls the ocean (NASA/JPL sea-level fingerprints; Mitrovica et al.).",
+  "Day length: meltwater moving toward the equator lengthens the day (Kiani Shahvandi et al., PNAS 2024). About +0.5–0.7 s for all the ice is our moment-of-inertia estimate.",
+  "Capybaras can stay underwater up to ~5 minutes (San Diego Zoo, Auckland Zoo).",
+  "Real timescale: more than 5,000 years (National Geographic 2013)."
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "title": "What if you sank to the bottom of the Mariana Trench?",
+ "titleCard": "What if you sank to the bottom of the *Mariana Trench*?",
+ "endCard": {
+  "question": "Would you make the *trip*?",
+  "ask": "Comment yes or no",
+  "sub": "Sources in the caption"
+ },
+ "end_pad": 2.6,
+ "voice": {
+  "scratch_voice": "bm_fable",
+  "scratch_speed": 1.07,
+  "scratch_lang": "en-gb",
+  "beat_gap": 0.3,
+  "sentence_pause": 0.2,
+  "clause_pause": 0.07
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "text": "What if you sank to the bottom of the Mariana Trench? 11 km straight down, into the dark.",
+   "say": "What if you sank to the bottom of the Mariana Trench? Eleven kilometres straight down, into the dark."
+  },
+  {
+   "id": "light",
+   "text": "At 200 m, the sunlight is nearly gone. You pass the deepest scuba dive ever, at 332 m. By 1,000 m, it's black, forever.",
+   "say": "At two hundred metres, the sunlight is nearly gone. You pass the deepest scuba dive ever, at three hundred and thirty-two metres. By a thousand metres, it's black, forever."
+  },
+  {
+   "id": "glow",
+   "text": "Down here, the only light comes from animals, glowing to hunt and to hide."
+  },
+  {
+   "id": "pressure",
+   "text": "Every 10 m of water adds another atmosphere of pressure. Your sub is already holding back a hundred.",
+   "say": "Every ten metres of water adds another atmosphere of pressure. Your sub is already holding back a hundred."
+  },
+  {
+   "id": "titanic",
+   "text": "At 3,800 m, you pass the depth of the Titanic. Most of the sea floor is around here, but the trench keeps going.",
+   "say": "At three thousand eight hundred metres, you pass the depth of the Titanic. Most of the sea floor is around here, but the trench keeps going."
+  },
+  {
+   "id": "fish",
+   "text": "At 8,336 m, a tiny snailfish. The deepest fish ever filmed.",
+   "say": "At eight thousand three hundred and thirty-six metres, a tiny snailfish. The deepest fish ever filmed."
+  },
+  {
+   "id": "everest",
+   "text": "Drop Mount Everest in here, and its peak would still be 2 km underwater.",
+   "pause": 0.45,
+   "say": "Drop Mount Everest in here, and its peak would still be two kilometres underwater."
+  },
+  {
+   "id": "bottom",
+   "text": "Then, 10,935 m. The bottom. The pressure is over a thousand times the surface, like a small car standing on every fingernail.",
+   "pause": 0.5,
+   "say": "Then, ten thousand nine hundred and thirty-five metres. The bottom. The pressure is over a thousand times the surface, like a small car standing on every fingernail."
+  },
+  {
+   "id": "twist",
+   "text": "And waiting for you? A plastic bag. Only 27 people have ever been down here, but our rubbish beat most of them.",
+   "say": "And waiting for you? A plastic bag. Only twenty-seven people have ever been down here, but our rubbish beat most of them."
+  },
+  {
+   "id": "outro",
+   "text": "So, would you make the trip? Yes or no in the comments."
+  }
+ ],
+ "sources": [
+  "Challenger Deep: 10,935 ± 6 m (Greenaway et al., Deep-Sea Research I, 2021). Pressure there is over 1,000 times sea level (NOAA).",
+  "Pressure rises about 1 atmosphere per 10 m of sea water, so about 100 atm at 1,000 m.",
+  "1,086 bar on 1 cm² = 10,860 N, about the weight of a 1.1 t car on a fingernail (our arithmetic).",
+  "Sunlight: about 1% left at 200 m, none below 1,000 m (NOAA twilight and midnight zones).",
+  "Deepest scuba dive: 332.35 m, Ahmed Gabr, 2014 (Guinness World Records).",
+  "Titanic wreck: about 3,800 m. Average ocean depth: about 3,700 m (NOAA).",
+  "Deepest fish filmed: snailfish at 8,336 m, Izu-Ogasawara Trench, 2022 (UWA / Tokyo Univ. of Marine Science, announced April 2023).",
+  "Everest: 8,849 m, so its peak would sit about 2 km under water.",
+  "Plastic bag at 10,898 m, filmed 1998 (Chiba et al., Marine Policy 2018). 27 people had reached Challenger Deep by July 2022; most went after 2019."
+ ]
+}

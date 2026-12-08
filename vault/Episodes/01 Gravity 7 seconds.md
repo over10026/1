@@ -1,5 +1,6 @@
 # 01 · What if Earth lost gravity for 7 seconds?
-Status: **v1 rendered 2026-12-08**, awaiting user review (pitched 2026-12-07). Folder: `whatif-shorts/episodes/gravity-7-seconds/`. Voice: Kokoro `bm_fable` (see [[Voice]]).
+Status: **posted 2026-12-08**. First stats (user, ~1 h after posting): ~400 views, 16 likes (≈4% like rate). Folder: `whatif-shorts/episodes/gravity-7-seconds/`. Voice: Kokoro `bm_fable` (see [[Voice]]).
+User feedback: voice flow choppy, SFX weak, visuals "okay but can be better" → fixed in the [[03 Friction 5 seconds]] / [[04 Mariana Trench]] round (see [[Decisions]]).
 
 ## Angle
 Myth flip. Everyone thinks we'd float away. In reality nothing seems to happen for 7 s, because the rock under you was compressed by the weight above it. With gravity gone, that squeeze pushes the ground (and you, the air and the sea) up at exactly 9.8 m/s², which is Einstein's equivalence principle. The disaster comes after: when gravity returns, the planet's surface is still moving outward at ~247 km/h. It overshoots, and Earth rings like a bell.

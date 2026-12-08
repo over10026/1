@@ -1,0 +1,193 @@
+{
+ "duration": 63.665,
+ "cues": [
+  {
+   "t": 0,
+   "type": "music",
+   "level": 1,
+   "mood": "tense",
+   "bpm": 88
+  },
+  {
+   "t": 0,
+   "type": "waves",
+   "dur": 4.377,
+   "gain": 0.45,
+   "fadeIn": 0.05
+  },
+  {
+   "t": 3.677,
+   "type": "bubbles",
+   "dur": 1.8,
+   "gain": 0.8
+  },
+  {
+   "t": 3.777,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 3.777,
+   "type": "rumble",
+   "dur": 55.888,
+   "gain": 0.35,
+   "fadeIn": 1.5
+  },
+  {
+   "t": 5.305,
+   "type": "music",
+   "level": 2
+  },
+  {
+   "t": 5.649,
+   "type": "ping",
+   "gain": 0.8
+  },
+  {
+   "t": 10.683,
+   "type": "ping",
+   "gain": 0.8
+  },
+  {
+   "t": 11.914,
+   "type": "ping",
+   "gain": 0.8
+  },
+  {
+   "t": 13.48,
+   "type": "music",
+   "level": 1
+  },
+  {
+   "t": 13.73,
+   "type": "click",
+   "gain": 0.9
+  },
+  {
+   "t": 14.59,
+   "type": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 18.825,
+   "type": "music",
+   "level": 2
+  },
+  {
+   "t": 18.825,
+   "type": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 24.09,
+   "type": "crack",
+   "gain": 0.35
+  },
+  {
+   "t": 24.655,
+   "type": "music",
+   "level": 3
+  },
+  {
+   "t": 24.655,
+   "type": "riser",
+   "dur": 0.3490000000000002
+  },
+  {
+   "t": 25.004,
+   "type": "ping"
+  },
+  {
+   "t": 31.825,
+   "type": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 32.217,
+   "type": "ping"
+  },
+  {
+   "t": 37.565,
+   "type": "music",
+   "level": 2
+  },
+  {
+   "t": 37.565,
+   "type": "whoosh",
+   "gain": 0.6
+  },
+  {
+   "t": 39.24,
+   "type": "impact",
+   "shake": 0.3,
+   "gain": 0.6
+  },
+  {
+   "t": 40.005,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 42.075,
+   "type": "riser",
+   "dur": 0.34599999999999653,
+   "gain": 0.8
+  },
+  {
+   "t": 42.371,
+   "type": "music",
+   "level": 0
+  },
+  {
+   "t": 42.421,
+   "type": "impact",
+   "shake": 0.6,
+   "gain": 0.8
+  },
+  {
+   "t": 45.026,
+   "type": "music",
+   "level": 1
+  },
+  {
+   "t": 48.15,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 52.796,
+   "type": "music",
+   "level": 0
+  },
+  {
+   "t": 52.995999999999995,
+   "type": "down",
+   "gain": 0.5
+  },
+  {
+   "t": 53.303,
+   "type": "music",
+   "level": 1
+  },
+  {
+   "t": 53.718,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 57.665,
+   "type": "music",
+   "level": 2
+  },
+  {
+   "t": 57.665,
+   "type": "whoosh",
+   "gain": 0.5
+  },
+  {
+   "t": 59.16,
+   "type": "pop",
+   "gain": 0.5
+  }
+ ]
+}
