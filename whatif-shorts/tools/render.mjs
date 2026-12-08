@@ -34,7 +34,7 @@ if (is3d) {
     fs.createReadStream(f).pipe(res);
   });
   await new Promise(r => server.listen(0, '127.0.0.1', r));
-  url = `http://127.0.0.1:${server.address().port}/engine3d/index.html?ep=${encodeURIComponent(ep)}`;
+  url = `http://127.0.0.1:${server.address().port}/engine3d/index.html?ep=${encodeURIComponent(ep)}` + (process.env.FX ? `&fx=${process.env.FX}` : '');
 } else {
   url = pathToFileURL(path.join(ROOT, 'engine/index.html')).href + `?ep=${encodeURIComponent(ep)}`;
 }

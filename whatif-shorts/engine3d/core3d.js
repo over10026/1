@@ -1,6 +1,12 @@
 // 3D engine core: renderer, camera rig, shot timeline, 2D overlay compositing, captions, cue export.
 // An episode module builds sets and calls run({ shots, cues, chunkMax }).
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export const W = 1080, H = 1920;
 export const glCanvas = document.createElement('canvas');
@@ -187,6 +193,49 @@ function applyCamera(shot, t) {
   camera.updateMatrixWorld();
 }
 
+// ---------------------------------------------------------------- post-FX (opt-in: EP.fx, set.fx, shot.fx merge in that order)
+// fx = { ao: {radius, intensity} | true, bloom: {strength, radius, threshold} | true, dof: {at: [x,y,z] | focus, aperture, maxblur} }
+// AO and bloom run at half resolution (~0.4 s + ~0.3 s a frame on CPU); DOF ~0.45 s, so keep it for close-ups.
+let FX = null;
+const FX_Q = new URLSearchParams(location.search).get('fx');
+function fxInit() {
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+  const rp = new RenderPass(new THREE.Scene(), camera);
+  const ao = new GTAOPass(new THREE.Scene(), camera, W / 2, H / 2);
+  ao.overrideVisibility = function () {   // keep sprites, particles, sky and see-through layers out of the AO depth pass
+    const c = this._visibilityCache;
+    this.scene.traverse(o => { c.set(o, o.visible); if (o.isPoints || o.isLine || o.isSprite || o.userData.noAO || (o.material && !Array.isArray(o.material) && o.material.transparent)) o.visible = false; });
+  };
+  const dof = new BokehPass(new THREE.Scene(), camera, { focus: 10, aperture: 0.002, maxblur: 0.008 });
+  const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.5, 0.4, 1.0);
+  [rp, ao, dof, bloom, new OutputPass()].forEach(p => composer.addPass(p));
+  ao.setSize(W / 2, H / 2); bloom.setSize(W / 2, H / 2);
+  FX = { composer, rp, ao, dof, bloom, aoR: null };
+}
+const _fwd = new THREE.Vector3(), _at = new THREE.Vector3();
+function renderGL(set, shot) {
+  let fx = FX_Q === '0' ? null : FX_Q === '1' ? { ao: true, bloom: true } : EP.fx;
+  if (fx) fx = { ...fx, ...(set.fx || {}), ...(shot.fx || {}) };
+  if (!fx || !(fx.ao || fx.bloom || fx.dof)) return renderer.render(set.scene, camera);
+  if (!FX) fxInit();
+  if (set.sky) set.sky.mesh.userData.noAO = true;
+  FX.rp.scene = FX.ao.scene = FX.dof.scene = set.scene;
+  FX.ao.enabled = !!fx.ao; FX.bloom.enabled = !!fx.bloom; FX.dof.enabled = !!fx.dof;
+  if (fx.ao) {
+    const o = fx.ao === true ? {} : fx.ao, r = o.radius ?? 0.5;
+    if (r !== FX.aoR) { FX.ao.updateGtaoMaterial({ radius: r, distanceExponent: 1, thickness: o.thickness ?? 1, scale: 1 }); FX.aoR = r; }
+    FX.ao.blendIntensity = o.intensity ?? 1;
+  }
+  if (fx.bloom) { const o = fx.bloom === true ? {} : fx.bloom; FX.bloom.strength = o.strength ?? 0.5; FX.bloom.radius = o.radius ?? 0.4; FX.bloom.threshold = o.threshold ?? 1.0; }
+  if (fx.dof) {
+    const o = fx.dof, u = FX.dof.uniforms;
+    let f = o.focus ?? 10;
+    if (o.at) { camera.getWorldDirection(_fwd); f = _at.set(...o.at).sub(camera.position).dot(_fwd); }
+    u.focus.value = f; u.aperture.value = o.aperture ?? 0.002; u.maxblur.value = o.maxblur ?? 0.008;
+  }
+  FX.composer.render();
+}
+
 let _grain = null;
 function grainPat() {
   if (_grain) return _grain;
@@ -204,7 +253,7 @@ function render(t) {
   const st = typeof shot.state === 'function' ? shot.state(t, lt, d) : (shot.state || {});
   if (set.sky) set.sky.mesh.position.copy(camera.position);
   set.update && set.update(t, st, lt, d);
-  renderer.render(set.scene, camera);
+  renderGL(set, shot);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.drawImage(glCanvas, 0, 0);
