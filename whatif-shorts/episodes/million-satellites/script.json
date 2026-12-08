@@ -1,0 +1,40 @@
+{
+  "title": "What if 1 million satellites circled Earth?",
+  "titleCard": "What if *1 million* satellites circled Earth?",
+  "endCard": {
+    "question": "Is AI worth the *night sky*?",
+    "ask": "Comment YES or NO",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 2.6,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "sources": [
+    "FCC Space Bureau order DA 26-1273, 25 Nov 2026: SpaceX 'Starmind' licensed for up to 1,000,000 satellites; deployment cleared below 600 km only; none built yet.",
+    "Active satellites ≈17,100 (Oct 2026) and Starlink ≈11,160 working (Dec 2026): Jonathan McDowell's catalogue.",
+    "25 km apart: one 550 km shell, 4πr² ÷ 1,000,000 (our maths). Orbital speed 7.6 km/s.",
+    "Half the lights: scaled from Hainaut & Williams 2020 (A&A) and Lawler et al. 2022 (AJ), our estimate. Hubble: Kruk et al. 2023, Borlaff et al. 2025 (Nature), scaled to 1M (our estimate).",
+    "Re-entries: 5-year life → ~550 a day (our maths). Alumina from re-entry: Ferreira et al. 2024 (GRL); metals in stratospheric particles: Murphy et al. 2023 (PNAS).",
+    "Starlink manoeuvres: 207,152 from Dec 2025 to May 2026 (SpaceX report to the FCC). 9 million a day scales as N² (our maths).",
+    "Iridium 33 × Cosmos 2251, 10 Feb 2009: 11.7 km/s, ~2,300 catalogued fragments (NASA). 1 cm debris ≈ hand grenade: ESA.",
+    "Kessler & Cour-Palais 1978 (JGR). CRASH clock: Thiele et al., arXiv 2512.09643 (preprint): days today; minutes at 1M is our rough scaling.",
+    "Animation not to scale."
+  ],
+  "beats": [
+    { "id": "hook", "text": "What if a million satellites circled the Earth? Last month, US regulators licensed SpaceX to launch up to that many, as data centres for AI." },
+    { "id": "today", "text": "Right now, about 17,000 satellites are working, and two in three are Starlink. A million would sit just 25 kilometres apart, all racing at 27,000 kilometres an hour." },
+    { "id": "sky", "text": "After sunset, about half the lights in the sky would be satellites. And half of Hubble's photos would come back scratched." },
+    { "id": "rain", "text": "They don't last forever, either. At five years each, one would burn up every three minutes, leaving metal dust in the upper air." },
+    { "id": "dodge", "text": "Starlink already swerved 200,000 times in six months. With a million satellites, that's 9 million dodges a day." },
+    { "id": "crash", "text": "Miss one, and this happens. In 2009, two satellites collided at 42,000 kilometres an hour and left over 2,000 pieces. A one-centimetre piece hits like a hand grenade." },
+    { "id": "kessler", "text": "Each piece can smash another satellite, making more pieces. It's called Kessler syndrome, and it could close low orbit for decades." },
+    { "id": "twist", "text": "Here's the scary part. Today, if every satellite stopped dodging, one study puts the first big crash just days away. With a million? Minutes." },
+    { "id": "outro", "text": "So, is AI worth the night sky? Tell me below." }
+  ]
+}

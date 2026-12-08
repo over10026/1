@@ -7,13 +7,13 @@
 Grow a TikTok channel of animated "What if…?" science shorts: low-poly 3D sets, flat 2D cartoon people, a recurring capybara mascot, AI narration. Cadence: start at 1 a day, go to 2 a day once quality holds.
 
 ## Now
-- **Ready to post:** [[05 Geminids asteroid]] (**by 12 Dec**), [[06 Blind 60 seconds]], [[07 Santa physics]] (**by ~20 Dec**). Captions in each `caption.txt`. Ep 01 posted (~400 views, 16 likes in ~1 h); 02–04 delivered.
+- **Ready to post:** [[05 Geminids asteroid]] (**by 12 Dec**), [[06 Blind 60 seconds]], [[07 Santa physics]] (**by ~20 Dec**), [[08 Million satellites]] (Dec–Jan, topical). Captions in each `caption.txt`. Ep 01 posted (~400 views, 16 likes in ~1 h); 02–04 delivered.
 - **Look upgrade live:** post-FX (half-res AO, bloom, DOF on close-ups) from ep 07 on, ~1 s/frame (~35 min a render). See [[Style and Blender]], [[Pipeline]].
 - **Daily trends scan** runs as a scheduled task (06:43 UTC, first run 9 Dec) → `vault/Trends/`. See [[Trends]].
 
 ## Next
 1. Post Geminids by 12 Dec, Santa by ~20 Dec; log views / likes / avg watch % in each episode note.
-2. #22 1M satellites (FCC approval news), then #10 wet-bulb, #6 neutron-star sugar cube, #1 doctors, #18 Carrington, #8 seawater. Use `fx` on all new episodes.
+2. Next builds: #10 wet-bulb, #6 neutron-star sugar cube, #1 doctors, #18 Carrington, #8 seawater. Use `fx` on all new episodes.
 3. Read each day's `Trends/` file; promote strong ideas into [[Backlog]].
 4. Optional look work: light recipe per older set (town, road, hospital) so they match the winter set; consider a GLB hero asset from Blender.
 5. The user picks a handle and avatar ([[Brand]]).

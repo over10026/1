@@ -1,6 +1,7 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-08 · Satellites (#22) wording is "licensed up to a million", not "approved": the FCC order is a partial grant (launches cleared below 600 km only, none built). Twist = CRASH clock (days today → minutes at 1M, our rough N² scaling, labelled); end ask is a YES/NO comment question.
 - 2026-12-08 · Post-FX on for new episodes from 07 (half-res GTAO + bloom on emissives everywhere, DOF only on close-ups): ~1 s/frame, ~35 min a render. Old episodes render unchanged (opt-in `fx`). Applies the "best ideas" from [[Style and Blender]].
 - 2026-12-08 · Santa (#21) twist is the real NORAD story (1955 wrong number), not relativity: true, warm, and gives a share ask for Christmas Eve. The 1955 ad on screen is labelled RECREATED.
 - 2026-12-08 · Santa homes = children ÷ 2.4 (our assumption) and route from the travelling-salesman formula; both flagged as ours in the caption.
