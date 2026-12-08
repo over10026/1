@@ -1,12 +1,5 @@
-What if Earth lost gravity for 7 seconds? 🌍 Spoiler: you wouldn't float. The scary part is when it comes back.
+What if Earth lost gravity for 7 seconds? 🌍 You wouldn't float. The scary part is when it comes back. Friction or the Sun next? 👇
 
-The maths:
-• 7 s × 9.8 m/s² = 68.6 m/s ≈ 247 km/h. Ground rises ½·g·t² ≈ 240 m.
-• Rock under you is compressed by the weight above it. With no gravity it springs back and pushes everything up at exactly g, so it feels normal (Einstein's equivalence principle).
-• Earth's "breathing" mode rings every ~20.5 min (Park et al., Science 2005).
-• Swell ≈ 68.6 m/s × 1227 s ÷ 2π ≈ 13 km (our estimate). Stretch ≈ 0.2%, roughly 10× what rock can take.
-• 2004 Sumatra quake: the whole planet vibrated by ~1 cm and rang for weeks.
+Sources: 7 s × 9.8 m/s² ≈ 247 km/h · Earth's 20-min "ring": Park et al., Science 2005 · 2004 Sumatra quake rang the planet for weeks · 13 km swell is our estimate · animation not to scale
 
-Animation not to scale. What should we switch off next: friction or the Sun? 👇
-
-#whatif #science #physics #gravity #space #einstein #learnontiktok #animation
+#whatif #science #STEMTok #physics #gravity
