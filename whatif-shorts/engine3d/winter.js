@@ -2,7 +2,7 @@
 // night globe with city lights and the midnight line (nightGlobeSet). Village: 1 unit = 1 m, street along x at z = 0.
 import * as THREE from 'three';
 import { TAU, clamp, lerp, rnd, ease } from './core3d.js';
-import { C, mat, mesh, canvasTex, softTex, makeScene, spritePool } from './kit.js';
+import { C, mat, mesh, canvasTex, softTex, makeScene, spritePool, capybara } from './kit.js';
 import { globeSet } from './sets.js';
 import { ALL_LAND } from './geo.js';
 
@@ -107,7 +107,7 @@ export function sleighTeam() {
   }
   sl.add(mesh(new THREE.TorusGeometry(0.42, 0.1, 8, 16, PI), red, { pos: [1.35, 1.05, 0], rot: [0, 0, -PI / 2], scale: [1, 1, 7] }));
   const sack = new THREE.Group(); sack.position.set(-0.75, 1.0, 0); sl.add(sack);
-  sack.add(mesh(Sph(0.72, 14, 10), mat('#7a5230', { flatShading: true }), { pos: [0, 0.45, 0], scale: [1, 1.05, 0.95] }));
+  sack.add(mesh(Sph(0.72, 14, 10), mat('#9a6a3e', { flatShading: true }), { pos: [0, 0.45, 0], scale: [1, 1.05, 0.95] }));
   ['#3ecf8e', '#ffd34d', '#4f8de0', '#e2504a'].forEach((c, i) => sack.add(mesh(Box(0.35, 0.3, 0.35), mat(c), { pos: [-0.3 + i * 0.2, 1.05 + (i % 2) * 0.12, (i % 2 ? 1 : -1) * 0.2], rot: [0, i, 0.2 * i] })));
   const santa = makeSanta(); santa.group.position.set(0.35, 0.82, 0); santa.group.scale.setScalar(0.92); sl.add(santa.group);
   const deer = [];
@@ -122,7 +122,7 @@ export function sleighTeam() {
   plasma.position.set(14, 1.2, 0);
   const sheath = add(mesh(new THREE.ConeGeometry(3.2, 20, 24, 1, true), new THREE.MeshBasicMaterial({ color: C('#ff9a4a').multiplyScalar(2), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), { pos: [5, 1.2, 0], rot: [0, 0, PI / 2], cast: false }));
   const cone = add(mesh(new THREE.ConeGeometry(14, 60, 32, 1, true), new THREE.MeshBasicMaterial({ color: '#9fb8e8', transparent: true, opacity: 0, depthWrite: false, side: THREE.FrontSide, blending: THREE.AdditiveBlending }), { pos: [-14, 1.2, 0], rot: [0, 0, PI / 2], cast: false }));
-  const trail = Array.from({ length: 22 }, (_, i) => { const s = add(new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: '#ffd9a0', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }))); s.position.set(-2 - i * 6, 1.2, 0); return s; });
+  const trail = Array.from({ length: 44 }, (_, i) => { const s = add(new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: '#ffd9a0', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }))); s.position.set(-2 - i * 3, 1.2, 0); return s; });
   return {
     group: g, santa, sack, deer,
     update(t, st = {}) {
@@ -132,7 +132,7 @@ export function sleighTeam() {
       plasma.material.opacity = h; plasma.scale.setScalar(4 + 14 * h * (1 + 0.08 * Math.sin(t * 40)));
       sheath.material.opacity = 0.5 * h * (0.85 + 0.15 * Math.sin(t * 33));
       cone.material.opacity = 0.16 * clamp(st.shock || 0) * (0.9 + 0.1 * Math.sin(t * 25));
-      trail.forEach((s, i) => { const k = 1 - i / trail.length; s.material.opacity = clamp(st.streak || 0) * k * 0.8; s.scale.setScalar(3 + 5 * k); });
+      trail.forEach((s, i) => { const k = 1 - i / trail.length; s.material.opacity = clamp(st.streak || 0) * k * 0.6; s.scale.setScalar(4 + 6 * k); });
     },
   };
 }
@@ -212,13 +212,19 @@ export function villageSet() {
   snow.frustumCulled = false;
   const NG = windows.length * 22, gpos = new Float32Array(NG * 3), ggeo = new THREE.BufferGeometry();
   ggeo.setAttribute('position', new THREE.BufferAttribute(gpos, 3));
-  const glass = add(new THREE.Points(ggeo, new THREE.PointsMaterial({ size: 0.13, map: softTex, color: C('#cfe6ff').multiplyScalar(1.6), transparent: true, depthWrite: false, opacity: 0 })));
+  const glass = add(new THREE.Points(ggeo, new THREE.PointsMaterial({ size: 0.22, map: softTex, color: C('#d8ecff').multiplyScalar(2.6), transparent: true, depthWrite: false, opacity: 0, blending: THREE.AdditiveBlending })));
   glass.frustumCulled = false;
   const puffs = roofs.map(r => { const s = add(new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: '#eef3ff', transparent: true, opacity: 0, depthWrite: false }))); s.position.copy(r); return s; });
   const ring = add(mesh(new THREE.RingGeometry(0.9, 1, 96), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }), { rot: [-PI / 2, 0, 0], pos: [0, 0.08, 0], cast: false }));
   const team = sleighTeam(); add(team.group); team.group.rotation.order = 'YZX';
+  // mascot in a Santa hat
+  const capy = capybara({ scale: 0.8, seed: 4 }); add(capy.group);
+  const hat = new THREE.Group(); hat.position.set(1.2, 1.98, 0); hat.rotation.z = 0.45; capy.group.add(hat);
+  hat.add(mesh(new THREE.ConeGeometry(0.3, 0.7, 12), mat('#c3212e'), { pos: [0, 0.35, 0] }));
+  hat.add(mesh(new THREE.TorusGeometry(0.3, 0.08, 6, 16), mat('#f4f1ea', { roughness: 1 }), { rot: [PI / 2, 0, 0] }));
+  hat.add(mesh(Sph(0.1), mat('#f4f1ea', { roughness: 1 }), { pos: [0, 0.72, 0] }));
   return {
-    scene: S.scene, sky: S.sky, chimneys, roofs, windows, team, MOON,
+    scene: S.scene, sky: S.sky, chimneys, roofs, windows, team, capy, MOON,
     fx: { ao: { radius: 1.2 }, bloom: { strength: 0.55, threshold: 1.0 } },
     update(t, st = {}) {
       const ts = st.freeze ?? t, sk = st.snow ?? 1;
@@ -241,13 +247,15 @@ export function villageSet() {
       ggeo.attributes.position.needsUpdate = true;
       glass.material.opacity = sh >= 0 ? 1 : 0;
       puffs.forEach((p, i) => { const a = sh - Math.abs(p.position.x) / 900; const k = a > 0 ? clamp(a / 1.6) : 0; p.material.opacity = (st.puffs ?? 1) * (a > 0 ? 0.85 * (1 - k) : 0); p.scale.setScalar(3 + 14 * ease.out(k)); p.position.y = roofs[i].y + 2 * k; });
-      const rk = sh >= 0 ? clamp(sh / 0.9) : 1; ring.material.opacity = 0.7 * (1 - rk); ring.scale.setScalar(2 + 90 * ease.out(rk));
+      const rs = st.ring ?? sh, rk = rs >= 0 ? clamp(rs / 0.9) : 1; ring.material.opacity = 0.7 * (1 - rk); ring.scale.setScalar(2 + 90 * ease.out(rk));
       const T = st.team;
       team.group.visible = !!T;
       if (T) {
         team.group.position.set(...T.pos); team.group.rotation.set(T.roll || 0, T.yaw || 0, T.pitch || 0);
         team.group.scale.setScalar(T.scale ?? 1); team.update(t, T);
       }
+      const cp = st.capy; capy.group.visible = !!cp;
+      if (cp) { capy.group.position.set(...cp.pos); capy.group.rotation.y = cp.rotY ?? 0; capy.update(t, { mood: cp.mood || 'calm', blink: true, lookUp: cp.lookUp ?? 0 }); }
       halo.material.opacity = 0.35 * (st.moon ?? 1); moon.material.opacity = st.moon ?? 1;
     },
   };

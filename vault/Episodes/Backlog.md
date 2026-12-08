@@ -24,7 +24,7 @@ Post-by date matters more than rank. Hooks checked against news on 2026-12-08; n
 | # | Episode | News peg | Counter | Post by |
 |---|---|---|---|---|
 | 20 ★ | What if the asteroid behind the Geminids hit Earth? (Phaethon, ~5–6 km) | Geminids peak night of 13 Dec | DISTANCE TO IMPACT | **v1.1 rendered** (post by 12 Dec) → [[05 Geminids asteroid]] |
-| 21 ★ | What if Santa were real? Physics of one night (sonic booms, heat) | Christmas | HOMES LEFT, SLEIGH SPEED | 20 Dec |
+| 21 ★ | What if Santa were real? Physics of one night (sonic booms, heat) | Christmas | SLEIGH SPEED | **v1 rendered** (post by ~20 Dec) → [[07 Santa physics]] |
 | 22 ★ | What if 1 million satellites circled Earth? (night sky, Kessler cascade) | FCC approved SpaceX's 1M orbital data-centre sats, 25 Nov | SATELLITES IN ORBIT | Dec–Jan |
 | 23 | What if this super El Niño never ended? | WMO: strongest on record, peaks Dec–Jan | PACIFIC +°C | Jan |
 | 24 | What if every oil tanker stopped tomorrow? | Hormuz attacks / supply shock | DAYS WITHOUT OIL | any time |

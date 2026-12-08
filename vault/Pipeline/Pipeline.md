@@ -17,6 +17,8 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `space.js` (ep 05): `rock()`, `impactSet()`, `craterSet()`. `places.js` (ep 06): `hospitalSet()`, `airliner()` (faces +x, ~43 m long, 35 m span), `airportSet()` (`st.plane {pos,pitch,roll,yaw,gear}`, Euler 'YZX'). `makeFire` takes `axis:'r'` for a radial front.
 - `toon.js` extras: `spec.mask`, `spec.shades`, `hat:'scrub'` (`capColor`).
 - Desaturate a whole frame in `EP.post`: `globalCompositeOperation = 'saturation'` + grey fill at alpha k.
+- Post-FX (`core3d.js`, opt-in): `run({fx})`, `set.fx`, `shot.fx` (object or `t => ({…})`) merge in that order. `fx = {ao: {radius, intensity}, bloom: {strength, radius, threshold}, dof: {at: [x,y,z] | focus, aperture, maxblur}}`. Emissive/HDR colours above 1.0 bloom (`C(c).multiplyScalar(3)` on MeshBasic). `FX=0|1 node tools/render.mjs …` forces it off/on for A/B stills.
+- `winter.js` (ep 07): `villageSet()`, `sleighTeam()`, `makeSanta()`, `nightGlobeSet()`. Test harness: `episodes/_winter-test`.
 - `hud.js`: `titleCard`, `counter`, `readouts`, `chip`, `endCard`, `flash`, `richText` (`*word*` = italic yellow accent). `await hudReady` at the top of `shots.js`.
 - `tools/mix.py` SFX types: whoosh (stereo sweep), pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell, ping, bubbles; beds rain/fire/rumble/waves. Any cue takes `gain`, `pan` (−1..1), `shake`. Room reverb on voice and SFX, voice EQ/de-ess/compress chain, −14 LUFS.
 - Music: procedural score from cues `{type:'music', t, level 0–3, mood (curious|tense|wonder), bpm}` (first cue sets mood/bpm; 0 = silent drop on the beat, 1 pad, 2 + bass/plucks, 3 + drums). Ducked under the voice.
@@ -37,6 +39,8 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `person` arms: a custom arm must be given per side, `arms: [ARM, ARM]`. `arms: [[x,y],[x,y]]` is read as [left, right] and crashes (`p[0].slice`).
 - Chase cams on a moving plane: compute `from`/`look` from the plane's position in a `cam: t => …` function; fixed cams lose it. Front 3/4 at ~120 m (fov 36) fits a 43 m airliner in portrait.
 - `makeForest`: to lift trees onto terrain, shift `blobs[].y` and the trunk matrices (`setState` rebuilds leaf matrices from blobs).
+- Additive trail/streak sprites near the lens become giant blobs, and DOF blurs anything close into a beige disc: put cameras ahead of a streaking object, not beside its trail.
+- Facades facing away from the key light read black at night: stage close-ups on the lit side (village: houses at z < 0 face the moon).
 - Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
 - Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 

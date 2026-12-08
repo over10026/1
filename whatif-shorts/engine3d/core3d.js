@@ -213,9 +213,9 @@ function fxInit() {
   FX = { composer, rp, ao, dof, bloom, aoR: null };
 }
 const _fwd = new THREE.Vector3(), _at = new THREE.Vector3();
-function renderGL(set, shot) {
+function renderGL(set, shot, t) {
   let fx = FX_Q === '0' ? null : FX_Q === '1' ? { ao: true, bloom: true } : EP.fx;
-  if (fx) fx = { ...fx, ...(set.fx || {}), ...(shot.fx || {}) };
+  if (fx) fx = { ...fx, ...(set.fx || {}), ...((typeof shot.fx === 'function' ? shot.fx(t) : shot.fx) || {}) };
   if (!fx || !(fx.ao || fx.bloom || fx.dof)) return renderer.render(set.scene, camera);
   if (!FX) fxInit();
   if (set.sky) set.sky.mesh.userData.noAO = true;
@@ -253,7 +253,7 @@ function render(t) {
   const st = typeof shot.state === 'function' ? shot.state(t, lt, d) : (shot.state || {});
   if (set.sky) set.sky.mesh.position.copy(camera.position);
   set.update && set.update(t, st, lt, d);
-  renderGL(set, shot);
+  renderGL(set, shot, t);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.drawImage(glCanvas, 0, 0);

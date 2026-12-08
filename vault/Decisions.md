@@ -1,6 +1,9 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-08 · Post-FX on for new episodes from 07 (half-res GTAO + bloom on emissives everywhere, DOF only on close-ups): ~1 s/frame, ~35 min a render. Old episodes render unchanged (opt-in `fx`). Applies the "best ideas" from [[Style and Blender]].
+- 2026-12-08 · Santa (#21) twist is the real NORAD story (1955 wrong number), not relativity: true, warm, and gives a share ask for Christmas Eve. The 1955 ad on screen is labelled RECREATED.
+- 2026-12-08 · Santa homes = children ÷ 2.4 (our assumption) and route from the travelling-salesman formula; both flagged as ours in the caption.
 - 2026-12-08 · Geminids asteroid (#20) made first, blind 60 s (#4) second: Geminids has a hard date (peak night of 13 Dec, post by 12 Dec).
 - 2026-12-08 · No Blender rendering: every Blender path that beats our look costs 5–20 h a video on this CPU box. Improve three.js instead (light recipes, half-res GTAO, bloom on emissives, DOF on close-ups); Blender only for GLB assets and AO bakes. See [[Style and Blender]].
 - 2026-12-08 · Daily trends scan as a scheduled task (06:43 UTC, fresh session, phone push) writes `vault/Trends/YYYY-MM-DD.md`; good ideas get promoted into [[Backlog]] by hand. See [[Trends]].

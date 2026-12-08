@@ -1,0 +1,46 @@
+{
+ "title": "What if Santa really delivered every present in one night?",
+ "titleCard": "What if Santa really delivered every present in *one night*?",
+ "endCard": {
+  "question": "Who are you tracking *Santa* with?",
+  "ask": "Send this to them",
+  "sub": "Tracking starts 24 Dec · Sources in the caption"
+ },
+ "end_pad": 2.6,
+ "voice": {
+  "scratch_voice": "bm_fable",
+  "scratch_speed": 1.05,
+  "scratch_lang": "en-gb",
+  "beat_gap": 0.3,
+  "sentence_pause": 0.2,
+  "clause_pause": 0.07
+ },
+ "beats": [
+  { "id": "hook", "text": "What if Santa really delivered every present on Earth, all in one night?" },
+  { "id": "rules", "text": "That's 2.4 billion children in about a billion homes. If he chases midnight west across the time zones, he gets 31 hours.",
+    "say": "That's two point four billion children in about a billion homes. If he chases midnight west across the time zones, he gets thirty-one hours." },
+  { "id": "speed", "text": "His route stretches one and a half times the distance to the Sun. So the sleigh must average 2,000 km a second. That's 11 times faster than our fastest spacecraft.",
+    "say": "His route stretches one and a half times the distance to the Sun. So the sleigh must average two thousand kilometres a second. That's eleven times faster than our fastest spacecraft." },
+  { "id": "stop", "text": "Each house gets a ten-thousandth of a second. A thousand homes in a single blink." },
+  { "id": "boom", "text": "At Mach 6,000, his shock wave hits a thousand times harder than Concorde's boom, even 5 km away. Windows shatter for miles.",
+    "say": "At Mach six thousand, his shock wave hits a thousand times harder than Concorde's boom, even five kilometres away. Windows shatter for miles." },
+  { "id": "heat", "text": "And the air can't get out of the way. Every square metre of sleigh hits it with 300,000 times humanity's total power. The team burns up like a meteor.",
+    "say": "And the air can't get out of the way. Every square metre of sleigh hits it with three hundred thousand times humanity's total power. The team burns up like a meteor." },
+  { "id": "load", "text": "Then there's the sack. One kilogram per child is 2.4 million tonnes: ten of the world's biggest container ships. You'd need 18 million reindeer to pull it.",
+    "say": "Then there's the sack. One kilogram per child is two point four million tonnes: ten of the world's biggest container ships. You'd need eighteen million reindeer to pull it." },
+  { "id": "twist", "text": "But one part is real. In 1955, a wrong number in a Santa phone ad put kids through to a military air defence centre. The colonel on duty played along, and they've tracked Santa ever since." },
+  { "id": "outro", "text": "The tracker goes live again on Christmas Eve. Send this to whoever you're tracking Santa with." }
+ ],
+ "sources": [
+  "Children: 2.41 billion under 18 (UN World Population Prospects 2024).",
+  "Homes ≈ 1 billion assumes 2.4 children per home with children (our assumption; range 0.8–1.4 billion).",
+  "Window: midnight at Kiritimati (UTC+14) to 6 am in American Samoa (UTC−11) = 31 h (our arithmetic).",
+  "Route ≈ 230 million km: travelling-salesman estimate 0.7124·√(N·A) with 104 million km² of habitable land (UNEP/OWID); our arithmetic. Clustered real homes would shorten it.",
+  "Speed ≈ 2,060 km/s = Mach ≈ 6,000 ≈ 11× Parker Solar Probe (192 km/s, NASA, 24 Dec 2024).",
+  "Per home ≈ 1/9,000 s (111,600 s ÷ 1 billion).",
+  "Shock wave ≥ 1 atm out to ~5–12 km: order-of-magnitude line-blast estimate (ReVelle 1974); Concorde boom 93 Pa (NASA FS-016); windows break at 0.5–1 psi (NOAA).",
+  "Heating ½ρv³ ≈ 5.4×10¹⁸ W per m² ≈ 290,000× world primary energy use (592 EJ in 2024, Energy Institute).",
+  "Presents 2.4 million t at 1 kg per child (our assumption); MSC Irina ≈ 240,000 DWT; reindeer pull ~136 kg (Zoo New England) → ≈ 18 million.",
+  "NORAD Tracks Santa: 1955 wrong number in a Sears ad reached CONAD; Col. Harry Shoup played along (NPR 2014). 2024: 975 volunteers, 380,000 calls (NORAD 2025 media kit)."
+ ]
+}
