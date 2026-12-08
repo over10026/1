@@ -15,12 +15,13 @@ Grow a TikTok channel of animated "What if…?" science shorts: low-poly 3D sets
 1. Get the user's feedback on episode 01 (visuals, pacing).
 2. The draft caption is in `episodes/gravity-7-seconds/caption.txt`. Post it once the user approves the video.
 3. Episode template (`episodes/_template/`) for faster episodes. Next episode from [[Backlog]].
-4. Re-cut [[00 Amazon no rain]] with the new HUD (lower priority).
+4. The user picks a handle and avatar ([[Brand]]).
+5. Re-cut [[00 Amazon no rain]] with the new HUD (lower priority).
 
 ## Blockers
 - `git commit`/`push` was blocked by the auto-mode permission check (2026-12-07). Asked the user for approval. Still awaiting approval. Uncommitted: engine changes (hud/sets/geo/kit/core3d/toon), the gravity episode, `voice.py`/`mix.py`, fonts, voice samples, this vault and `CLAUDE.md`.
 - ElevenLabs: optional. If the user buys a plan, recommend Creator for 2 a day, or Starter at $1 as a trial (see [[Voice]]).
 
 ## Map
-[[Decisions]] · [[Blueprint summary]] · [[Data]] · [[Backlog]] · [[House style]] · [[Pipeline]] · [[Voice]] · [[Playbook]]
+[[Decisions]] · [[Blueprint summary]] · [[Data]] · [[Backlog]] · [[House style]] · [[Pipeline]] · [[Voice]] · [[Playbook]] · [[Brand]]
 Full research doc (Claude Docs): https://claude.ai/artifact/FzXSDaCBU6csUVruSmeb9W
