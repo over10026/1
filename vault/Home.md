@@ -14,7 +14,7 @@ Grow a TikTok channel of animated "What if…?" science shorts: low-poly 3D sets
 ## Next
 1. User compares 03 vs 04 (and posts). Log views / likes / avg watch % per episode in its note; pick the stronger format for the next batch.
 2. If ep 02 isn't posted yet: rebuild it with the new voice flow + mix (`./make.sh episodes/ice-melts-tonight`, ~12 min; re-voicing shifts cues, so check stills first).
-3. Episode template (`episodes/_template/`); next ideas from [[Backlog]] (#10 wet-bulb, #4 blind 60 s).
+3. Topical batch from [[Backlog]]: #20 Geminids asteroid (post by 12 Dec), #21 Santa physics (by 20 Dec), #22 1M satellites. Then #4 blind 60 s / #10 wet-bulb.
 4. The user picks a handle and avatar ([[Brand]]).
 
 ## Blockers

@@ -18,4 +18,16 @@ Ranked. Status: idea / scripting / production / posted. Make-first picks marked 
 | 15 | Atlantic conveyor belt stops | Amazon sequel | YEARS | idea |
 | 18 | Carrington-class solar storm tomorrow | space news | HOURS UNTIL IMPACT | idea |
 
-**Avoid:** Earth stops spinning, weight on other planets, the Sun vanishes, role swaps, anyone else's 10M+ premise.
+## Topical (news-pegged, Dec 2026)
+Post-by date matters more than rank. Hooks checked against news on 2026-12-08; numbers still to verify in scripting.
+
+| # | Episode | News peg | Counter | Post by |
+|---|---|---|---|---|
+| 20 ★ | What if the asteroid behind the Geminids hit Earth? (Phaethon, ~5–6 km) | Geminids peak night of 13 Dec | DISTANCE TO IMPACT | 12 Dec |
+| 21 ★ | What if Santa were real? Physics of one night (sonic booms, heat) | Christmas | HOMES LEFT, SLEIGH SPEED | 20 Dec |
+| 22 ★ | What if 1 million satellites circled Earth? (night sky, Kessler cascade) | FCC approved SpaceX's 1M orbital data-centre sats, 25 Nov | SATELLITES IN ORBIT | Dec–Jan |
+| 23 | What if this super El Niño never ended? | WMO: strongest on record, peaks Dec–Jan | PACIFIC +°C | Jan |
+| 24 | What if every oil tanker stopped tomorrow? | Hormuz attacks / supply shock | DAYS WITHOUT OIL | any time |
+| 25 | What if a nuke went off in space? (1962 Starfish Prime, satellites) | Satellite megaconstellations | SATELLITES LEFT | any time |
+
+**Avoid:** real-war strike scenarios on real countries (e.g. a nuke on Ukraine), Earth stops spinning, weight on other planets, the Sun vanishes, role swaps, anyone else's 10M+ premise.
