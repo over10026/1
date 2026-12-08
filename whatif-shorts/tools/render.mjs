@@ -24,7 +24,7 @@ const data = {
 };
 // 3D episodes (shots.js) use ES modules, which need http://; 2D episodes load from file://
 const is3d = fs.existsSync(path.join(epDir, 'shots.js'));
-const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json' };
+const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2' };
 let server = null, url;
 if (is3d) {
   server = http.createServer((req, res) => {

@@ -155,6 +155,19 @@ def down():
     return norm(lp(x, 2500), 0.45)
 
 
+def bell(d=3.2):
+    """Struck bell: inharmonic partials with long decays (gravity returns / Earth rings)."""
+    t = tt(d)
+    f0 = 196.0
+    x = np.zeros(len(t))
+    for ratio, amp, dec in ((0.5, 0.5, 2.6), (1.0, 1.0, 2.0), (1.183, 0.45, 1.4), (1.506, 0.35, 1.1), (2.0, 0.3, 0.9), (2.514, 0.2, 0.6), (3.011, 0.12, 0.45)):
+        x += amp * np.sin(2 * np.pi * f0 * ratio * t + RNG.uniform(0, 6.28)) * np.exp(-t / dec)
+    x *= 1 + 0.08 * np.sin(2 * np.pi * 4.5 * t)  # slow beating
+    strike = np.zeros(len(t)); m = int(0.03 * SR)
+    strike[:m] = bp(noise(0.03), 2000, 8000) * env_ad(m, 0.0005, 0.006)
+    return norm(x + 0.6 * strike, 0.6)
+
+
 def bed(d, kind, fade_in=0.15, fade_out=0.4):
     n = noise(d)
     if kind == "rain":
@@ -183,7 +196,7 @@ def bed(d, kind, fade_in=0.15, fade_out=0.4):
 
 
 GAIN = {"whoosh": 0.42, "pop": 0.4, "tick": 0.32, "click": 0.55, "zip": 0.5, "impact": 0.6, "wobble": 0.4, "riser": 0.35,
-        "count": 0.35, "crack": 0.65, "down": 0.45, "tear": 0.45, "rain": 0.4, "fire": 0.45, "rumble": 0.45}
+        "count": 0.35, "crack": 0.65, "down": 0.45, "tear": 0.45, "rain": 0.4, "fire": 0.45, "rumble": 0.45, "bell": 0.5}
 
 
 def make_sfx(c):
@@ -200,6 +213,7 @@ def make_sfx(c):
     if k == "crack": return crack()
     if k == "down": return down()
     if k == "tear": return tear()
+    if k == "bell": return bell(c.get("dur", 3.2))
     if k in ("rain", "fire", "rumble"):
         return bed(c["dur"], k, fade_in=c.get("fadeIn", 0.15), fade_out=0.08 if k == "rain" and c["t"] == 0 else 0.5)
     raise ValueError(k)

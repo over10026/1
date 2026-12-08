@@ -159,7 +159,15 @@ def timings_from_audio(a, beats, offset=0.0):
         all_words += ws
     weights = [sum(syllables(w) for w in all_words[s:e]) for s, e, _ in ph]
     gaps, span = find_gaps(a)
-    spans = anchor_phrases(ph, weights, gaps, span)
+    try:
+        spans = anchor_phrases(ph, weights, gaps, span)
+    except SystemExit:
+        # no usable pauses: spread phrases over the speech span by syllable weight
+        tot, t, spans = sum(weights), span[0], []
+        for wgt in weights:
+            d = (span[1] - span[0]) * wgt / tot
+            spans.append((t, t + d)); t += d
+        print(f"  note: no pause alignment for beat(s) {', '.join(b['id'] for b in beats)}; used syllable weights")
     out = [[] for _ in beats]
     for (s, e, _), (t0, t1), bi in zip(ph, spans, owner):
         out[bi] += words_in(t0 + offset, t1 + offset, all_words[s:e])
@@ -198,12 +206,11 @@ def timings_from_transcript(words_json, beats):
     return out
 
 
-def write_timings(ep, beats, words, duration, audio_name):
+def write_timings(ep, beats, words, duration, audio_name, end_pad=1.0):
     res = []
     for i, (b, ws) in enumerate(zip(beats, words)):
         start = 0.0 if i == 0 else round(ws[0]["s"] - 0.12, 3)
         res.append({"id": b["id"], "label": b.get("label", ""), "start": start, "words": ws})
-    end_pad = 1.0
     total = round(max(duration, res[-1]["words"][-1]["e"]) + end_pad, 3)
     for i, r in enumerate(res):
         r["end"] = res[i + 1]["start"] if i + 1 < len(res) else total
@@ -220,7 +227,7 @@ def cmd_scratch(ep, spec):
     parts, words, t = [], [], 0.0
     for b in spec["beats"]:
         audio, sr = k.create(b.get("say", b["text"]), voice=v.get("scratch_voice", "af_heart"),
-                             speed=v.get("scratch_speed", 1.1), lang="en-us")
+                             speed=v.get("scratch_speed", 1.1), lang=v.get("scratch_lang", "en-us"))
         if sr != SR:
             raise SystemExit(f"unexpected sample rate {sr}")
         audio = audio.astype(np.float32)
@@ -229,7 +236,7 @@ def cmd_scratch(ep, spec):
         t += (len(audio) + len(gap)) / SR
     full = np.concatenate(parts)
     sf.write(ep / "voiceover.wav", full, SR)
-    write_timings(ep, spec["beats"], words, len(full) / SR, "voiceover.wav")
+    write_timings(ep, spec["beats"], words, len(full) / SR, "voiceover.wav", spec.get("end_pad", 1.0))
 
 
 def cmd_align(ep, spec, audio, words_json):
@@ -239,7 +246,7 @@ def cmd_align(ep, spec, audio, words_json):
         words = timings_from_transcript(words_json, spec["beats"])
     else:
         words = timings_from_audio(a, spec["beats"])
-    write_timings(ep, spec["beats"], words, len(a) / SR, "voiceover.wav")
+    write_timings(ep, spec["beats"], words, len(a) / SR, "voiceover.wav", spec.get("end_pad", 1.0))
 
 
 if __name__ == "__main__":

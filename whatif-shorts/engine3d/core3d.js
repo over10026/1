@@ -79,14 +79,14 @@ export function place(p, height) {
 }
 
 // ---------------------------------------------------------------- captions (small, centred, white)
-function chunks(maxWords) {
+function chunks(maxWords, maxLen = 16) {
   const out = [];
   for (const b of TIM.beats) {
     let cur = [];
     const flush = () => { if (cur.length) out.push({ words: cur, beat: b.id }); cur = []; };
     for (const w of b.words) {
       const len = cur.reduce((a, x) => a + x.w.length + 1, 0) + w.w.length;
-      if (cur.length && (cur.length >= maxWords || len > 16)) flush();
+      if (cur.length && (cur.length >= maxWords || len > maxLen)) flush();
       cur.push(w);
       if (/[.,:;?!…]$/.test(w.w)) flush();
     }
@@ -102,10 +102,13 @@ function chunks(maxWords) {
 }
 let CH = null;
 export function drawCaptions(t, y = 1335) {
-  CH = CH || chunks(EP.chunkMax || 3);
+  const line = EP.captionStyle === 'line';
+  CH = CH || (line ? chunks(EP.chunkMax || 8, EP.lineMax || 30) : chunks(EP.chunkMax || 3));
   const c = CH.find(c => t >= c.s && t < c.e);
   if (!c) return;
+  if (EP.captionsOff && EP.captionsOff(t)) return;
   const txt = c.words.map(w => w.w.replace(/…$/, '...')).join(' ');
+  if (line) return drawLine(txt, t, c, y);
   let size = 66;
   ctx.font = `800 ${size}px ${FONT}`;
   const w = ctx.measureText(txt).width;
@@ -118,6 +121,34 @@ export function drawCaptions(t, y = 1335) {
   ctx.strokeStyle = '#141414'; ctx.lineWidth = size * 0.2; ctx.strokeText(txt, 0, 0);
   ctx.fillStyle = '#fff'; ctx.fillText(txt, 0, 0);
   ctx.restore();
+}
+
+// one short subtitle line (house style): Inter 600, white, soft shadow, fades in
+function drawLine(txt, t, c, y) {
+  let size = 50;
+  ctx.font = `600 ${size}px ${FONT}`;
+  const w = ctx.measureText(txt).width;
+  if (w > 800) { size *= 800 / w; ctx.font = `600 ${size}px ${FONT}`; }
+  const a = Math.min(ease.out(prog(t, c.s, c.s + 0.12)), ease.out(prog(t, c.e, c.e - 0.1)));
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
+  ctx.strokeStyle = 'rgba(10,10,12,0.55)'; ctx.lineWidth = 6; ctx.strokeText(txt, W / 2 - 10, y);
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#fff'; ctx.fillText(txt, W / 2 - 10, y);
+  ctx.restore();
+}
+
+// camera along a smooth path: points/looks = [[x,y,z], ...] (1+ each). Use as a shot's `cam`.
+export function camPath(points, looks, o = {}) {
+  const pts = points.map(v3), lks = (Array.isArray(looks[0]) ? looks : [looks]).map(v3);
+  const curve = a => (a.length > 1 ? new THREE.CatmullRomCurve3(a, false, 'centripetal') : { getPoint: () => a[0].clone() });
+  const cp = curve(pts), cl = curve(lks), e = ease[o.ease || 'inOut'];
+  return (t, lt, d) => {
+    const k = e(clamp(lt / d)), p = cp.getPoint(k), l = cl.getPoint(k);
+    return { from: [p.x, p.y, p.z], look: [l.x, l.y, l.z], fov: o.fov || 40, fovTo: o.fovTo, handheld: o.handheld ?? 0.02, ease: 'linear' };
+  };
 }
 
 // ---------------------------------------------------------------- shot timeline
@@ -173,6 +204,7 @@ function render(t) {
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.28)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   drawCaptions(t, EP.captionY || 1335);
+  if (EP.hud) EP.hud(t, shot);
 }
 
 export function run(ep) {

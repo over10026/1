@@ -122,6 +122,7 @@ const ARM = {
   point: [[250, -585], [395, -615]],
   wave: [[240, -655], [262, -805]],
   cheek: [[215, -500], [150, -650]],
+  pour: [[235, -600], [330, -760]],
 };
 function arm(side, pose, t) {
   const p = ARM[pose] || ARM.down;

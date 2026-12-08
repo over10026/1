@@ -291,3 +291,57 @@ export function makeStream(points /* Vector3[] */, n = 400, { size = 0.5, width 
     },
   };
 }
+
+// ---------------------------------------------------------------- mascot: low-poly capybara (faces +x, feet at y=0, ~1.9 tall)
+// update(t, { mood: 'calm'|'alarmed'|'happy', float: 0..1, blink: true })
+export function capybara({ scale = 1, fur = '#a8754a', seed = 1 } = {}) {
+  const g = new THREE.Group(), rig = new THREE.Group();
+  g.add(rig);
+  const F = mat(fur, { flatShading: true }), D = mat('#7a5233', { flatShading: true }), K = mat('#1a1411', { roughness: 0.35 }),
+    WH = mat('#fbfbf7', { roughness: 0.4 });
+  const dod = r => new THREE.DodecahedronGeometry(r, 0);
+  const body = mesh(dod(1), F, { pos: [0, 1.0, 0], scale: [1.32, 0.86, 0.82] });
+  const head = new THREE.Group(); head.position.set(1.12, 1.42, 0);
+  head.add(mesh(dod(0.62), F, { pos: [0.2, 0, 0], scale: [1.2, 0.86, 0.8] }));
+  head.add(mesh(new THREE.BoxGeometry(0.58, 0.5, 0.6), D, { pos: [0.78, -0.12, 0], rot: [0, 0, -0.08] }));
+  head.add(mesh(new THREE.BoxGeometry(0.06, 0.12, 0.32), K, { pos: [1.08, 0.0, 0] }));
+  const ears = [-1, 1].map(s => { const e = mesh(dod(0.13), D, { pos: [-0.05, 0.46, s * 0.3], scale: [0.7, 1, 0.6] }); head.add(e); return e; });
+  const eyes = [-1, 1].map(s => {
+    const eg = new THREE.Group(); eg.position.set(0.42, 0.2, s * 0.36);
+    const white = mesh(new THREE.SphereGeometry(0.1, 10, 8), WH, { cast: false });
+    const pupil = mesh(new THREE.SphereGeometry(0.075, 10, 8), K, { pos: [0.04, 0, s * 0.02], cast: false });
+    eg.add(white, pupil); head.add(eg); return { eg, white, pupil };
+  });
+  const lids = [-1, 1].map(s => { const l = mesh(new THREE.SphereGeometry(0.115, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), F, { pos: [0.42, 0.2, s * 0.36], cast: false }); head.add(l); return l; });
+  const legs = [[0.75, 0.42], [0.75, -0.42], [-0.75, 0.42], [-0.75, -0.42]].map(([x, z]) => {
+    const p = new THREE.Group(); p.position.set(x, 0.62, z);
+    p.add(mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.62, 6), F, { pos: [0, -0.31, 0] }));
+    p.add(mesh(new THREE.BoxGeometry(0.26, 0.08, 0.2), D, { pos: [0.04, -0.6, 0] }));
+    rig.add(p); return p;
+  });
+  rig.add(body, head);
+  g.scale.setScalar(scale);
+  return {
+    group: g,
+    update(t, st = {}) {
+      const mood = st.mood || 'calm', fl = st.float || 0;
+      const alarmed = mood === 'alarmed';
+      // breathing + idle head motion
+      body.scale.y = 0.86 * (1 + 0.015 * Math.sin(t * 2.2 + seed));
+      head.rotation.z = (alarmed ? 0.12 : 0.03 * Math.sin(t * 0.7 + seed)) + (st.lookUp || 0);
+      head.rotation.y = alarmed ? 0.18 * Math.sin(t * 7) : 0.08 * Math.sin(t * 0.45 + seed);
+      // eyes: calm = sleepy half-closed lids; alarmed = wide
+      const blink = st.blink !== false && (t * 0.37 + seed * 0.13) % 1 < 0.035;
+      lids.forEach((l, i) => {
+        l.visible = !alarmed;
+        l.rotation.set(0, 0, blink ? -0.15 : mood === 'happy' ? -0.9 : -1.15);
+      });
+      eyes.forEach(e => { const s = alarmed ? 1.35 : 1; e.eg.scale.set(s, s, s); });
+      ears.forEach((e, i) => { e.rotation.x = (i ? -1 : 1) * (alarmed ? 0.5 : 0.15); e.position.y = alarmed ? 0.52 : 0.46; });
+      // floating: legs splay, slow tumble
+      legs.forEach((p, i) => { p.rotation.z = fl * (i < 2 ? 0.6 : -0.6) * (1 + 0.15 * Math.sin(t * 3 + i)); p.rotation.x = fl * (i % 2 ? 0.3 : -0.3); });
+      rig.rotation.z = fl * 0.25 * Math.sin(t * 0.8);
+      rig.position.y = alarmed && !fl ? Math.abs(Math.sin(t * 9)) * 0.08 : 0;
+    },
+  };
+}

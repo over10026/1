@@ -1,0 +1,73 @@
+{
+  "title": "What if Earth lost gravity for 7 seconds?",
+  "titleCard": "What if Earth lost *gravity* for 7 seconds?",
+  "endCard": {
+    "question": "What should we switch off next: *friction* or the *Sun*?",
+    "ask": "Comment your pick",
+    "sub": "Sources and maths in the caption"
+  },
+  "end_pad": 2.6,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb"
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "What if Earth lost gravity for 7 seconds? Everyone thinks we'd float away.",
+      "say": "What if Earth lost gravity for seven seconds? Everyone thinks we'd float away."
+    },
+    {
+      "id": "flip",
+      "text": "We wouldn't. Watch."
+    },
+    {
+      "id": "off",
+      "text": "Gravity off... and nothing happens. The kid on the trampoline lands on time. Your coffee still pours."
+    },
+    {
+      "id": "why",
+      "text": "The rock beneath you is squeezed like a spring by the weight above it. Without gravity, it springs back, and pushes the ground up exactly as fast as you'd normally fall."
+    },
+    {
+      "id": "einstein",
+      "text": "Einstein knew it: being pushed up feels exactly like gravity."
+    },
+    {
+      "id": "speed",
+      "text": "But that means the whole planet is expanding. By second 7, the ground is rising at 247 km/h.",
+      "say": "But that means the whole planet is expanding. By second seven, the ground is rising at two hundred and forty-seven kilometres an hour."
+    },
+    {
+      "id": "back",
+      "text": "Then gravity comes back... and nothing stops all that motion."
+    },
+    {
+      "id": "ring",
+      "text": "Earth overshoots, springs back, and starts ringing like a bell. Every 20 minutes, it swells by about 13 km, then shrinks.",
+      "say": "Earth overshoots, springs back, and starts ringing like a bell. Every twenty minutes, it swells by about thirteen kilometres, then shrinks."
+    },
+    {
+      "id": "crack",
+      "text": "The crust is stretched ten times past breaking. Earthquakes everywhere, at once, again and again."
+    },
+    {
+      "id": "real",
+      "text": "Earth really can ring. After the 2004 Sumatra earthquake, the whole planet rang for weeks. By about a centimetre.",
+      "say": "Earth really can ring. After the two thousand and four Sumatra earthquake, the whole planet rang for weeks. By about a centimetre."
+    },
+    {
+      "id": "outro",
+      "text": "So what should we switch off next? Friction, or the Sun?"
+    }
+  ],
+  "sources": [
+    "Speed and rise after 7 s at 9.8 m/s²: v = 68.6 m/s ≈ 247 km/h, h = ½gt² ≈ 240 m (arithmetic).",
+    "Equivalence principle: in a uniform field, removing g leaves every supported element accelerating at g with unchanged stress; locally indistinguishable from gravity.",
+    "Earth's breathing mode 0S0 period ≈ 1227 s (≈20.5 min): Park et al., Science 308:1139 (2005); AGU 2005 abstract.",
+    "Swell ≈ v/ω = 68.6 m/s × 1227 s / 2π ≈ 13 km: our order-of-magnitude estimate.",
+    "Peak surface strain ≈ 13/6371 ≈ 0.2% vs ~0.01–0.04% tensile failure strain of rock: ~5–20× past breaking (estimate).",
+    "2004 Sumatra–Andaman quake vibrated the whole planet by ~1 cm and it rang for weeks (UCSC news 2005; NBC/Science 2005)."
+  ]
+}
