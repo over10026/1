@@ -32,6 +32,7 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - 2D actors (`person`) always draw over the 3D render: keep their lanes clear of props they'd pass behind.
 - 2D close-ups read best on a white `card()` over a dimmed 3D background, kept inside y 840–1300.
 - Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
+- Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 
 ## Environment gotchas
 - Use the global Playwright. A local `node_modules/playwright` breaks rendering (version mismatch). Don't `npm install` packages; use `npm pack` and copy files.
