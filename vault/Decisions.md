@@ -1,6 +1,11 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-08 · Geminids asteroid (#20) made first, blind 60 s (#4) second: Geminids has a hard date (peak night of 13 Dec, post by 12 Dec).
+- 2026-12-08 · No Blender rendering: every Blender path that beats our look costs 5–20 h a video on this CPU box. Improve three.js instead (light recipes, half-res GTAO, bloom on emissives, DOF on close-ups); Blender only for GLB assets and AO bakes. See [[Style and Blender]].
+- 2026-12-08 · Daily trends scan as a scheduled task (06:43 UTC, fresh session, phone push) writes `vault/Trends/YYYY-MM-DD.md`; good ideas get promoted into [[Backlog]] by hand. See [[Trends]].
+- 2026-12-08 · Kokoro mispronounces names: respell in `say` only ("Phaethon" → "Fayathon"); on-screen text keeps the real spelling.
+- 2026-12-08 · Sped-up or slowed counters are labelled on screen ("SHOWN 1.7× FASTER") so the real duration stays honest.
 - 2026-12-08 · Topical ideas are fine (user asked for current-news hooks) but not attack scenarios on real countries in active wars: real victims, likely TikTok restriction, off-brand fear. Use the science angle instead (e.g. nuke in space, oil tankers stop).
 - 2026-12-08 · Ep 01 posted: ~400 views, 16 likes in ~1 h. User feedback: voice flow, SFX and visuals need work → this round fixes all three and makes 2 episodes to compare (friction = myth-flip countdown like ep 01; trench = descent with a depth counter).
 - 2026-12-08 · Voice flow: trim silence per beat and join with 0.3 s gaps (was ~1 s), Kokoro sentence pause 0.2 s, clause 0.07 s. Bigger pauses only where a beat sets `pause`.

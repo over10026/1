@@ -4,7 +4,7 @@ Ranked. Status: idea / scripting / production / posted. Make-first picks marked 
 | # | Episode | Family | Counter | Status |
 |---|---|---|---|---|
 | 7 ★ | What if Earth lost gravity for 7 seconds? | physics extreme | GRAVITY RETURNS IN 7.00 | **v1 done** → [[01 Gravity 7 seconds]] |
-| 4 ★ | What if everyone went blind for 60 seconds? | everyone loses | SIGHT RETURNS IN 60.00 | idea (backup) |
+| 4 ★ | What if everyone went blind for 60 seconds? | everyone loses | SIGHT RETURNS IN 60.00 | **v1 rendered** → [[06 Blind 60 seconds]] |
 | 10 ★ | What if your city hit a 35 °C wet-bulb day? | physics extreme | WET-BULB °C, BODY TEMP | idea |
 | 14 ★ | What if all the ice on Earth melted tonight? (+66 m) | Amazon sequel | SEA LEVEL +0 → +65.64 m | **v1 rendered** → [[02 Ice melts tonight]] |
 | 19 ★ | What if friction vanished for 5 seconds? | physics extreme | FRICTION RETURNS IN 5.00 | **v1 rendered** → [[03 Friction 5 seconds]] |
@@ -23,7 +23,7 @@ Post-by date matters more than rank. Hooks checked against news on 2026-12-08; n
 
 | # | Episode | News peg | Counter | Post by |
 |---|---|---|---|---|
-| 20 ★ | What if the asteroid behind the Geminids hit Earth? (Phaethon, ~5–6 km) | Geminids peak night of 13 Dec | DISTANCE TO IMPACT | 12 Dec |
+| 20 ★ | What if the asteroid behind the Geminids hit Earth? (Phaethon, ~5–6 km) | Geminids peak night of 13 Dec | DISTANCE TO IMPACT | **v1.1 rendered** (post by 12 Dec) → [[05 Geminids asteroid]] |
 | 21 ★ | What if Santa were real? Physics of one night (sonic booms, heat) | Christmas | HOMES LEFT, SLEIGH SPEED | 20 Dec |
 | 22 ★ | What if 1 million satellites circled Earth? (night sky, Kessler cascade) | FCC approved SpaceX's 1M orbital data-centre sats, 25 Nov | SATELLITES IN ORBIT | Dec–Jan |
 | 23 | What if this super El Niño never ended? | WMO: strongest on record, peaks Dec–Jan | PACIFIC +°C | Jan |

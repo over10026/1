@@ -1,0 +1,78 @@
+{
+ "title": "What if the asteroid behind the Geminids hit Earth?",
+ "titleCard": "What if the asteroid behind the *Geminids* hit Earth?",
+ "endCard": {
+  "question": "Who are you watching the *Geminids* with?",
+  "ask": "Send this to them",
+  "sub": "Peak: night of 13 Dec · Sources in the caption"
+ },
+ "end_pad": 2.6,
+ "voice": {
+  "scratch_voice": "bm_fable",
+  "scratch_speed": 1.05,
+  "scratch_lang": "en-gb",
+  "beat_gap": 0.3,
+  "sentence_pause": 0.2,
+  "clause_pause": 0.07
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "text": "These are the Geminids, dust from an asteroid called Phaethon. But what if the asteroid itself hit Earth?",
+   "say": "These are the Geminids, dust from an asteroid called Fayathon. But what if the asteroid itself hit Earth?"
+  },
+  {
+   "id": "rules",
+   "text": "Phaethon is 5 km wide and moves at 35 km every second. From as far away as the Moon, it gets here in three hours.",
+   "say": "Fayathon is five kilometres wide and moves at thirty-five kilometres every second. From as far away as the Moon, it gets here in three hours."
+  },
+  {
+   "id": "entry",
+   "text": "It crosses the whole atmosphere in about three seconds.",
+   "pause": 0.35
+  },
+  {
+   "id": "impact",
+   "text": "Impact. About 20 million megatons, over a billion Hiroshimas. That's the same league as the asteroid that ended the dinosaurs.",
+   "say": "Impact. About twenty million megatons, over a billion Hiroshimas. That's the same league as the asteroid that ended the dinosaurs."
+  },
+  {
+   "id": "crater",
+   "text": "It blasts a crater 70 km wide, and the ground shakes as hard as the biggest earthquake ever recorded.",
+   "say": "It blasts a crater seventy kilometres wide, and the ground shakes as hard as the biggest earthquake ever recorded."
+  },
+  {
+   "id": "ejecta",
+   "text": "Molten rock thrown into space falls back around the world as countless shooting stars. Near the crater, forests catch fire."
+  },
+  {
+   "id": "winter",
+   "text": "Then smoke and dust dim the Sun for months, and crops fail worldwide.",
+   "pause": 0.5
+  },
+  {
+   "id": "twist",
+   "text": "Relax. Phaethon won't hit us. Its next close pass is in 2093, almost 3 million km away, nearly eight times farther than the Moon.",
+   "say": "Relax. Fayathon won't hit us. Its next close pass is in twenty ninety-three, almost three million kilometres away, nearly eight times farther than the Moon."
+  },
+  {
+   "id": "dust",
+   "text": "All that reaches us is its dust, grains like sand. That's the show."
+  },
+  {
+   "id": "outro",
+   "text": "The Geminids peak on the night of December 13th. Send this to whoever you're watching them with.",
+   "say": "The Geminids peak on the night of December the thirteenth. Send this to whoever you're watching them with."
+  }
+ ],
+ "sources": [
+  "Phaethon size: Arecibo radar, >6 km across at the equator; volume-equivalent 5.1–5.8 km (Taylor et al. 2019; Hanuš et al. 2018).",
+  "Density 1.5–1.7 g/cm³ (Hanuš et al. 2018), so mass ≈ 1.2–1.5 × 10^14 kg (our arithmetic).",
+  "Speed: Geminid meteors hit the atmosphere at about 35 km/s; Phaethon shares their orbit.",
+  "Energy ≈ ½mv² ≈ 7–9 × 10^22 J ≈ 20 million megatons ≈ 1.3 billion Hiroshimas (15 kt). Chicxulub estimates: 10^23–4 × 10^23 J.",
+  "Crater ~70 km and magnitude ~9.5: Collins, Melosh & Marcus 2005 scaling laws (Earth Impact Effects Program), our calculation for 5.5 km, 1.6 g/cm³, 35 km/s, 45°.",
+  "Global climate effects above ~10^5–10^6 Mt (Toon et al. 1997, Reviews of Geophysics).",
+  "Next close approach: 14 Dec 2093 at 0.0198 au = 2.96 million km = 7.7 lunar distances (NASA JPL).",
+  "Geminids 2026 peak: night of 13–14 Dec (IMO, EarthSky)."
+ ]
+}

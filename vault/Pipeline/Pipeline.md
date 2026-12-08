@@ -14,6 +14,9 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `toon.js`: 2D characters (arm poses incl. `pour`, or custom `[[elbowX,elbowY],[handX,handY]]`; `pose.prop(ctx)` draws a held object between body and hands), faces, callouts.
 - `sets.js` (new for ep 03): `roadSet()` (road bends left at x 0; `st: carX, brake, steer, wheelAng, trail, x0`), `faultSet()` (strike-slip block; `st: stress, slip, glow, arrows, dust`), globe `st.faults` (plate lines `FAULTS`) + `st.faultQuakes` (rings on `FAULT_PTS`), town `{bunting:true}` + `st.bunting` drop, `st.slide` myth (`slideXZ` for 2D actors).
 - `ocean.js` (ep 04): `oceanSet()` (st: depth, lights, mood, creatures, floor, bag, puff, sink, subYaw, pitch), `makeSub()`, `trenchCutawaySet()` (1 unit = 1 km). `M2U = 0.06`.
+- `space.js` (ep 05): `rock()`, `impactSet()`, `craterSet()`. `places.js` (ep 06): `hospitalSet()`, `airliner()` (faces +x, ~43 m long, 35 m span), `airportSet()` (`st.plane {pos,pitch,roll,yaw,gear}`, Euler 'YZX'). `makeFire` takes `axis:'r'` for a radial front.
+- `toon.js` extras: `spec.mask`, `spec.shades`, `hat:'scrub'` (`capColor`).
+- Desaturate a whole frame in `EP.post`: `globalCompositeOperation = 'saturation'` + grey fill at alpha k.
 - `hud.js`: `titleCard`, `counter`, `readouts`, `chip`, `endCard`, `flash`, `richText` (`*word*` = italic yellow accent). `await hudReady` at the top of `shots.js`.
 - `tools/mix.py` SFX types: whoosh (stereo sweep), pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell, ping, bubbles; beds rain/fire/rumble/waves. Any cue takes `gain`, `pan` (−1..1), `shake`. Room reverb on voice and SFX, voice EQ/de-ess/compress chain, −14 LUFS.
 - Music: procedural score from cues `{type:'music', t, level 0–3, mood (curious|tense|wonder), bpm}` (first cue sets mood/bpm; 0 = silent drop on the beat, 1 pad, 2 + bass/plucks, 3 + drums). Ducked under the voice.
@@ -31,6 +34,9 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `THREE.Points` without a `map` draw squares; a point near the lens becomes a big grey square. Use `softTex` and cull points near the camera.
 - 2D actors (`person`) always draw over the 3D render: keep their lanes clear of props they'd pass behind.
 - 2D close-ups read best on a white `card()` over a dimmed 3D background, kept inside y 840–1300.
+- `person` arms: a custom arm must be given per side, `arms: [ARM, ARM]`. `arms: [[x,y],[x,y]]` is read as [left, right] and crashes (`p[0].slice`).
+- Chase cams on a moving plane: compute `from`/`look` from the plane's position in a `cam: t => …` function; fixed cams lose it. Front 3/4 at ~120 m (fov 36) fits a 43 m airliner in portrait.
+- `makeForest`: to lift trees onto terrain, shift `blobs[].y` and the trunk matrices (`setState` rebuilds leaf matrices from blobs).
 - Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
 - Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 

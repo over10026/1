@@ -1,0 +1,78 @@
+{
+ "title": "What if everyone went blind for 60 seconds?",
+ "titleCard": "What if everyone went *blind* for 60 seconds?",
+ "endCard": {
+  "question": "Where would *you* be in that minute?",
+  "ask": "Tell me in the comments",
+  "sub": "Sources in the caption"
+ },
+ "end_pad": 2.6,
+ "voice": {
+  "scratch_voice": "bm_fable",
+  "scratch_speed": 1.05,
+  "scratch_lang": "en-gb",
+  "beat_gap": 0.3,
+  "sentence_pause": 0.2,
+  "clause_pause": 0.07
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "text": "What if every person on Earth went blind for 60 seconds? It sounds like a minute with your eyes closed. It's not.",
+   "say": "What if every person on Earth went blind for sixty seconds? It sounds like a minute with your eyes closed. It's not."
+  },
+  {
+   "id": "rules",
+   "text": "Every eye stops working at the same moment. In three, two, one.",
+   "pause": 0.45
+  },
+  {
+   "id": "street",
+   "text": "On the street, everyone freezes, arms out, too scared to take a step. Kids grab the nearest hand."
+  },
+  {
+   "id": "cars",
+   "text": "Every driver slams the brakes, but at 50 km/h a car still rolls about 35 m, and nobody sees where it goes.",
+   "say": "Every driver slams the brakes, but at fifty kilometres an hour a car still rolls about thirty-five metres, and nobody sees where it goes."
+  },
+  {
+   "id": "surgery",
+   "text": "About 600 operations start every minute. Surgeons freeze, mid-operation.",
+   "say": "About six hundred operations start every minute. Surgeons freeze, mid-operation."
+  },
+  {
+   "id": "births",
+   "text": "About 250 babies are born in that minute, and nobody sees them arrive.",
+   "say": "About two hundred and fifty babies are born in that minute, and nobody sees them arrive."
+  },
+  {
+   "id": "planes",
+   "text": "Over 10,000 planes are in the air. Autopilot keeps most of them flying, but dozens are landing right now, and their pilots can't see the runway. Their only safe move: full power, climb, and wait.",
+   "say": "Over ten thousand planes are in the air. Autopilot keeps most of them flying, but dozens are landing right now, and their pilots can't see the runway. Their only safe move: full power, climb, and wait.",
+   "pause": 0.4
+  },
+  {
+   "id": "back",
+   "text": "Sixty seconds later, sight comes back. Cars sit stopped at strange angles, and planes circle back to land. For most of us, it was the scariest minute of our lives.",
+   "pause": 0.5
+  },
+  {
+   "id": "twist",
+   "text": "But for 43 million people, it never comes back.",
+   "say": "But for forty-three million people, it never comes back.",
+   "pause": 0.4
+  },
+  {
+   "id": "outro",
+   "text": "Where would you be in that minute? Tell me in the comments."
+  }
+ ],
+ "sources": [
+  "Planes: trackers typically show 10,000–15,000 aircraft airborne at once, peaking above 24,000 (AirNav Radar, 19 Jun 2025). Flightradar24 record: 153,359 commercial flights in one day (23 Jul 2026), about 100 landings a minute.",
+  "Surgery: 312.9 million operations in 2012 (Weiser et al., Bulletin of the WHO, 2016), about 600 a minute.",
+  "Births: about 132 million in 2025 (UN World Population Prospects via Our World in Data), about 250 a minute.",
+  "Stopping from 50 km/h: about 21 m reacting plus 14 m braking, 35 m total (Queensland Government road-safety table).",
+  "Going around (full power and climb) is the standard response when pilots lose sight of the runway on approach; applying it to a whole minute of blindness is our framing.",
+  "Blindness: 43.3 million people were blind in 2020 (Vision Loss Expert Group, Lancet Global Health 2021)."
+ ]
+}

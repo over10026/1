@@ -43,7 +43,7 @@ export function face(pose, spec = {}, t = 0, opt = {}) {
   }
   if (spec.glasses) {
     ctx.lineWidth = 13; ctx.strokeStyle = LINE;
-    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 78, -815, 76, 0, TAU); ctx.stroke(); }
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 78, -815, 76, 0, TAU); if (spec.shades) { ctx.fillStyle = '#1f2329'; ctx.fill(); } ctx.stroke(); }
     ctx.beginPath(); ctx.moveTo(-6, -820); ctx.lineTo(6, -820); ctx.stroke();
   }
   // brows
@@ -183,6 +183,8 @@ function hat(spec) {
   } else if (h === 'cap') {
     ctx.beginPath(); ctx.ellipse(150, -890, 170, 38, -0.08, 0, TAU); fs(spec.capColor || '#d9483b');
     ctx.beginPath(); ctx.moveTo(-205, -880); ctx.bezierCurveTo(-205, -1080, 205, -1080, 205, -880); ctx.closePath(); fs(spec.capColor || '#d9483b');
+  } else if (h === 'scrub') { // surgical cap
+    ctx.beginPath(); ctx.moveTo(-214, -835); ctx.bezierCurveTo(-218, -1065, 218, -1065, 214, -835); ctx.closePath(); fs(spec.capColor || '#7ec8e3');
   } else if (h === 'hardhat') {
     ctx.beginPath(); ctx.ellipse(0, -905, 270, 46, 0, 0, TAU); fs('#f5c518');
     ctx.beginPath(); ctx.moveTo(-200, -905); ctx.bezierCurveTo(-200, -1110, 200, -1110, 200, -905); ctx.closePath(); fs('#f5c518');
@@ -215,6 +217,10 @@ export function person(x, y, h, spec, pose = {}, t = 0) {
   hair(spec);
   ctx.beginPath(); ctx.arc(0, -790, 210, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = LINE; ctx.stroke();
   face(pose, spec, t);
+  if (spec.mask) { // surgical mask over the mouth, straps to the ears
+    ctx.lineWidth = 8; ctx.strokeStyle = LINE; ctx.beginPath(); ctx.moveTo(-160, -720); ctx.lineTo(-205, -780); ctx.moveTo(160, -720); ctx.lineTo(205, -780); ctx.stroke();
+    rr(-165, -765, 330, 165, 60); fs(spec.mask === true ? '#a8d8ea' : spec.mask, 10);
+  }
   hat(spec);
   ctx.restore();
   for (const [hx, hy] of hands) { ctx.beginPath(); ctx.arc(hx, hy, 30, 0, TAU); fs(spec.skin || '#f3c9a0', 9); }

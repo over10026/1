@@ -186,7 +186,7 @@ export function makeClouds(list) {
 }
 
 // ---------------------------------------------------------------- fire, smoke, embers, vapour (sprites)
-function spritePool(n, tex, blending, color = '#ffffff') {
+export function spritePool(n, tex, blending, color = '#ffffff') {
   const g = new THREE.Group();
   const list = [];
   for (let i = 0; i < n; i++) {
@@ -206,7 +206,7 @@ export function makeFire(spots /* [{x,y,z,s}] */) {
       light.position.set(...lightPos);
       light.intensity = fire * (900 + 300 * noise(t * 8, 2));
       spots.forEach((sp, i) => {
-        const front = fireT + (( (axis === 'x' ? sp.x : sp.z) - range[0]) / (range[1] - range[0])) * spread;
+        const front = fireT + (((axis === 'x' ? sp.x : axis === 'z' ? sp.z : Math.hypot(sp.x, sp.z)) - range[0]) / (range[1] - range[0])) * spread; // axis 'r': spreads outward from the origin
         const k = fire * clamp((t - front) / 0.5);
         for (let j = 0; j < per; j++) {
           const s = flames.list[i * per + j];
