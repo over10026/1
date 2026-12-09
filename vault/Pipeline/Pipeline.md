@@ -20,6 +20,7 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - Post-FX (`core3d.js`, opt-in): `run({fx})`, `set.fx`, `shot.fx` (object or `t => ({…})`) merge in that order. `fx = {ao: {radius, intensity}, bloom: {strength, radius, threshold}, dof: {at: [x,y,z] | focus, aperture, maxblur}}`. Emissive/HDR colours above 1.0 bloom (`C(c).multiplyScalar(3)` on MeshBasic). `FX=0|1 node tools/render.mjs …` forces it off/on for A/B stills.
 - `winter.js` (ep 07): `villageSet()`, `sleighTeam()`, `makeSanta()`, `nightGlobeSet()`. Test harness: `episodes/_winter-test`.
 - `orbit.js` (ep 08): `orbitSet()` (globe + ≤150k satellite points, Kessler rings, flash), `collisionSet()` (slow-mo collision over Earth's limb, `dc` data-centre sat), `satellite()`, `addSkySats(set)` (moving satellites + re-entry `fireballs` on any ground set). Test harness: `episodes/_orbit-test`.
+- `heat.js` (ep 09): `heatCitySet()` (street canyon, AC units, pharmacy LED sign `sign:{big,small,color}`, `haze`, `night`, `power` blackout), `skinSet()` (macro skin, glass sweat beads via `MeshPhysicalMaterial` transmission + RoomEnvironment, `evap`/`grow`/`drip`). Test harness: `episodes/_heat-test`.
 - `hud.js`: `titleCard`, `counter`, `readouts`, `chip`, `endCard`, `flash`, `richText` (`*word*` = italic yellow accent). `await hudReady` at the top of `shots.js`.
 - `tools/mix.py` SFX types: whoosh (stereo sweep), pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell, ping, bubbles; beds rain/fire/rumble/waves. Any cue takes `gain`, `pan` (−1..1), `shake`. Room reverb on voice and SFX, voice EQ/de-ess/compress chain, −14 LUFS.
 - Music: procedural score from cues `{type:'music', t, level 0–3, mood (curious|tense|wonder), bpm}` (first cue sets mood/bpm; 0 = silent drop on the beat, 1 pad, 2 + bass/plucks, 3 + drums). Ducked under the voice.
@@ -44,6 +45,8 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - Facades facing away from the key light read black at night: stage close-ups on the lit side (village: houses at z < 0 face the moon).
 - `PointsMaterial` with `sizeAttenuation`: on-screen px = size × 960 ÷ distance (no FOV term). A dense additive cloud near the lens turns into white haze: shrink `size` for close shots.
 - Big planet spheres seen from near the surface: rotate the pole away from the camera (`rot: [0,0,π/2]`) or the UV pole shows as a fan. Keep flash sprites small: a full-frame additive sprite + bloom whites out the shot.
+- Glassy water: `MeshPhysicalMaterial({transmission: 1, ior: 1.33})` + a RoomEnvironment PMREM `envMap` at ~0.5. Plain transparent Standard + bright env turns droplets into glowing discs under bloom.
+- Heat shimmer: in `draw`, re-blit 4 px strips of `out` onto itself with a sine x-offset (cheap, before the HUD).
 - Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
 - Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 

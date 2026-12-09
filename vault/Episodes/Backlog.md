@@ -5,7 +5,7 @@ Ranked. Status: idea / scripting / production / posted. Make-first picks marked 
 |---|---|---|---|---|
 | 7 ★ | What if Earth lost gravity for 7 seconds? | physics extreme | GRAVITY RETURNS IN 7.00 | **v1 done** → [[01 Gravity 7 seconds]] |
 | 4 ★ | What if everyone went blind for 60 seconds? | everyone loses | SIGHT RETURNS IN 60.00 | **v1 rendered** → [[06 Blind 60 seconds]] |
-| 10 ★ | What if your city hit a 35 °C wet-bulb day? | physics extreme | WET-BULB °C, BODY TEMP | idea |
+| 10 ★ | What if your city hit a 35 °C wet-bulb day? | physics extreme | WET-BULB °C, BODY TEMP | **v1 rendered** → [[09 Wet-bulb 35]] |
 | 14 ★ | What if all the ice on Earth melted tonight? (+66 m) | Amazon sequel | SEA LEVEL +0 → +65.64 m | **v1 rendered** → [[02 Ice melts tonight]] |
 | 19 ★ | What if friction vanished for 5 seconds? | physics extreme | FRICTION RETURNS IN 5.00 | **v1 rendered** → [[03 Friction 5 seconds]] |
 | 1 ★ | What if every doctor vanished for 24 hours? | group vanishes | HOURS WITHOUT DOCTORS | idea |

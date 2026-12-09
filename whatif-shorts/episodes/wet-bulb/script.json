@@ -1,0 +1,38 @@
+{
+  "title": "What if your city hit a 35 °C wet-bulb day?",
+  "titleCard": "What if your city hit a *35 °C wet-bulb* day?",
+  "endCard": {
+    "question": "What's the hottest place *you've* been?",
+    "ask": "Tell me in the comments",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 2.6,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "sources": [
+    "35 °C wet-bulb limit, fatal after more than a few hours even resting in shade: Sherwood & Huber 2010 (PNAS).",
+    "40 °C air at ~70% humidity ≈ 35 °C wet-bulb; 35 °C at 75% ≈ 31 °C: psychrometric calculation (our maths).",
+    "Resting heat ≈ 100 W (NIOSH metabolic tables). Core rise ≈ 1.5 °C an hour if none of it leaves: our rough maths.",
+    "Heatstroke above 40 °C core with organ damage: NHS; Bouchama, NEJM 2002.",
+    "Wet-bulb ≥35 °C recorded about 14 times, 1979–2017, each 1–2 hours (Pakistan, Saudi Arabia, UAE): Raymond, Matthews & Horton 2020 (Science Advances).",
+    "Phoenix heat wave + multi-day blackout: about half the city needing emergency care (model): Stone et al. 2023 (Environmental Science & Technology), via press.",
+    "Lab limit ≈ 31 °C wet-bulb for young healthy adults in humid heat: Vecellio et al. 2022 (J Appl Physiol), Penn State.",
+    "Animation not to scale."
+  ],
+  "beats": [
+    { "id": "hook", "text": "What if your city hit a 35 degree wet-bulb day? It sounds mild. Scientists think nobody could survive it for more than a few hours." },
+    { "id": "explain", "text": "Wet-bulb is how cool a wet thermometer gets as water evaporates off it. 35 means 40 degree air at 70% humidity." },
+    { "id": "body", "text": "Sitting still, you make about 100 watts of heat. Sweat carries it away by evaporating. But at a 35 wet-bulb, sweating stops cooling you. It just drips off." },
+    { "id": "core", "text": "The heat builds up, about one and a half degrees an hour. At 40, heatstroke. Your organs start to fail. Even in shade, with water, you'd last a few hours." },
+    { "id": "where", "text": "It's already happened, briefly. Stations in Pakistan and the Persian Gulf have touched 35 about a dozen times, for an hour or two." },
+    { "id": "blackout", "text": "Cities survive on air conditioning. One study modelled a blackout in a Phoenix heat wave. Half the city would need emergency care." },
+    { "id": "twist", "text": "But here's the twist. 35 isn't the real limit. In lab tests, healthy young volunteers stopped coping at just 31. That's 35 degree air at 75% humidity." },
+    { "id": "outro", "text": "What's the hottest place you've ever been? Tell me below." }
+  ]
+}
