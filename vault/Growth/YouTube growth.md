@@ -18,7 +18,7 @@ General YouTube advice from creator **@cheeago**, summarised by the user on 2026
 - Sources: [YouTube blog](https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/), [Tubefilter](https://www.tubefilter.com/2026/08/10/youtube-partner-program-ad-eligibility-requirements-shorts/).
 
 ## For our channel
-- We're TikTok-first; Shorts cross-posts start in week 2 ([[Playbook]]). Daily Shorts fits our cadence.
+- We're TikTok-first and cross-post to Shorts from day 1 ([[Playbook]]). Daily Shorts fits our cadence.
 - **Biggest risk is "inauthentic content":** we use an AI voice and templated shots. Keep every episode clearly unique (its own sets, a sourced script, the capybara mascot), and keep any fast series template ([[Benchmarks]]) varied rather than fill-in-the-blank.
 - **Branded, not faceless:** the mascot plus the "What If?" name is our brand ([[Brand]]).
 - **Possible later step:** 8-minute-plus long-form (deep dives or compilations of related episodes) once Shorts show which topics hold viewers. Not decided.

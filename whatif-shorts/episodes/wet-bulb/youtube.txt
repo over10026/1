@@ -1,0 +1,9 @@
+TITLE
+What if your city hit a 35 °C wet-bulb day? 🥵
+
+DESCRIPTION
+Sweat stops cooling you, your core heats up by the hour, and it's already been recorded, briefly, in Pakistan and the Gulf. But the real limit is lower. What's the hottest place you've ever been? 👇
+
+Sources: 35 °C wet-bulb limit, fatal after more than a few hours: Sherwood & Huber 2010 (PNAS) · 40 °C at ~70% and 35 °C at 75% humidity: our psychrometric maths · ~100 W at rest (NIOSH); ≈1.5 °C an hour is our rough maths · heatstroke above 40 °C: NHS · wet-bulb ≥35 °C ~14 times 1979–2017, 1–2 h each: Raymond et al. 2020 (Science Advances) · Phoenix blackout model, ~half the city needing emergency care: Stone et al. 2023 (ES&T), via press · lab limit ≈31 °C: Vecellio et al. 2022, Penn State · animation not to scale
+
+#whatif #heatwave #science #climate #humidity

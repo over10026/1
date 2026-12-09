@@ -5,6 +5,7 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `./make.sh episodes/<ep>`: free voice (Kokoro, per `script.json` → `voice.scratch_voice`), then render, then mix, giving `out/<ep>.mp4`.
 - `./make.sh episodes/<ep> voice.mp3 [words.json]`: use a finished voiceover instead.
 - `./make.sh episodes/<ep> --keep`: re-render visuals only.
+- `python3 tools/platforms.py episodes/<ep> [...] [--kit kit.md]`: writes `youtube.txt` (title + description) and `reels.txt` (Instagram/Facebook) from `caption.txt`; swaps TikTok-only tags (#STEMTok → #STEM, drops #learnontiktok); warns on platform length limits. Write captions without "last month"-style dates (YouTube videos live for months).
 - `node tools/render.mjs episodes/<ep> --stills 2,10.5,30`: single frames go to `out/stills/`. Always check stills before a full render.
 
 ## Engine (`whatif-shorts/engine3d/`)

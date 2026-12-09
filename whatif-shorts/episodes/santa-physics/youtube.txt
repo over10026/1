@@ -1,0 +1,9 @@
+TITLE
+What if Santa really delivered every present in one night? 🎅
+
+DESCRIPTION
+2,060 km every second, Mach 6,000, and every window for miles: gone. But one part of the story is real. Who are you tracking Santa with? 👇
+
+Sources: 2.41 bn children under 18 (UN WPP 2024) · ≈1 bn homes at 2.4 kids per home (our assumption) · 31 h of midnight from UTC+14 to UTC−11 · route ≈230 M km, travelling-salesman estimate (our maths) · Parker Solar Probe 192 km/s (NASA) · shock wave: order-of-magnitude line-blast estimate (ReVelle 1974); Concorde boom 93 Pa (NASA) · heating ½ρv³ vs 592 EJ/yr world energy (Energy Institute) · 1 kg per child is our guess; MSC Irina ≈240,000 t; a reindeer pulls ~136 kg (Zoo New England) · NORAD Tracks Santa since 1955 (NPR); 380,000 calls on 24 Dec 2024 (NORAD) · ad shown is a recreation · animation not to scale
+
+#whatif #santa #christmas #physics #science

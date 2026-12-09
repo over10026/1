@@ -1,0 +1,9 @@
+TITLE
+What if 1 million satellites circled Earth? 🛰️
+
+DESCRIPTION
+In November 2026, US regulators licensed SpaceX for up to a million, as AI data centres in orbit. Half the lights in the sky, 9 million dodges a day, and a crash clock that drops from days to minutes. Is AI worth the night sky? Comment YES or NO 👇
+
+Sources: FCC order DA 26-1273, 25 Nov 2026 (up to 1,000,000 sats; launches cleared below 600 km only; none built yet) · ≈17,100 active sats, ≈11,160 Starlink (Jonathan McDowell) · 25 km apart, 550 re-entries a day, 9 M dodges a day: our maths · sky & Hubble shares scaled from Hainaut & Williams 2020, Lawler et al. 2022, Kruk et al. 2023, Borlaff et al. 2025 (our estimates) · re-entry alumina: Ferreira et al. 2024; metals in the stratosphere: Murphy et al. 2023 · 207,152 Starlink manoeuvres Dec 2025–May 2026 (SpaceX report to the FCC) · Iridium 33 × Cosmos 2251, 2009: 11.7 km/s, ~2,300 tracked pieces (NASA) · 1 cm debris ≈ hand grenade (ESA) · Kessler & Cour-Palais 1978 · CRASH clock: Thiele et al. 2025 preprint; "minutes" at 1 M is our rough scaling · animation not to scale
+
+#whatif #space #starlink #satellites #science
