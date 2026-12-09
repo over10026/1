@@ -24,5 +24,5 @@ Grow a TikTok channel of animated "What if…?" science shorts: low-poly 3D sets
 - Blender 4.0.2 (apt) is installed in this container only; a new container needs `apt-get install blender libegl1 libegl-mesa0 python3-numpy`.
 
 ## Map
-[[Decisions]] · [[Blueprint summary]] · [[Data]] · [[Backlog]] · [[House style]] · [[Pipeline]] · [[Voice]] · [[Playbook]] · [[Brand]]
+[[Decisions]] · [[Blueprint summary]] · [[Data]] · [[Backlog]] · [[House style]] · [[Pipeline]] · [[Voice]] · [[Playbook]] · [[Brand]] · [[Benchmarks]]
 Full research doc (Claude Docs): https://claude.ai/artifact/FzXSDaCBU6csUVruSmeb9W
