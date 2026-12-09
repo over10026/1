@@ -5,4 +5,4 @@
 - **A hit (≥5× the median)** gets its Part 2 within 72 h, pinned.
 - **Weekly scorecard (TikTok Studio):** 3-second hold, average % watched, 30 s and 60 s retention, shares and saves per 1,000 views (hits ≈ 2.2 and 5.2), comments per 1,000, follows per 1,000, search share.
 - **Experiments, one at a time over about 6 episodes:** cut rate, length, words per minute, opening, ending, cadence.
-- Cross-post clean masters (no watermark) to YouTube Shorts and Reels from week 2.
+- Cross-post clean masters (no watermark) to YouTube Shorts and Reels from week 2. YouTube rules and thresholds: [[YouTube growth]].
