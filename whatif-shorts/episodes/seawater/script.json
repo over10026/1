@@ -1,0 +1,67 @@
+{
+  "title": "What if the only thing you could drink was seawater?",
+  "titleCard": "What if the only thing you could drink was *seawater*?",
+  "endCard": {
+    "question": "Would you risk *a sip*?",
+    "ask": "Tell me in the comments",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 3.0,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "What if you were stranded at sea, and the only thing to drink was the ocean? About 97% of Earth's water is salty. So why can't we drink it?",
+      "say": "What if you were stranded at sea, and the only thing to drink was the ocean? About ninety-seven percent of Earth's water is salty. So why can't we drink it?"
+    },
+    {
+      "id": "salt",
+      "text": "Seawater is about three and a half times saltier than your blood. One glass holds more salt than you should eat in a whole day."
+    },
+    {
+      "id": "cells",
+      "text": "At first, it feels like relief. But that salt pulls water out of your cells, and they shrink, brain cells included. Your blood gets saltier, and you get thirstier."
+    },
+    {
+      "id": "kidneys",
+      "text": "Your kidneys try to flush it out, but they can't make urine as salty as the sea. Every litre you drink costs one and a half to two litres to get rid of. You end up drier than before."
+    },
+    {
+      "id": "spiral",
+      "text": "So you drink more, and dry out faster. Next comes confusion, then delirium, then seizures."
+    },
+    {
+      "id": "twist",
+      "text": "Here's the twist: drinking nothing keeps you alive longer. In World War Two lifeboats where men drank seawater, about four in ten died. Where no one did, about three in a hundred."
+    },
+    {
+      "id": "survive",
+      "text": "With no water at all, you'd have about three to five days in the sun. Shade and rain buy you more, and a simple solar still can make about a litre of fresh water a day."
+    },
+    {
+      "id": "outro",
+      "text": "Would you risk a sip? Tell me in the comments."
+    }
+  ],
+  "sources": [
+    "About 97% of Earth's water is salty; oceans hold 96.5% (USGS).",
+    "Seawater ~35 g salts/kg, sodium ~470 mmol/kg (IAPSO standard); blood sodium 135–145 mmol/L (MSD Manual): ~3.5× saltier, our maths.",
+    "One 250 mL glass of seawater ≈ 7 g salt (our maths) vs WHO limit of under 5 g salt a day (WHO).",
+    "Brief relief, then worse thirst and delirium in shipwreck survivors who drank seawater (Critchley 1943, secondary).",
+    "Salty blood pulls water out of cells; brain cells shrink within 15–30 min of a fast sodium rise (MSD Manual; reviews).",
+    "Thirst starts when blood gets 1–2% saltier (systematic review 2018).",
+    "Kidneys can't make urine as salty as seawater; you urinate more than you drank (NOAA). Max urine sodium ~270–290 mmol/L → ~1.5–2 L urine per litre of seawater (Guyton & Hall; 1959 study; our maths).",
+    "High sodium (hypernatremia): confusion, twitching, seizures, coma (MSD Manual; StatPearls).",
+    "WWII lifeboats, 448 sinkings 1940–44: ~39% died in boats where seawater was drunk vs ~3% where it wasn't — an association, not a controlled trial (McCance et al. 1956, MRC Special Report 291).",
+    "No water: about 3–5 days in hot sun, about a week in cool shade (our maths from MSD/Britannica loss and lethal-deficit figures; Navy and Army survival manuals give 4–7 days).",
+    "Raft solar still makes ~1 L fresh water a day (NASA 1965).",
+    "Capybara and raft are illustrations; not to scale."
+  ]
+}

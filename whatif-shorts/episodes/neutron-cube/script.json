@@ -1,0 +1,67 @@
+{
+ "title": "What if a sugar cube of neutron star appeared in your kitchen?",
+ "titleCard": "What if a *sugar cube* of neutron star appeared in your kitchen?",
+ "endCard": {
+  "question": "Fall or *blast*: which was scarier?",
+  "ask": "Tell me in the comments",
+  "sub": "Sources in the caption"
+ },
+ "end_pad": 3.0,
+ "voice": {
+  "scratch_voice": "bm_fable",
+  "scratch_speed": 1.05,
+  "scratch_lang": "en-gb",
+  "beat_gap": 0.3,
+  "sentence_pause": 0.2,
+  "clause_pause": 0.07
+ },
+ "beats": [
+  {
+   "id": "hook",
+   "text": "What if a sugar cube of neutron star appeared in your kitchen? It weighs about a billion tonnes. More than every human alive."
+  },
+  {
+   "id": "star",
+   "text": "It comes from the crushed core of a dead star: more mass than the Sun, squeezed into a ball the size of a city, spinning up to 716 times a second.",
+   "say": "It comes from the crushed core of a dead star: more mass than the Sun, squeezed into a ball the size of a city, spinning up to seven hundred and sixteen times a second."
+  },
+  {
+   "id": "pull",
+   "text": "Pretend it holds together. From one metre away, it pulls at almost eight g. Within three metres, it out-pulls the whole Earth. Everything slides in.",
+   "say": "Pretend it holds together. From one metre away, it pulls at almost eight gees. Within three metres, it out-pulls the whole Earth. Everything slides in."
+  },
+  {
+   "id": "fall",
+   "text": "The counter can't hold it. It presses down 200 million times harder than granite can take, and falls through the floor like it's air.",
+   "say": "The counter can't hold it. It presses down two hundred million times harder than granite can take, and falls through the floor like it's air."
+  },
+  {
+   "id": "earth",
+   "text": "It drops to the centre of the Earth and out the far side in about 40 minutes.",
+   "say": "It drops to the centre of the Earth and out the far side in about forty minutes."
+  },
+  {
+   "id": "twist",
+   "text": "Except it never gets that far. Without its star's gravity, neutron matter can't stay squeezed. In under a billionth of a second, it bursts apart: thousands of dinosaur-killer impacts, right on your counter."
+  },
+  {
+   "id": "gold",
+   "text": "But here's the beautiful part. That kind of explosion is how the universe makes gold. In 2017, two colliding neutron stars forged hundreds of Earths' worth. The gold in your ring may have been made this way.",
+   "say": "But here's the beautiful part. That kind of explosion is how the universe makes gold. In twenty seventeen, two colliding neutron stars forged hundreds of Earths' worth. The gold in your ring may have been made this way."
+  },
+  {
+   "id": "outro",
+   "text": "Fall or blast: which ending was scarier? Tell me in the comments."
+  }
+ ],
+ "sources": [
+  "Neutron star: ~1.4 solar masses, radius ≈ 12.4 km (NICER); fastest known pulsar PSR J1748−2446ad spins 716 times a second (Hessels et al. 2006).",
+  "Sugar cube ≈ 16 × 16 × 11 mm = 2.8 cm³ (Wikipedia) × ~4×10¹⁷ kg/m³ (1.4 solar masses in R ≈ 12.4 km: NICER, Miller et al. 2019/2021, Riley et al. 2019) ≈ 1.1 billion tonnes: our maths. All humans ≈ 0.3–0.5 billion t (secondary).",
+  "Pull = Gm/r²: ≈ 7.7 g at 1 m, 1 g at 2.8 m: our maths.",
+  "Pressure on 2.6 cm² ≈ 4×10¹⁶ Pa vs granite strength 130–200 MPa (Engineering Toolbox) ≈ 2×10⁸×: our maths.",
+  "Fall through Earth: 38–42 min one way (Klotz 2015, Am J Phys 83, 231).",
+  "Outside a neutron star the matter can't stay compressed and explodes (Astronomy 'Ask Astro' 2018; Gizmodo 'Ask a Physicist'). ~10²⁷ J ≈ 2,500–30,000 Chicxulub impacts; bursts apart in ~10⁻¹⁰ s: our order-of-magnitude estimates.",
+  "GW170817, 17 Aug 2017 (LIGO/Virgo): the kilonova forged hundreds of Earth masses of gold and platinum (NASA; Kasen et al. 2017, Nature).",
+  "Magic-glue premise for the fall; animation not to scale."
+ ]
+}

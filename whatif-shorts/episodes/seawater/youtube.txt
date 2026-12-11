@@ -1,0 +1,9 @@
+TITLE
+What if the only thing you could drink was seawater? 🌊
+
+DESCRIPTION
+It's about 3.5× saltier than your blood, your kidneys can't keep up, and every litre leaves you drier. The twist: drinking nothing keeps you alive longer. Would you risk a sip? 👇
+
+Sources: ~97% of Earth's water is salty (USGS) · seawater ~35 g salts/kg, sodium ~470 mmol/kg vs blood 135–145 mmol/L (IAPSO; MSD Manual): ~3.5×, our maths · one 250 mL glass ≈ 7 g salt vs WHO limit <5 g/day: our maths; WHO · brief relief, then worse thirst and delirium: Critchley 1943 (secondary) · cells and brain cells shrink when blood sodium rises: MSD Manual · thirst at +1–2% saltier blood: systematic review 2018 · urine can't be as salty as the sea; ~1.5–2 L out per litre in: NOAA; Guyton & Hall; our maths · confusion, seizures from high sodium: MSD Manual; StatPearls · WWII lifeboats ~39% vs ~3% deaths, an association: McCance et al. 1956 (MRC) · no water ~3–5 days in hot sun: our maths from MSD/Britannica figures · raft solar still ~1 L/day: NASA 1965 · animation not to scale
+
+#whatif #survival #ocean #science #biology

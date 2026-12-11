@@ -22,6 +22,9 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `winter.js` (ep 07): `villageSet()`, `sleighTeam()`, `makeSanta()`, `nightGlobeSet()`. Test harness: `episodes/_winter-test`.
 - `orbit.js` (ep 08): `orbitSet()` (globe + ≤150k satellite points, Kessler rings, flash), `collisionSet()` (slow-mo collision over Earth's limb, `dc` data-centre sat), `satellite()`, `addSkySats(set)` (moving satellites + re-entry `fireballs` on any ground set). Test harness: `episodes/_orbit-test`.
 - `heat.js` (ep 09): `heatCitySet()` (street canyon, AC units, pharmacy LED sign `sign:{big,small,color}`, `haze`, `night`, `power` blackout), `skinSet()` (macro skin, glass sweat beads via `MeshPhysicalMaterial` transmission + RoomEnvironment, `evap`/`grow`/`drip`). Test harness: `episodes/_heat-test`.
+- `storm.js` (ep 11): `sunSet()` (st: flare{t0}, cme{k}, field, earth), `stormGlobeSet()` (st: lights, cut, kill, flick, aurora{lat,k,red}, field{k,squash}, wind, sats{k,fail,drag}), `addAurora(set, {rotY})` (st.aurora; `rotY: -π/2` for `heatCitySet`, which looks along +x), `telegraphSet()` (1 unit = 1 cm), `substationSet()`, `nearMissSet()` (top-down; `at(deg)` → Vector3; st: earth, stereo, face, flare, cme{k,dir,width,fade}, hit). Exports `GLSL_NOISE`, `starField`, `earthTex`, `fieldDots`. Test harness: `episodes/_storm-test`.
+- `neutron.js` (ep 10): `kitchenSet()` (CUBE at (0.2, 0.92, −2.62); st: cube, pull, zone, sink, flash, shock, capy), `neutronStarSet()` (merge{k,t0}, kilo, gold), `strataSet()` (y = depth), `earthCutSet()` (pos −1..1), `ringSet()`, `blastGlobeSet()`. Test harness: `episodes/_neutron-test`.
+- `sea.js` (ep 12): `oceanSet()` (st: phase 0..1 time of day, waves, cup, still, gulls, rain, boats, haze, capy), `cellsSet()` (salt, shrink, flow, tint), `labSet()` (sea / urine in litres, flow, glass, salt, spoon; `PER_L` m per litre).
 - `hud.js`: `titleCard`, `counter`, `readouts`, `chip`, `endCard`, `flash`, `richText` (`*word*` = italic yellow accent). `await hudReady` at the top of `shots.js`.
 - `tools/mix.py` SFX types: whoosh (stereo sweep), pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell, ping, bubbles; beds rain/fire/rumble/waves. Any cue takes `gain`, `pan` (−1..1), `shake`. Room reverb on voice and SFX, voice EQ/de-ess/compress chain, −14 LUFS.
 - Music: procedural score from cues `{type:'music', t, level 0–3, mood (curious|tense|wonder), bpm}` (first cue sets mood/bpm; 0 = silent drop on the beat, 1 pad, 2 + bass/plucks, 3 + drums). Ducked under the voice.
@@ -48,6 +51,10 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - Big planet spheres seen from near the surface: rotate the pole away from the camera (`rot: [0,0,π/2]`) or the UV pole shows as a fan. Keep flash sprites small: a full-frame additive sprite + bloom whites out the shot.
 - Glassy water: `MeshPhysicalMaterial({transmission: 1, ior: 1.33})` + a RoomEnvironment PMREM `envMap` at ~0.5. Plain transparent Standard + bright env turns droplets into glowing discs under bloom.
 - Heat shimmer: in `draw`, re-blit 4 px strips of `out` onto itself with a sine x-offset (cheap, before the HUD).
+- A PointLight a few cm above a surface whites out close-ups (intensity ÷ d² explodes): keep glow lights ≥25 cm up and make worktops dark so a glowing prop reads.
+- `project()` takes an array `[x,y,z]`, not a Vector3 (it silently returns NaN → invisible labels).
+- `wt(beat, 'A')` matches the first word starting with "a" (e.g. "a", "about"): cue on a longer word instead.
+- Portrait framing of a 2.6 m raft or a 6 m boat: stand ≥4 m off at fov 40, and turn long objects bow-on.
 - Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
 - Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 

@@ -2,7 +2,7 @@
 Every episode looks the same at first glance. Changes are logged in [[Decisions]].
 
 ## Look
-- Low-poly 3D sets (three.js, flat shading, bright and soft lighting) plus flat 2D cartoon people (`toon.js`).
+- Low-poly 3D sets (three.js, flat shading, soft lighting, post-FX). **No 2D stick people from ep 10 on** (the user's call): tell the story with sets, objects, maps, macro shots and the capybara. `toon.js` stays for old episodes only.
 - **Mascot:** a low-poly capybara who sits calmly through every disaster. He appears in every episode, and his reaction is a beat.
 - **Camera:** one hero set per act, long takes of 4–8 s in the middle, quick cuts only in the first 5 s and at time jumps. Target 15–20 shots a minute.
 

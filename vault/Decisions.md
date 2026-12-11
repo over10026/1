@@ -1,6 +1,12 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-11 · No 2D stick people (`toon.js` `person`) from ep 10 on — the user found the 3D-only look of wet-bulb, satellites and Santa cleaner. People-heavy ideas need object/map/animal stand-ins or wait.
+- 2026-12-11 · Next three = #6 neutron cube, #18 Carrington, #8 seawater; #1 doctors parked — it is people-heavy and clashes with the no-stick-people rule.
+- 2026-12-11 · Neutron cube (#6): "pretend it holds together" premise, twist = it would burst at once (~10²⁷ J, labelled OUR ORDER-OF-MAGNITUDE ESTIMATE), ending on GW170817 gold. Never "as heavy as Everest".
+- 2026-12-11 · Carrington (#18): twist = July 2012 near miss in NASA's words ("one week earlier… line of fire"), shown on a top-down map; no km miss distance (the week is solar rotation, see [[Carrington storm]]).
+- 2026-12-11 · Seawater (#8): twist = drinking nothing lasts longer; WWII 39% vs 3% shown with "a pattern, not a controlled trial"; blood-sodium counter labelled ILLUSTRATIVE. Kept ≥61 s by adding the "drier than before" and solar-still lines.
+
 - 2026-12-09 · Cross-post every episode from day 1 (not week 2): TikTok + YouTube Shorts + Instagram Reels shared to Facebook — clean masters cost ~5 min a platform, YouTube adds search and long shelf life, Meta now favours original Reels. TikTok stays the main channel.
 - 2026-12-09 · Wet-bulb (#10) says "nobody could survive more than a few hours" (Sherwood & Huber's wording), not "6 hours" (an explainer convention with no human data). Twist = the lab limit is ~31 (Vecellio 2022). Core-temperature climb is labelled OUR ROUGH MATHS; the Phoenix blackout is labelled MODEL.
 - 2026-12-08 · Satellites (#22) wording is "licensed up to a million", not "approved": the FCC order is a partial grant (launches cleared below 600 km only, none built). Twist = CRASH clock (days today → minutes at 1M, our rough N² scaling, labelled); end ask is a YES/NO comment question.

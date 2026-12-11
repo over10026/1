@@ -1,0 +1,65 @@
+{
+  "title": "What if the biggest solar storm ever recorded hit Earth tomorrow?",
+  "titleCard": "What if the biggest *solar storm* ever recorded hit Earth tomorrow?",
+  "endCard": {
+    "question": "Could you last a week *without power*?",
+    "ask": "Tell me in the comments",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 3.0,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "What if the biggest solar storm ever recorded hit Earth tomorrow? It happened once, in 1859. Next time, we're far more plugged in.",
+      "say": "What if the biggest solar storm ever recorded hit Earth tomorrow? It happened once, in eighteen fifty-nine. Next time, we're far more plugged in."
+    },
+    {
+      "id": "flare",
+      "text": "It starts with a flash on the Sun. The light reaches us in eight minutes. Behind it comes a giant cloud of magnetised gas, fast enough to arrive in about seventeen and a half hours."
+    },
+    {
+      "id": "aurora",
+      "text": "In 1859, it squashed Earth's magnetic shield. Auroras glowed as far south as the Caribbean. Telegraph operators got shocks, sparks set paper alight, and some lines ran for two hours on the storm's power alone.",
+      "say": "In eighteen fifty-nine, it squashed Earth's magnetic shield. Auroras glowed as far south as the Caribbean. Telegraph operators got shocks, sparks set paper alight, and some lines ran for two hours on the storm's power alone."
+    },
+    {
+      "id": "grid",
+      "text": "Today, those same currents pour into power grids. In 1989, a smaller storm collapsed Québec's grid in about ninety seconds. A Carrington storm could overheat giant transformers, and each one can take up to four years to replace.",
+      "say": "Today, those same currents pour into power grids. In nineteen eighty-nine, a smaller storm collapsed Quebec's grid in about ninety seconds. A Carrington storm could overheat giant transformers, and each one can take up to four years to replace."
+    },
+    {
+      "id": "sats",
+      "text": "Satellites get dragged down too: in 2022, a minor storm doomed 38 of 49 new Starlinks. One estimate: up to 40 million Americans without power for weeks, some for up to two years.",
+      "say": "Satellites get dragged down too: in twenty twenty-two, a minor storm doomed thirty-eight of forty-nine new Starlinks. One estimate: up to forty million Americans without power for weeks, some for up to two years."
+    },
+    {
+      "id": "twist",
+      "text": "But here's the scary part: it nearly happened. In July 2012, a cloud just as strong tore through Earth's orbit. If it had launched one week earlier, it would have hit us.",
+      "say": "But here's the scary part: it nearly happened. In July twenty twelve, a cloud just as strong tore through Earth's orbit. If it had launched one week earlier, it would have hit us."
+    },
+    {
+      "id": "outro",
+      "text": "Could you last a week without power? Tell me in the comments."
+    }
+  ],
+  "sources": [
+    "1 Sep 1859: Carrington and Hodgson saw a white-light flare; the CME arrived ~17.6 h later (NASA; Britannica).",
+    "Light from the Sun takes ~8.3 minutes; 149.6 million km / 17.6 h ≈ 2,400 km/s: our maths.",
+    "1859 auroras seen as far south as the Caribbean, Hawaii and Panama (NOAA; Green & Boardsen 2006).",
+    "1859 telegraphs: operators shocked, sparks set paper alight; Boston–Portland line ran ~2 h on auroral current with batteries unhooked (contemporary reports, secondary).",
+    "13 Mar 1989: Hydro-Québec grid collapsed in under 90 s; ~6 million people without power for ~9 h (Hydro-Québec; NRC).",
+    "NOAA G5 scale: transformers may be damaged; large power transformer lead times 3 to as much as 4 years (US DOE, Mar 2026).",
+    "Feb 2022: 38 of 49 new Starlink satellites lost after a minor (G1) storm increased atmospheric drag (NOAA/CIRES).",
+    "Lloyd's/AER 2013: a Carrington-class storm could leave 20–40 million Americans without power for 16 days to 1–2 years (secondary).",
+    "23 Jul 2012 CME (~3,000 km/s) hit STEREO-A; comparable to Carrington; NASA: 'if the eruption had occurred only one week earlier, Earth would have been in the line of fire' (Liu et al. 2014; Baker et al. 2013).",
+    "Visuals not to scale."
+  ]
+}

@@ -1,0 +1,5 @@
+What if a sugar cube of neutron star appeared in your kitchen? 🌌 It weighs about a billion tonnes, pulls harder than Earth from 3 metres away, and drops through the planet in ~40 minutes. Except it would never get that far. Fall or blast: which ending was scarier? 👇
+
+Sources: neutron star ~1.4 Suns, radius ≈12.4 km (NICER: Miller et al. 2019/2021, Riley et al. 2019); fastest pulsar 716 spins/s (Hessels et al. 2006) · cube 2.8 cm³ × ~4×10¹⁷ kg/m³ ≈ 1.1 billion t; pull ≈7.7 g at 1 m, 1 g at 2.8 m; pressure ~2×10⁸× granite's strength: our maths · fall through Earth ≈38–42 min: Klotz 2015 (Am J Phys) · without its star's gravity neutron matter decompresses explosively, ~10²⁷ J ≈ thousands of Chicxulub impacts: our order-of-magnitude estimate · GW170817 (2017) kilonova forged hundreds of Earth masses of gold and platinum: NASA; Kasen et al. 2017 (Nature) · premise needs "magic glue"; animation not to scale
+
+#whatif #space #physics #neutronstar #science
