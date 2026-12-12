@@ -1,13 +1,13 @@
 # What If Shorts — Home
 
 > Read this first. Update **Now**, **Next** and **Blockers** at the end of every work session (keep it short).
-> Last updated: 2026-12-11.
+> Last updated: 2026-12-12.
 
 ## Objective
 Grow a TikTok-first channel (cross-posted to YouTube Shorts and Instagram/Facebook Reels) of animated "What if…?" science shorts: low-poly 3D sets with post-FX (no 2D stick people from ep 10), a recurring capybara mascot, AI narration. Cadence: start at 1 a day, go to 2 a day once quality holds.
 
 ## Now
-- **Ready to post:** [[05 Geminids asteroid]] (**by 12 Dec**), [[06 Blind 60 seconds]], [[07 Santa physics]] (**by ~20 Dec**), [[08 Million satellites]] (Dec–Jan, topical), [[09 Wet-bulb 35]], [[10 Neutron star cube]], [[11 Carrington storm]], [[12 Seawater]] (all evergreen). Captions in each `caption.txt`; cross-post texts in `youtube.txt` / `reels.txt`. Ep 01 posted (~400 views, 16 likes in ~1 h); 02–04 delivered.
+- **Ready to post:** [[05 Geminids asteroid]] (**by 12 Dec**), [[06 Blind 60 seconds]], [[07 Santa physics]] (**by ~20 Dec**), [[08 Million satellites]] (Dec–Jan, topical), [[09 Wet-bulb 35]], [[10 Neutron star cube]], [[11 Carrington storm]], [[12 Seawater]] (all evergreen; 10–12 rendered and sent 11–12 Dec). Captions in each `caption.txt`; cross-post texts in `youtube.txt` / `reels.txt`. Ep 01 posted (~400 views, 16 likes in ~1 h); 02–04 delivered.
 - **Style change (2026-12-11):** no 2D stick people; 3D sets, objects, maps, macro shots and the capybara only ([[House style]], [[Decisions]]).
 - **Look upgrade live:** post-FX (half-res AO, bloom, DOF on close-ups) from ep 07 on, ~1 s/frame (~35 min a render). See [[Style and Blender]], [[Pipeline]].
 - **Daily trends scan** runs as a scheduled task (06:43 UTC, first run 9 Dec) → `vault/Trends/`. See [[Trends]].

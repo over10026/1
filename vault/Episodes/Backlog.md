@@ -11,12 +11,12 @@ Ranked. Status: idea / scripting / production / posted. Make-first picks marked 
 | 1 ★ | What if every doctor vanished for 24 hours? | group vanishes | HOURS WITHOUT DOCTORS | parked: people-heavy (no stick people, see [[Decisions]]) |
 | 3 | What if everyone stopped sleeping? (264 h record) | everyone loses | HOURS AWAKE | idea |
 | 6 | Sugar cube of neutron star in your kitchen (~1 bn t) | physics extreme | DEPTH | **v1 rendered** → [[10 Neutron star cube]] |
-| 8 | Drink only seawater | physics extreme | BLOOD SODIUM, DAYS | **v1** → [[12 Seawater]] |
+| 8 | Drink only seawater | physics extreme | BLOOD SODIUM, DAYS | **v1 rendered** → [[12 Seawater]] |
 | 9 | Sink to the Mariana Trench (10,935 m) | physics extreme | DEPTH, PRESSURE | **v1 rendered** → [[04 Mariana Trench]] |
 | 11 | 1-gram needle at 99.9999% of light speed | physics extreme | % OF LIGHT | idea (verify maths) |
 | 13 | Every cloud disappears | Amazon sequel | DAYS WITHOUT CLOUDS | idea |
 | 15 | Atlantic conveyor belt stops | Amazon sequel | YEARS | idea |
-| 18 | Carrington-class solar storm tomorrow | space news | HOURS UNTIL IMPACT | **v1** → [[11 Carrington storm]] |
+| 18 | Carrington-class solar storm tomorrow | space news | HOURS UNTIL IMPACT | **v1 rendered** → [[11 Carrington storm]] |
 
 ## Topical (news-pegged, Dec 2026)
 Post-by date matters more than rank. Hooks checked against news on 2026-12-08; numbers still to verify in scripting.
