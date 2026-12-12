@@ -52,6 +52,7 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - Glassy water: `MeshPhysicalMaterial({transmission: 1, ior: 1.33})` + a RoomEnvironment PMREM `envMap` at ~0.5. Plain transparent Standard + bright env turns droplets into glowing discs under bloom.
 - Heat shimmer: in `draw`, re-blit 4 px strips of `out` onto itself with a sine x-offset (cheap, before the HUD).
 - A PointLight a few cm above a surface whites out close-ups (intensity ÷ d² explodes): keep glow lights ≥25 cm up and make worktops dark so a glowing prop reads.
+- `chip()` now shrinks its font to fit W − 120 px (the ep 11 "batteries" chip ran off both edges). Still keep chips ≤ ~38 characters so they stay big.
 - `project()` takes an array `[x,y,z]`, not a Vector3 (it silently returns NaN → invisible labels).
 - `wt(beat, 'A')` matches the first word starting with "a" (e.g. "a", "about"): cue on a longer word instead.
 - Portrait framing of a 2.6 m raft or a 6 m boat: stand ≥4 m off at fov 40, and turn long objects bow-on.

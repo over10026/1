@@ -126,7 +126,7 @@ function hud(t) {
   chip(t, { text: 'DELIRIUM', t0: T_DEL, t1: T_TWIST, y: TOP_CHIP + 80, fill: RED, ink: '#fff' });
   chip(t, { text: 'SEIZURES', t0: T_SEIZ, t1: T_TWIST, y: TOP_CHIP + 160, fill: RED, ink: '#fff' });
   chip(t, { text: 'DRINKING NOTHING LASTS LONGER', t0: T_TWIST + 0.1, t1: T_WW2 - 0.05, y: TOP_CHIP, fill: ACCENT });
-  chip(t, { text: 'WWII LIFEBOATS · 448 SINKINGS · 27,000 PEOPLE', t0: T_WW2, t1: T_SURV, y: TOP_CHIP, fill: ACCENT });
+  chip(t, { text: 'WWII LIFEBOATS · 448 SINKINGS', t0: T_WW2, t1: T_SURV, y: TOP_CHIP, fill: ACCENT });
   chip(t, { text: 'A PATTERN, NOT A CONTROLLED TRIAL', t0: T_THREE + 0.2, t1: T_SURV, y: TOP_CHIP + 80, size: 28, fill: GREY, ink: '#fff' });
   counter(t, { label: 'DAYS ADRIFT, NO WATER', value: days(t) * 1, decimals: 0, unit: '', t0: T_SURV + 0.1, t1: T_SHADE - 0.05, y: 520, size: 120 });
   chip(t, { text: 'IN HOT SUN: ABOUT 3–5 DAYS', t0: wt('survive', 'three') - 0.1, t1: T_SHADE - 0.05, y: TOP_CHIP, fill: RED, ink: '#fff' });

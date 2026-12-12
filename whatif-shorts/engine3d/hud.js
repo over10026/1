@@ -156,6 +156,8 @@ export function chip(t, { text, t0, t1 = Infinity, x = W / 2, y = 1010, size = 3
   ctx.globalAlpha = a;
   ctx.translate(x, y); ctx.scale(k, k);
   ctx.font = `800 ${size}px ${FONT}`; ctx.letterSpacing = '2px';
+  const tw = ctx.measureText(text).width, maxW = W - 120;           // shrink long chips so they never hit the frame edge
+  if (tw + size * 1.3 > maxW) { size = Math.floor(size * (maxW - size * 1.3) / tw); ctx.font = `800 ${size}px ${FONT}`; }
   const w = ctx.measureText(text).width + size * 1.3, h = size * 1.7;
   shadow(true, 14, 4, 0.35);
   rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = fill; ctx.fill();

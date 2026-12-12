@@ -123,7 +123,7 @@ function hud(t) {
   counter(t, { label: 'AURORA REACHES', value: aurLat(t), decimals: 0, unit: '° N', t0: T_AUR, t1: T_TELE - 0.05, y: 520, size: 110 });
   chip(t, { text: '1859: TELEGRAPH OPERATORS SHOCKED', t0: T_TELE, t1: T_PAPER - 0.05, y: TOP_CHIP, fill: RED, ink: '#fff' });
   chip(t, { text: 'SPARKS SET PAPER ALIGHT', t0: T_PAPER, t1: T_LINES - 0.05, y: TOP_CHIP, fill: RED, ink: '#fff' });
-  chip(t, { text: 'BATTERIES UNPLUGGED: RAN ON THE STORM FOR ~2 h', t0: T_LINES, t1: BEAT.grid.start, y: TOP_CHIP, fill: AUR });
+  chip(t, { text: 'BATTERIES OFF: RAN ON STORM POWER ~2 h', t0: T_LINES, t1: BEAT.grid.start, y: TOP_CHIP, fill: AUR });
   chip(t, { text: 'TODAY: THOSE CURRENTS HIT POWER GRIDS', t0: T_GRID + 0.1, t1: T_1989 - 0.05, y: TOP_CHIP, fill: ACCENT });
   chip(t, { text: '13 MAR 1989 · QUÉBEC · 6 MILLION LOST POWER', t0: T_1989, t1: T_CARR - 0.05, y: TOP_CHIP, fill: RED, ink: '#fff' });
   counter(t, { label: 'GRID COLLAPSE', value: 90 * ease.inOut(prog(t, T_COLL, T_COLL + 2.2)), decimals: 0, unit: 's', t0: T_COLL, t1: T_CARR - 0.05, y: 520, size: 120 });
