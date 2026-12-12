@@ -13,11 +13,12 @@ Grow a TikTok-first channel (cross-posted to YouTube Shorts and Instagram/Facebo
 - **Daily trends scan** runs as a scheduled task (06:43 UTC, first run 9 Dec) → `vault/Trends/`. See [[Trends]].
 
 ## Next
-1. Post Geminids by 12 Dec, Santa by ~20 Dec, on TikTok + YouTube Shorts + Instagram/Facebook the same day ([[Playbook]]); backfill 01–04 on YouTube/Instagram. Log views / likes / avg watch % per platform in each episode note.
-2. Next builds: pick from [[Backlog]] topics that work without people (#1 doctors is parked). Candidates: #11 needle at light speed, #13 clouds vanish, #15 Atlantic conveyor, #23 super El Niño. Use `fx` on all new episodes.
-3. The trends scheduled task has written no `Trends/` daily files to the repo yet (its fresh sessions may not push): check its runs. Promote strong ideas into [[Backlog]].
-4. Optional look work: light recipe per older set (town, road, hospital) so they match the winter set; consider a GLB hero asset from Blender.
-5. The user picks a handle and avatar ([[Brand]]), the same on all three platforms.
+1. **Post the bank now, at least 1 a day** (11 rendered, 1 posted). Every breakout account in [[Benchmarks]] hit within ~2 weeks and ~25 posts. Geminids peaks the night of 13 Dec; Santa by ~20 Dec. Same day on TikTok + YouTube Shorts + Instagram/Facebook ([[Playbook]]). Log views / likes / avg watch % per platform in each episode note. Ask the user for the TikTok handle so we can track our own stats.
+2. **Competitor study (12 Dec, [[Benchmarks]]): proposals awaiting the user's pick.** (a) Brand our "X for N seconds" episodes (01 gravity, 03 friction, 06 blind) as one series. (b) Build-chain format, [[Backlog]] #26–30. (c) Bright daylight sets and one thing on screen at a time. (d) End card with an animated follow button plus a "which next?" comment ask. (e) "You asked for it" sequels from comments.
+3. Next builds: pick from [[Backlog]] topics that work without people (#1 doctors is parked). Candidates: #11 needle at light speed, #13 clouds vanish, #15 Atlantic conveyor, #23 super El Niño. Use `fx` on all new episodes.
+4. The trends scheduled task has written no `Trends/` daily files to the repo yet (its fresh sessions may not push): check its runs. Promote strong ideas into [[Backlog]].
+5. Optional look work: light recipe per older set (town, road, hospital) so they match the winter set; consider a GLB hero asset from Blender.
+6. The user picks a handle and avatar ([[Brand]]), the same on all three platforms.
 
 ## Blockers
 - Never push `vault/Research/data/` (git-ignored at the user's request). mp4s must stay under 100 MB.

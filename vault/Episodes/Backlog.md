@@ -30,4 +30,15 @@ Post-by date matters more than rank. Hooks checked against news on 2026-12-08; n
 | 24 | What if every oil tanker stopped tomorrow? | Hormuz attacks / supply shock | DAYS WITHOUT OIL | any time |
 | 25 | What if a nuke went off in space? (1962 Starfish Prime, satellites) | Satellite megaconstellations | SATELLITES LEFT | any time |
 
+## Build-chain format (proposed 2026-12-12, see [[Benchmarks]])
+"What if you had to…?" told as a But → So chain (a new problem every 3–4 s, each fix is a real engineering fact). The capybara is "you". Bright daylight sets. Ends "Congratulations! You built [real place]". Facts still to verify in scripting.
+
+| # | Episode | Reveal | Status |
+|---|---|---|---|
+| 26 | What if you had to live on an Antarctic ice shelf? (snow buries you → legs; ice moves → skis) | Halley VI | idea |
+| 27 | What if you had to keep ice all summer with no electricity? | Persian yakhchal | idea |
+| 28 | What if your town had to drink seawater? (sequel to [[12 Seawater]]: boil → too slow → membranes → brine) | a reverse-osmosis plant (e.g. Sorek) | idea |
+| 29 | What if you had to keep every seed on Earth safe? | Svalbard Global Seed Vault | idea |
+| 30 | What if you had to stop the sea flooding your street? | Maeslantkering (Rotterdam) | idea |
+
 **Avoid:** real-war strike scenarios on real countries (e.g. a nuke on Ukraine), Earth stops spinning, weight on other planets, the Sun vanishes, role swaps, anyone else's 10M+ premise.

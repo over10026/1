@@ -6,6 +6,8 @@
   - The `tiktok:tag` extractor is broken.
   - TikTok subtitle downloads are blocked by the proxy, so use frame sheets (`ffmpeg -vf fps=1/5,scale=180:-1,tile=7x2`).
   - The network reaches only tiktok.com plus its CDNs. Other sites need search summaries.
+  - 2026-12-12: video downloads work again (`yt-dlp -o ... https://www.tiktok.com/@h/video/ID`). Profile stats (followers, likes, created): curl the profile page with a desktop User-Agent and read `webapp.user-detail` in `__UNIVERSAL_DATA_FOR_REHYDRATION__`. `/discover/` pages are client-rendered (no data). Web search finds TikTok accounts poorly; guess handles and check them.
+  - Transcripts: `faster-whisper` (pip, `small.en`, int8). This PyAV build breaks file input, so pipe audio through `ffmpeg -f s16le` into a numpy array. Scripts: `whatif-shorts/tools/transcribe.py <video_dir> <out_dir>` and `tools/tiktok_profile.py <handles…>`.
 
 | Account | Style | Median views | Max | Length | Posts/wk |
 |---|---|---|---|---|---|
