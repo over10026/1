@@ -3,7 +3,7 @@
 //                  away), hot/cold air, sarooj ingredients, day/night
 import * as THREE from 'three';
 import { TAU, clamp, lerp, rnd, ease } from './core3d.js';
-import { C, mat, mesh, canvasTex, softTex, makeScene, spritePool, capybara } from './kit.js';
+import { C, mat, mesh, canvasTex, softTex, makeScene, spritePool, makeRain, makeClouds, capybara } from './kit.js';
 import { starField, addAurora } from './storm.js';
 
 const PI = Math.PI;
@@ -370,4 +370,172 @@ export function antarcticSet() {
   };
   addAurora(out, { n: 3, z: -600, y: 90, width: 1400, height: 260, x: 0, rotY: 0.4 });
   return out;
+}
+
+// ================================================================ STORM BARRIER (ep 15 Maeslantkering)
+// 1 unit = 1 m. The river runs along x (sea to -x, the city to +x), 360 m wide (z ±180), riverbed at y -17, banks top at y 4.
+// Two sector gates: each a 22 m tall curved wall at radius R = 237 m around a ball joint on its bank (x 0, z ±186). Open,
+// each gate lies in a curved dry dock cut into its bank; closing swings it 51° into the river so the two meet mid-river.
+// st: { gates 0..1 (gates appear), close 0..1 (swing), dock 0..1 (docks flooded), float 0..1 (gates lift 3 m), sink 0..1 (ballast: down onto the sill),
+//       wall 0..1 (a plain wall across the river), doors 0..1 (the wall as two doors that swing open), sea (sea-side water
+//       level), city (river-side water level), storm 0..1, waves, xray 0..1 (see-through water), flow 0..1 (water rushing
+//       under floating gates), ship: {x, z} | null, capy: {x, y, z, ry, mood, walk, lookUp} | null, focus: [x, z] }
+export function barrierSet() {
+  const S = makeScene({ top: '#3b8be0', bottom: '#dcecf8', fog: [900, 5200], hemi: ['#ffffff', '#7b8f6a', 1.25],
+    sun: { color: '#fff4e0', intensity: 2.8, pos: [-200, 260, 160], shadow: 320 } });
+  const add = m => (S.scene.add(m), m);
+  S.sun.shadow.camera.far = 1400;
+  const R = 237, SPAN = 51.4 * PI / 180, PZ = 186, BED = -17, BANK = 4, D2R = PI / 180;
+  // ---- riverbed
+  add(mesh(new THREE.PlaneGeometry(9000, 3000), mat('#6f6450', { roughness: 1 }), { rot: [-PI / 2, 0, 0], pos: [800, BED, 0], cast: false }));
+  // ---- banks: extruded with a curved notch (the dry dock) around each gate's open position
+  const bankM = mat('#8fbf5e', { flatShading: true, roughness: 1 }), quayM = mat('#a9a9a2', { roughness: 0.9 });
+  function bankGeo(side) {   // side +1 north, -1 south; shape y = -world z
+    const pz = side * PZ, rIn = R - 14, rOut = R + 14, a0 = 114 * D2R, sh = new THREE.Shape();
+    const P = (x, z) => new THREE.Vector2(x, -z);
+    const arcPt = (r, th) => P(r * Math.cos(th), pz + side * r * Math.sin(th));   // polar about the pivot, mirrored for the south
+    const thEdge = r => Math.PI + Math.asin((PZ - 180) / r);   // where the arc meets the bank edge (|z| = 180)
+    const pts = [P(-1300, side * 180)];
+    const tO = thEdge(rOut), tI = thEdge(rIn);
+    for (let k = 0; k <= 20; k++) pts.push(arcPt(rOut, lerp(tO, a0, k / 20)));
+    for (let k = 0; k <= 20; k++) pts.push(arcPt(rIn, lerp(a0, tI, k / 20)));
+    pts.push(P(3200, side * 180), P(3200, side * 2200), P(-1300, side * 2200));
+    pts.forEach((p, i) => i ? sh.lineTo(p.x, p.y) : sh.moveTo(p.x, p.y));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: BANK - BED, bevelEnabled: false, curveSegments: 4 });
+    g.rotateX(-PI / 2); g.translate(0, BED, 0); return g;
+  }
+  for (const side of [1, -1]) { const g = bankGeo(side); add(mesh(g, [bankM, quayM], { cast: false })); }
+  // ---- water: one river surface whose level steps at the closed gate line (sea side / city side), plus the docks
+  const NX = 220, NZ = 40, wG = new THREE.PlaneGeometry(4400, 380, NX, NZ); wG.rotateX(-PI / 2); wG.translate(800, 0, 0);
+  const WP = wG.attributes.position;
+  const waterM = new THREE.MeshStandardMaterial({ color: '#2d6f93', roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.92, flatShading: true, side: THREE.DoubleSide });
+  const water = add(mesh(wG, waterM, { cast: false })); water.frustumCulled = false;
+  const sea = add(mesh(new THREE.PlaneGeometry(6000, 9000), waterM, { rot: [-PI / 2, 0, 0], pos: [-4300, 0, 0], cast: false }));
+  const flood = add(mesh(new THREE.PlaneGeometry(6000, 4400), new THREE.MeshStandardMaterial({ color: '#4f7f97', roughness: 0.25, transparent: true, opacity: 0.9 }), { rot: [-PI / 2, 0, 0], pos: [1600, 0, 0], cast: false }));
+  const concreteFloor = mat('#9c9a92', { roughness: 1 });
+  const dockW = [1, -1].map(side => {
+    const sh = new THREE.Shape(), a0 = 114 * D2R, a1 = 182 * D2R, pz = side * PZ;
+    const pt = (r, th) => [r * Math.cos(th), -(pz + side * r * Math.sin(th))];
+    for (let k = 0; k <= 24; k++) { const [x, y] = pt(R + 14, lerp(a0, a1, k / 24)); k ? sh.lineTo(x, y) : sh.moveTo(x, y); }
+    for (let k = 24; k >= 0; k--) { const [x, y] = pt(R - 14, lerp(a0, a1, k / 24)); sh.lineTo(x, y); }
+    const g = new THREE.ShapeGeometry(sh); g.rotateX(-PI / 2);
+    add(mesh(g.clone(), concreteFloor, { pos: [0, BED + 0.08, 0], cast: false }));   // dry-dock floor
+    return add(mesh(g, waterM, { cast: false }));
+  });
+  // ---- sector gates + trusses + ball joints
+  const gateM = mat('#f1f1ec', { roughness: 0.55, metalness: 0.2, side: THREE.DoubleSide, flatShading: true }), trussM = mat('#e6e6e0', { roughness: 0.5, metalness: 0.3 }), jointM = mat('#d9dcdf', { roughness: 0.35, metalness: 0.15 });
+  const concrete = mat('#b9b7ae', { roughness: 0.95, flatShading: true });
+  const beam = (a, b, th, m = trussM) => { const d = b.clone().sub(a), o = mesh(Box(th, th, d.length()), m); o.position.copy(a).add(b).multiplyScalar(0.5); o.lookAt(b); return o; };
+  const gates = [1, -1].map(side => {
+    const piv = new THREE.Group(); piv.position.set(0, 0, side * PZ); add(piv);
+    const swing = new THREE.Group(); piv.add(swing);
+    const lift = new THREE.Group(); swing.add(lift);
+    // closed arc in pivot-local polar angle (from +x towards +z): north 180°..231.4°, south 128.6°..180°
+    const th0 = side > 0 ? PI : PI - SPAN, thC = c => 90 * D2R - c;   // CylinderGeometry measures theta from +z towards +x
+    const H = 22;
+    for (const r of [R - 4, R + 4]) { const g = new THREE.CylinderGeometry(r, r, H, 40, 1, true, thC(th0 + SPAN), SPAN); g.translate(0, BED + H / 2, 0); lift.add(mesh(g, gateM)); }
+    const top = new THREE.RingGeometry(R - 4, R + 4, 40, 1, th0, SPAN); top.rotateX(PI / 2); top.translate(0, BED + H, 0);
+    lift.add(mesh(top, gateM));
+    const P = (r, th, y) => V(r * Math.cos(th), y, r * Math.sin(th));
+    for (const th of [th0, th0 + SPAN]) { const c = mesh(Box(8.2, H, 2), gateM); c.position.copy(P(R, th, BED + H / 2)); c.rotation.y = -th; lift.add(c); }
+    // red band near the top so the gate reads at a distance
+    const bandG = new THREE.CylinderGeometry(R + 4.2, R + 4.2, 2.2, 40, 1, true, thC(th0 + SPAN), SPAN); bandG.translate(0, BED + H - 3, 0);
+    lift.add(mesh(bandG, mat('#d8332b', { side: THREE.DoubleSide, roughness: 0.6 }), { cast: false }));
+    // truss: three main arms from the joint to the gate's back (rest on the joint, rise with the gate)
+    const J = V(0, 8, 0), ths = [th0 + 0.04, th0 + SPAN / 2, th0 + SPAN - 0.04];
+    ths.forEach(th => { lift.add(beam(J, P(R - 4, th, BED + H - 1), 3.2)); lift.add(beam(V(0, 2, 0), P(R - 4, th, BED + 2), 2.4)); });
+    for (let k = 1; k <= 4; k++) { const f = k / 5; lift.add(beam(P(R * f, ths[0], lerp(8, BED + H - 1, f)), P(R * f, ths[2], lerp(8, BED + H - 1, f)), 1.6));
+      lift.add(beam(P(R * f, ths[1], lerp(8, BED + H - 1, f)), P(R * f, ths[1], lerp(2, BED + 2, f)), 1.4)); }
+    // ball joint on a pedestal (doesn't swing)
+    piv.add(mesh(Box(26, BANK - BED + 4, 26), concrete, { pos: [0, (BANK + BED) / 2 + 1, 0] }));
+    piv.add(mesh(new THREE.SphereGeometry(5, 20, 14), jointM, { pos: [0, 8, 0] }));
+    return { piv, swing, lift, side };
+  });
+  // ---- a plain wall across the river, which can open as two doors hinged at the banks
+  const wallM = mat('#b0aea6', { flatShading: true });
+  const doors = [1, -1].map(side => { const h = new THREE.Group(); h.position.set(-420, 0, side * 180); add(h);
+    h.add(mesh(Box(10, 30, 180), wallM, { pos: [0, BED + 15, -side * 90] })); return h; });
+  // ---- container ship (bow to +x)
+  const ship = new THREE.Group(); add(ship);
+  ship.add(mesh(Box(250, 16, 40), mat('#2a2f3a', { flatShading: true }), { pos: [0, -2, 0] }));
+  ship.add(mesh(Box(250.4, 4, 40.4), mat('#b3302a', { flatShading: true }), { pos: [0, -8, 0] }));
+  ship.add(mesh(new THREE.CylinderGeometry(20, 20, 16, 3, 1, false, 0, PI), mat('#2a2f3a', { flatShading: true }), { pos: [125, -2, 0], rot: [0, 0, 0], scale: [1.2, 1, 1] }));
+  ship.add(mesh(Box(16, 26, 38), mat('#f2f2ee', { flatShading: true }), { pos: [-108, 19, 0] }));
+  ship.add(mesh(Box(10, 14, 10), mat('#2a2f3a'), { pos: [-118, 30, 0] }));
+  { const cols = ['#d8332b', '#2f6fd6', '#f2b21b', '#2e9a5a', '#e8e8e2', '#7a4fc0', '#e06a1f'].map(c => C(c)), N = 18 * 6 * 4;
+    const ci = new THREE.InstancedMesh(Box(12, 2.5, 2.4), mat('#ffffff', { roughness: 0.7 }), N); ci.castShadow = ci.receiveShadow = true;
+    const m4 = new THREE.Matrix4(); let n = 0;
+    for (let a = 0; a < 18; a++) for (let b = 0; b < 6; b++) for (let c = 0; c < 4; c++) {
+      if (rnd(n, 41) < 0.12 && c === 3) { m4.makeScale(0, 0, 0); ci.setMatrixAt(n, m4); ci.setColorAt(n, cols[0]); n++; continue; }
+      m4.makeTranslation(-88 + a * 12.6, 7.4 + c * 2.6, -16 + b * 6.4 + (c % 2) * 0.2); ci.setMatrixAt(n, m4.multiply(new THREE.Matrix4().makeScale(1, 1, 2.4))); ci.setColorAt(n, cols[Math.floor(rnd(n, 42) * cols.length)]); n++; }
+    ship.add(ci); }
+  // ---- city (east), cranes along the banks, a few houses behind the dikes, wind turbines on the coast
+  const city = new THREE.Group(); add(city);
+  const towerM = [mat('#c9d3dc', { flatShading: true }), mat('#8ea3b6', { flatShading: true }), mat('#e8e3d8', { flatShading: true })];
+  for (let i = 0; i < 46; i++) { const x = 2300 + rnd(i, 51) * 900, z = -600 + rnd(i, 52) * 1200; if (Math.abs(z) < 200) continue; const h = 30 + 150 * rnd(i, 53) ** 2;
+    city.add(mesh(Box(30 + 30 * rnd(i, 54), h, 30 + 30 * rnd(i, 55)), towerM[i % 3], { pos: [x, BANK + h / 2, z] })); }
+  const craneM = mat('#2f6fd6', { flatShading: true }), craneR = mat('#d8332b', { flatShading: true });
+  [[700, 1], [800, 1], [900, 1], [760, -1], [880, -1], [1000, -1], [1600, 1], [1700, -1]].forEach(([x, s], i) => {
+    const g = new THREE.Group(); g.position.set(x, BANK, s * 215); add(g); const m = i % 2 ? craneM : craneR;
+    for (const dx of [-8, 8]) for (const dz of [-8, 8]) g.add(mesh(Box(2, 46, 2), m, { pos: [dx, 23, dz] }));
+    g.add(mesh(Box(3, 4, 90), m, { pos: [0, 48, -s * 25] })); g.add(mesh(Box(10, 6, 10), mat('#f2f2ee'), { pos: [0, 44, 0] }));
+  });
+  const houseM = [mat('#c96a4a', { flatShading: true }), mat('#e8e0d0', { flatShading: true })];
+  for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1, x = 200 + rnd(i, 61) * 1400, z = s * (330 + rnd(i, 62) * 500);
+    add(mesh(Box(14, 9, 10), houseM[i % 2], { pos: [x, BANK + 4.5, z], rot: [0, rnd(i, 63), 0] })); }
+  const turbM = mat('#f4f4f2');
+  const blades = [];
+  [[-900, 520], [-1000, 650], [-1100, 780], [-950, -560], [-1080, -700]].forEach(([x, z], i) => {
+    add(mesh(new THREE.CylinderGeometry(1.2, 2.2, 90, 8), turbM, { pos: [x, BANK + 45, z] }));
+    const hub = new THREE.Group(); hub.position.set(x - 3, BANK + 90, z); add(hub); blades.push(hub);
+    for (let k = 0; k < 3; k++) { const b = mesh(Box(1, 44, 3), turbM, { pos: [0, 22, 0] }); const p = new THREE.Group(); p.rotation.x = k * TAU / 3; p.add(b); hub.add(p); }
+  });
+  // ---- storm: rain + clouds; under-gate flow particles
+  const rain = makeRain(1600); add(rain.mesh);
+  const clouds = makeClouds([{ x: -600, y: 260, z: -500, s: 40 }, { x: 200, y: 300, z: -700, s: 50 }, { x: 900, y: 280, z: 500, s: 45 }, { x: -300, y: 240, z: 600, s: 42 }, { x: 600, y: 320, z: -300, s: 55 }]); add(clouds.mesh);
+  const flow = spritePool(60, softTex, THREE.NormalBlending, '#bfe9ff'); add(flow.group);
+  const capy = capybara({ scale: 1, seed: 15, hat: true }); add(capy.group);
+  const SKY = { day: [C('#3b8be0'), C('#dcecf8')], storm: [C('#39414d'), C('#7d8794')] };
+  const tTop = new THREE.Color(), tBot = new THREE.Color();
+  const arcX = az => { const d = PZ - Math.min(PZ, Math.abs(az)); return -Math.sqrt(Math.max(0, R * R - d * d)); };   // x of the closed gate line at z
+  return {
+    scene: S.scene, sky: S.sky, R, PZ, BED, BANK, arcX,
+    gateMid: side => { const g = gates[side > 0 ? 0 : 1]; const th = (side > 0 ? PI : PI - SPAN) + SPAN / 2; const v = V(R * Math.cos(th), 0, R * Math.sin(th)).applyAxisAngle(V(0, 1, 0), g.swing.rotation.y); return [v.x, BED + 22, v.z + side * PZ]; },
+    fx: { ao: { radius: 3 }, bloom: { strength: 0.3, threshold: 1.05, radius: 0.5 } },
+    update(t, st = {}) {
+      const sk = clamp(st.storm ?? 0);
+      tTop.copy(SKY.day[0]).lerp(SKY.storm[0], sk); tBot.copy(SKY.day[1]).lerp(SKY.storm[1], sk); S.setSky(tTop, tBot);
+      S.sun.intensity = lerp(2.8, 1.1, sk); S.hemi.intensity = lerp(1.25, 1.05, sk);
+      const fc = st.focus || [-150, 0]; S.sun.target.position.set(fc[0], 0, fc[1]); S.sun.position.set(fc[0] - 200, 260, fc[1] + 160);
+      // gates: swing (open in the docks -> closed mid-river), float, sink
+      const cl = clamp(st.close ?? 0), fl = clamp(st.float ?? 0), sn = clamp(st.sink ?? 0);
+      const gk = pop(clamp(st.gates ?? 1));
+      gates.forEach(g => { g.swing.rotation.y = g.side * SPAN * (1 - ease.inOut(cl)); g.lift.position.y = 3 * fl * (1 - sn) + 0.05 * Math.sin(t * 1.3 + g.side) * fl * (1 - sn);
+        g.lift.visible = gk > 0.01; g.lift.scale.y = Math.max(0.01, gk); });
+      // water levels: sea side / city side split at the closed gate line; docks fill
+      const seaL = st.sea ?? 0, cityL = st.city ?? seaL, wv = (st.waves ?? 0.3) + sk * 1.6;
+      for (let i = 0; i < WP.count; i++) { const x = WP.getX(i), z = WP.getZ(i), ax = arcX(z), k = clamp((ax - x) / 6 + 0.5);
+        const lvl = lerp(cityL, seaL, k), w = wv * (0.6 * Math.sin(x * 0.03 + t * 1.4) + 0.4 * Math.sin(z * 0.05 + x * 0.012 - t * 1.1)) * lerp(0.35, 1, k);
+        WP.setY(i, lvl + w); }
+      WP.needsUpdate = true; wG.computeVertexNormals();
+      sea.position.y = seaL;
+      flood.visible = cityL > BANK + 0.2; flood.position.y = cityL;
+      const dk = clamp(st.dock ?? 0); dockW.forEach(d => { d.visible = dk > 0.01; d.position.y = lerp(BED, seaL * 0 + 0, dk); });
+      waterM.opacity = lerp(0.92, 0.28, clamp(st.xray ?? 0));
+      // plain wall / doors
+      const wk = clamp(st.wall ?? 0), dr = clamp(st.doors ?? 0);
+      doors.forEach((d, i) => { d.visible = wk > 0.01; d.scale.y = Math.max(0.01, ease.out(wk)); d.position.y = 0; d.rotation.y = (i ? -1 : 1) * -dr * PI * 0.45; });
+      // ship
+      ship.visible = !!st.ship; if (st.ship) { ship.position.set(st.ship.x, Math.sin(t * 0.8) * 0.3 * (1 + sk * 3) + (st.ship.y ?? 0), st.ship.z ?? 0); ship.rotation.z = 0.004 * Math.sin(t * 0.7) * (1 + sk * 4); }
+      blades.forEach((b, i) => b.rotation.x = t * (0.9 + sk * 1.2) + i);
+      rain.update(t, { amount: sk, center: st.rainAt || [fc[0], 60, fc[1]], size: [500, 140, 500], speed: 60 });
+      clouds.update(t, { opacity: lerp(0.0, 0.95, sk), color: '#5d6672', drift: 2 });
+      // water rushing under floating gates (xray shots)
+      const fw = clamp(st.flow ?? 0);
+      flow.list.forEach((s, i) => { s.visible = fw > 0.01; if (!s.visible) return; const u = (t * 0.35 + rnd(i, 71)) % 1, zz = lerp(20, 170, rnd(i, 72));
+        s.position.set(arcX(zz) - 60 + u * 120, BED + 1 + 1.6 * rnd(i, 73), zz); s.scale.setScalar(7); s.material.opacity = fw * Math.sin(PI * u); });
+      const cp = st.capy; capy.group.visible = !!cp;
+      if (cp) { capy.group.position.set(cp.x ?? 0, cp.y ?? BANK, cp.z ?? 0); capy.group.rotation.y = cp.ry ?? 0; capy.group.scale.setScalar(cp.s ?? 1); capy.update(t, { mood: cp.mood || 'calm', walk: cp.walk || 0, lookUp: cp.lookUp || 0 }); }
+    },
+  };
 }

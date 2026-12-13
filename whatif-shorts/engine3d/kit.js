@@ -293,7 +293,7 @@ export function makeStream(points /* Vector3[] */, n = 400, { size = 0.5, width 
 }
 
 // ---------------------------------------------------------------- mascot: low-poly capybara (faces +x, feet at y=0, ~1.9 tall)
-// update(t, { mood: 'calm'|'alarmed'|'happy', float: 0..1, blink: true, lookUp, walk: 0..1 (trot in place) })
+// update(t, { mood: 'calm'|'alarmed'|'happy'|'sleepy', float: 0..1, blink: true, lookUp, walk: 0..1 (trot in place) })
 // hat: true (yellow hard hat) or a colour
 export function capybara({ scale = 1, fur = '#a8754a', seed = 1, hat = false } = {}) {
   const g = new THREE.Group(), rig = new THREE.Group();
@@ -342,7 +342,7 @@ export function capybara({ scale = 1, fur = '#a8754a', seed = 1, hat = false } =
       const blink = st.blink !== false && (t * 0.37 + seed * 0.13) % 1 < 0.035;
       lids.forEach((l, i) => {
         l.visible = !alarmed;
-        l.rotation.set(0, 0, blink ? -0.15 : mood === 'happy' ? -0.9 : -1.15);
+        l.rotation.set(0, 0, blink || mood === 'sleepy' ? -0.15 : mood === 'happy' ? -0.9 : -1.15);
       });
       eyes.forEach(e => { const s = alarmed ? 1.35 : 1; e.eg.scale.set(s, s, s); });
       ears.forEach((e, i) => { e.rotation.x = (i ? -1 : 1) * (alarmed ? 0.5 : 0.15); e.position.y = alarmed ? 0.52 : 0.46; });

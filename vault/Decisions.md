@@ -1,6 +1,7 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-13 · 2D schematic panels (cross-sections, terminals) are allowed over 3D shots; still no 2D people — the ep 15 "gap under the gate" read as murk in 3D and at once as a cross-section.
 - 2026-12-13 · YouTube kit ([[Brand]]): suggested name "What If Capy", 4 playlists (FOR N SECONDS, CAPY BUILDS, Space, Earth), back catalogue at 2 a day then 1 a day, no altered-content label — a plain "What if" name is hard to find; our Shorts are clearly animated.
 - 2026-12-12 · Adopted from the competitor study ([[Benchmarks]]): keep posting daily; "for N seconds" is a named series (01 gravity #1, 03 friction #2, 06 blind #3: label on the title card + caption); new end card = animated follow button + a "which next?" comment ask, then "You asked for it" sequels — the breakout accounts all run one repeatable template and ask for the next video.
 - 2026-12-12 · Test the build-chain format as a series, "CAPY BUILDS": ep 13 yakhchal, 14 Halley VI, 15 Maeslantkering. But → So chain (new problem every 3–4 s, every fix a real, sourced fact), capybara in a hard hat as "you", bright daylight sets, one number on screen at a time, karaoke captions (current word in yellow), ending "Congratulations! You built [real place]". Compare with the bank's numbers.

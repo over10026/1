@@ -25,7 +25,9 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `storm.js` (ep 11): `sunSet()` (st: flare{t0}, cme{k}, field, earth), `stormGlobeSet()` (st: lights, cut, kill, flick, aurora{lat,k,red}, field{k,squash}, wind, sats{k,fail,drag}), `addAurora(set, {rotY})` (st.aurora; `rotY: -π/2` for `heatCitySet`, which looks along +x), `telegraphSet()` (1 unit = 1 cm), `substationSet()`, `nearMissSet()` (top-down; `at(deg)` → Vector3; st: earth, stereo, face, flare, cme{k,dir,width,fade}, hit). Exports `GLSL_NOISE`, `starField`, `earthTex`, `fieldDots`. Test harness: `episodes/_storm-test`.
 - `neutron.js` (ep 10): `kitchenSet()` (CUBE at (0.2, 0.92, −2.62); st: cube, pull, zone, sink, flash, shock, capy), `neutronStarSet()` (merge{k,t0}, kilo, gold), `strataSet()` (y = depth), `earthCutSet()` (pos −1..1), `ringSet()`, `blastGlobeSet()`. Test harness: `episodes/_neutron-test`.
 - `sea.js` (ep 12): `oceanSet()` (st: phase 0..1 time of day, waves, cup, still, gulls, rain, boats, haze, capy), `cellsSet()` (salt, shrink, flow, tint), `labSet()` (sea / urine in litres, flow, glass, salt, spoon; `PER_L` m per litre).
-- `hud.js`: `titleCard`, `counter`, `readouts`, `chip`, `endCard`, `flash`, `richText` (`*word*` = italic yellow accent). `await hudReady` at the top of `shots.js`.
+- `build.js` (CAPY BUILDS, eps 13–15): `desertSet()` (yakhchal: pit, stepped dome with `cut` cutaway, shade wall, pool, sarooj yard `ingAt(i)`, air sprites, day/night), `antarcticSet()` (Halley VI: shelf/crack/berg, 8 modules on jackable legs, skis, corridors, dozer `lead`, aurora; `modAt(i)`), `barrierSet()` (Maeslantkering: river along x, dry docks, sector gates `close/float/sink/dock`, split `sea`/`city` levels, wall + doors, ship, city, storm; exports `R, PZ, BED, BANK, arcX, gateMid`).
+- Capybara: `capybara({hat})` (yellow hard hat), state `walk` 0..1 (trot in place), mood `sleepy` (eyes shut). In `build.js` sets, `capy.s` scales it per shot.
+- `hud.js`: `titleCard` (`series` label chip above the title), `counter`, `readouts`, `chip`, `stamp` (rotated rubber-stamp reveal, `sub`), `endCard` (`follow: true` adds the follow button), `flash`, `richText` (`*word*` = italic yellow accent). Karaoke captions: `run({captionStyle:'pop', captionHi:true, chunkMax:3})`. `await hudReady` at the top of `shots.js`.
 - `tools/mix.py` SFX types: whoosh (stereo sweep), pop, tick, click, zip, impact, wobble, riser, count, crack, down, tear, bell, ping, bubbles; beds rain/fire/rumble/waves. Any cue takes `gain`, `pan` (−1..1), `shake`. Room reverb on voice and SFX, voice EQ/de-ess/compress chain, −14 LUFS.
 - Music: procedural score from cues `{type:'music', t, level 0–3, mood (curious|tense|wonder), bpm}` (first cue sets mood/bpm; 0 = silent drop on the beat, 1 pad, 2 + bass/plucks, 3 + drums). Ducked under the voice.
 - `tools/voice.py`: trims each beat's silence, joins with `voice.beat_gap` (0.3 s) or a beat's `pause`. `tools/cuecheck.py episodes/<ep>` prints every `wt()` cue with context (or MISSING): run before rendering.
@@ -56,6 +58,10 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - `project()` takes an array `[x,y,z]`, not a Vector3 (it silently returns NaN → invisible labels).
 - `wt(beat, 'A')` matches the first word starting with "a" (e.g. "a", "about"): cue on a longer word instead.
 - Portrait framing of a 2.6 m raft or a 6 m boat: stand ≥4 m off at fov 40, and turn long objects bow-on.
+- Explaining something under water (a gap, a seal): a 2D cross-section panel over a dimmed aerial reads at once; 3D underwater views through a translucent surface read as murk.
+- Scale gags: shoot from inside a pit or dock at fov ~60 so the giant thing and the capybara (scaled up to ~1.8) share the frame. From the rim, the edge hides the floor.
+- `metalness` ≥0.5 without an `envMap` renders black (the ball joint): keep it ≤0.2 on sets without a PMREM.
+- A camera near a set's cranes or towers: check stills for a giant slab across the frame (crane booms at ~50 m).
 - Contact sheets for review: render stills, then ffmpeg `xstack` 4×2 at 360×640.
 - Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 
