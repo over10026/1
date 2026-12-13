@@ -1,6 +1,9 @@
 # Decisions
 Newest first. One line each. The reason goes after the dash.
 
+- 2026-12-12 · Adopted from the competitor study ([[Benchmarks]]): keep posting daily; "for N seconds" is a named series (01 gravity #1, 03 friction #2, 06 blind #3: label on the title card + caption); new end card = animated follow button + a "which next?" comment ask, then "You asked for it" sequels — the breakout accounts all run one repeatable template and ask for the next video.
+- 2026-12-12 · Test the build-chain format as a series, "CAPY BUILDS": ep 13 yakhchal, 14 Halley VI, 15 Maeslantkering. But → So chain (new problem every 3–4 s, every fix a real, sourced fact), capybara in a hard hat as "you", bright daylight sets, one number on screen at a time, karaoke captions (current word in yellow), ending "Congratulations! You built [real place]". Compare with the bank's numbers.
+- 2026-12-12 · Handle is **@whatif.capy** ([[Brand]]). Own stats tracked in [[Our stats]]; 10 videos stalled at ~600–800 views with 3 followers. A weekly scheduled task (Sun 21:17 UTC) refreshes our stats and the competitor table; scheduled sessions attach the repo with add_repo before pushing (the trends task had failed to push with a 403).
 - 2026-12-11 · No 2D stick people (`toon.js` `person`) from ep 10 on — the user found the 3D-only look of wet-bulb, satellites and Santa cleaner. People-heavy ideas need object/map/animal stand-ins or wait.
 - 2026-12-11 · Next three = #6 neutron cube, #18 Carrington, #8 seawater; #1 doctors parked — it is people-heavy and clashes with the no-stick-people rule.
 - 2026-12-11 · Neutron cube (#6): "pretend it holds together" premise, twist = it would burst at once (~10²⁷ J, labelled OUR ORDER-OF-MAGNITUDE ESTIMATE), ending on GW170817 gold. Never "as heavy as Everest".

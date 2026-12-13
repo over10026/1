@@ -1,5 +1,5 @@
 # Brand
-Status: proposed 2026-12-08, awaiting the user's pick. Handle availability is **not checked** (TikTok has to be checked in the app).
+Status: **handle in use: @whatif.capy** (TikTok, confirmed by the user 2026-12-12; display name "What if?", bio as below). Stats: [[Our stats]].
 
 ## Handle (first choice first)
 1. `@whatif.capy` (display name "What If?"). Short, ties to the capybara mascot, and leaves room for other topics.
