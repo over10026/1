@@ -1,5 +1,5 @@
 # 15 · What if you had to stop the sea without blocking a single ship?
-Status: **shots done 2026-12-13, render next**. Folder: `whatif-shorts/episodes/storm-barrier/`. CAPY BUILDS #3. Caption: `caption.txt` (+ `youtube.txt`, `reels.txt`). ~65 s. Facts: [[CAPY BUILDS research#Maeslantkering]].
+Status: **v1 rendered 2026-12-13** (29 min, 64 MB, 64.9 s, −14.2 LUFS). Folder: `whatif-shorts/episodes/storm-barrier/`. CAPY BUILDS #3. Caption: `caption.txt` (+ `youtube.txt`, `reels.txt`). Facts: [[CAPY BUILDS research#Maeslantkering]].
 
 ## Chain
 Storm surge floods the city → wall → ships must pass (Europe's biggest port) → gate that opens → river 360 m wide → two hollow 210 m gates in dry docks → too heavy to push → flood the docks, they float → swing on 10 m, 680 t ball joints, meet → gap underneath → fill, sink, seal; pump out after → a tired human might wait → a computer closes at a 3 m forecast → "You've built the Maeslantkering"; Dec 2023 first fully automatic closure, Rotterdam dry.

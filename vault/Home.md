@@ -8,13 +8,13 @@ Grow a TikTok-first channel (cross-posted to YouTube Shorts and Instagram/Facebo
 
 ## Now
 - **Posted on TikTok @whatif.capy (8–12 Dec):** 01, 02, 03, 04, 05, 08, 09, 07, 10, 11. All stall at ~600–800 views, 3 followers ([[Our stats]]). **Not yet posted:** [[06 Blind 60 seconds]], [[12 Seawater]]. Captions in each `caption.txt`; cross-post texts in `youtube.txt` / `reels.txt`.
-- **CAPY BUILDS (2026-12-13):** [[13 Yakhchal]] rendering, [[14 Halley VI]] and [[15 Maeslantkering]] have shots, stills checked, captions written; renders queued (~30 min each). Sets in `engine3d/build.js`. Eps 06 and 12 re-rendered with the follow end card. YouTube kit sent (`out/brand/`, [[Brand]]).
+- **CAPY BUILDS (2026-12-13):** [[13 Yakhchal]], [[14 Halley VI]], [[15 Maeslantkering]] rendered, checked and sent (`out/yakhchal.mp4`, `halley-vi.mp4`, `storm-barrier.mp4`; captions + `youtube.txt`/`reels.txt` in each folder; added to `out/brand/YouTube upload pack.md`). Sets in `engine3d/build.js`. Eps 06 and 12 re-rendered with the follow end card. YouTube kit sent (`out/brand/`, [[Brand]]).
 - **Style change (2026-12-11):** no 2D stick people; 3D sets, objects, maps, macro shots and the capybara only ([[House style]], [[Decisions]]).
 - **Look upgrade live:** post-FX (half-res AO, bloom, DOF on close-ups) from ep 07 on, ~1 s/frame (~35 min a render). See [[Style and Blender]], [[Pipeline]].
 - **Scheduled tasks:** daily trends scan (06:43 UTC → `vault/Trends/`, see [[Trends]]; its pushes failed with 403 until 13 Dec, now it attaches the repo first) and a weekly competitor + own-stats check (Sun 21:17 UTC → [[Our stats]], [[Benchmarks]]).
 
 ## Next
-1. Render 14 and 15 (`./make.sh episodes/<ep> --keep`), check, commit, send. Post CAPY BUILDS 13–15; post 06 (as FOR N SECONDS #3) and 12. Ask the user for TikTok Studio retention screenshots (avg watch time, % watched to the end) of 2–3 videos: the public numbers can't say why videos stall.
+1. User posts CAPY BUILDS 13–15 (one a day) and post 06 (as FOR N SECONDS #3) and 12. Ask the user for TikTok Studio retention screenshots (avg watch time, % watched to the end) of 2–3 videos: the public numbers can't say why videos stall.
 2. After ~5 days, compare the CAPY BUILDS videos with the bank in [[Our stats]]. Keep the winner's template.
 3. Next builds: pick from [[Backlog]] topics that work without people (#1 doctors is parked). Candidates: #11 needle at light speed, #13 clouds vanish, #15 Atlantic conveyor, #23 super El Niño. Use `fx` on all new episodes.
 4. Check that the 13 Dec trends run pushed a `Trends/` file (fixed with add_repo). Promote strong ideas into [[Backlog]].
