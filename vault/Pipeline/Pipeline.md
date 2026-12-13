@@ -66,6 +66,7 @@ Repo: `whatif-shorts/` (branch `claude/admiring-ramanujan-n1ofqf`, push only the
 - Film grain makes x264 explode (friction hit 239 MB at CRF 17). `render.mjs` now caps at 8 Mbps (CRF 18), ~60 MB a minute. GitHub rejects files over 100 MB.
 
 ## Environment gotchas
+- Waiting on a render: `pgrep -f 'make.sh episodes/x'` inside `bash -c "…"` matches its own command line and waits forever. Wait on a PID (`while kill -0 $PID`) or on the output file instead.
 - Use the global Playwright. A local `node_modules/playwright` breaks rendering (version mismatch). Don't `npm install` packages; use `npm pack` and copy files.
 - Network: allowlisted hosts only (tiktok.com + CDNs, huggingface.co + CDNs; package registries are open). Search summaries for everything else.
 - ElevenLabs connector: every generation spends credits. Never retry blindly.
