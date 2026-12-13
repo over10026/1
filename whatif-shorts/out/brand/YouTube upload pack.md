@@ -193,3 +193,51 @@ Sources: ~97% of Earth's water is salty (USGS) · seawater ~35 g salts/kg, sodiu
 
 #whatif #survival #ocean #science #biology
 ```
+
+## 13. What if you needed ice in the desert, with no electricity? 🧊
+File: `out/yakhchal.mp4` · Playlist: **CAPY BUILDS**
+
+**Title**
+```
+What if you needed ice in the desert, with no electricity? 🧊
+```
+**Description**
+```
+Capy builds it step by step: a night-freezing pool, a shade wall, a deep pit, an 18 m dome, and a mortar with egg whites in it. Persians did this about 2,400 years ago. What should Capy build next? 👇
+
+Sources: yakhchal ice houses, Persia, by ~400 BCE; domes up to ~18 m tall; walls ≥2 m thick at the base; sarooj mortar of sand, clay, egg whites, lime, goat hair and ash; ice made in shallow pools shaded by a tall wall on winter nights; hot air rises out of the dome, cold air sinks to the ice: Wikipedia "Yakhchāl" and its references · clear dry night skies freeze shallow water by radiating heat to space: standard physics (radiative cooling) · ~40 °C summer highs: Yazd climate table (Wikipedia "Yazd") · animation not to scale
+
+#whatif #capybuilds #engineering #history #capybara
+```
+
+## 14. What if you had to build a house on ice that's sliding into the sea? 🧊🏠
+File: `out/halley-vi.mp4` · Playlist: **CAPY BUILDS**
+
+**Title**
+```
+What if you had to build a house on ice that's sliding into the sea? 🧊🏠
+```
+**Description**
+```
+Legs that jack up above the snow, skis, eight modules you can unhook and tow… and one bright red one where everyone hangs out. This is a real research station. What should Capy build next? 👇
+
+Sources: >1 m of snow a year at Halley; earlier Halley bases were buried and crushed; Brunt Ice Shelf flows ~400 m a year towards the sea: British Antarctic Survey (BAS) · hydraulic legs jacked up each year, on skis, towed by bulldozers; 8 modules joined by flexible links; red central module for meals and social life: Hugh Broughton Architects; ICE; BAS · down to about −56 °C, winds over 160 km/h, ~105 days of darkness: BAS; Wikipedia "Halley Research Station" · Chasm 1, dormant ~35 years, started growing in 2012; station towed ~23 km in 2016–17: BAS "Relocation of Halley Research Station" · iceberg A-81, ~1,550 km², broke off January 2023 (Greater London ~1,570 km²): BAS; Wikipedia "Iceberg A-81" · animation not to scale
+
+#whatif #capybuilds #antarctica #engineering #capybara
+```
+
+## 15. What if you had to stop the sea without blocking a single ship? 🌊🚢
+File: `out/storm-barrier.mp4` · Playlist: **CAPY BUILDS**
+
+**Title**
+```
+What if you had to stop the sea without blocking a single ship? 🌊🚢
+```
+**Description**
+```
+Two hollow gates, each as long as two football pitches, float out on giant ball joints, sink to seal the river, and a computer decides when. Rotterdam has one. What should Capy build next? 👇
+
+Sources: Maeslantkering on the Nieuwe Waterweg, ~360 m wide, the route to the Port of Rotterdam (Europe's biggest port); two hollow gates ~210 m long, parked in dry docks; docks flooded so the gates float, swing shut, then fill and sink onto the riverbed; ball joints ~10 m across, ~680 t each: Rijkswaterstaat "Maeslant Barrier"; Wikipedia "Maeslantkering" · closes automatically when Rotterdam is forecast to reach 3 m above NAP (normal Amsterdam level), decided by a computer system (BOS): Wikipedia; Rijkswaterstaat · 21 December 2023, storm Pia: first fully automatic closure for high water: NOS; VRT NWS (Dec 2023) · animation not to scale
+
+#whatif #capybuilds #engineering #netherlands #capybara
+```
