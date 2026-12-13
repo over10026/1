@@ -1,0 +1,63 @@
+{
+  "title": "What if you had to stop the sea without blocking a single ship?",
+  "titleCard": "What if you had to *stop the sea* without blocking a single ship?",
+  "series": "CAPY BUILDS · #3",
+  "endCard": {
+    "question": "What should *Capy* build next?",
+    "ask": "Comment a place",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 3.0,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "If a storm pushes the sea up your river, your whole city floods. So you build a wall across it. But this river leads to Europe's biggest port, and ships need to get through."
+    },
+    {
+      "id": "gate",
+      "text": "So you build a gate that opens. But the river is 360 metres wide.",
+      "say": "So you build a gate that opens. But the river is three hundred and sixty metres wide."
+    },
+    {
+      "id": "docks",
+      "text": "So you build two giant hollow gates, each 210 metres long, and park them in dry docks on the banks, out of the ships' way.",
+      "say": "So you build two giant hollow gates, each two hundred and ten metres long, and park them in dry docks on the banks, out of the ships' way."
+    },
+    {
+      "id": "float",
+      "text": "But steel that big is far too heavy to push. So when a storm comes, you flood the docks, and the hollow gates float."
+    },
+    {
+      "id": "joints",
+      "text": "They swing out on ball joints 10 metres wide, each weighing 680 tonnes, like giant hips, and meet in the middle.",
+      "say": "They swing out on ball joints ten metres wide, each weighing six hundred and eighty tonnes, like giant hips, and meet in the middle."
+    },
+    {
+      "id": "sink",
+      "text": "But floating gates leave a gap underneath. So you fill them with water, and they sink to the riverbed and seal it. When the storm passes, you pump the water out, and they float home."
+    },
+    {
+      "id": "computer",
+      "text": "But a tired human might wait too long. So a computer decides: when the sea is forecast to hit 3 metres above normal, it closes by itself.",
+      "say": "But a tired human might wait too long. So a computer decides: when the sea is forecast to hit three metres above normal, it closes by itself."
+    },
+    {
+      "id": "reveal",
+      "text": "Congratulations! You've built the Maeslantkering. In December 2023, it closed on its own for the first time, and Rotterdam stayed dry.",
+      "say": "Congratulations! You've built the Maaslant-kering. In December twenty twenty-three, it closed on its own for the first time, and Rotterdam stayed dry."
+    },
+    {
+      "id": "outro",
+      "text": "What should Capy build next? Tell me in the comments.",
+      "say": "What should Cappy build next? Tell me in the comments."
+    }
+  ]
+}

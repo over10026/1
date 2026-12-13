@@ -134,7 +134,7 @@ function hud(t) {
   readouts(t, [{ label: 'RAFT SOLAR STILL', value: '≈1', unit: 'L/DAY' }], { t0: T_LITRE, t1: BEAT.outro.start, y: 560, size: 110 });
   chip(t, { text: 'SOLAR STILL: SUN TURNS SEAWATER FRESH', t0: T_STILL, t1: BEAT.outro.start, y: TOP_CHIP, fill: ACCENT });
   flash(t, T_BUT, 0.25, '255,255,255', 0.35);
-  endCard(t, { t0: T_END, ...SCRIPT.endCard });
+  endCard(t, { t0: T_END, ...SCRIPT.endCard, follow: true });
 }
 
 // ---------------------------------------------------------------- sound

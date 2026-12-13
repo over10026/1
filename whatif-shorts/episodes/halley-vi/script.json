@@ -1,0 +1,63 @@
+{
+  "title": "What if you had to build a house on ice that's sliding into the sea?",
+  "titleCard": "What if you had to build a house on ice that's *sliding into the sea*?",
+  "series": "CAPY BUILDS · #2",
+  "endCard": {
+    "question": "What should *Capy* build next?",
+    "ask": "Comment a place",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 3.0,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "If you build a house in Antarctica, the snow will bury it. More than a metre piles up every year. Britain's first bases there were buried, then crushed.",
+      "say": "If you build a house in Antarctica, the snow will bury it. More than a metre piles up every year. Britain's first bases there were buried, then crushed."
+    },
+    {
+      "id": "legs",
+      "text": "So you put your house on legs. But the snow keeps rising. So you make the legs hydraulic, and every year, you jack the house up above the new snow, one leg at a time."
+    },
+    {
+      "id": "ice",
+      "text": "But the ground isn't ground. It's a floating ice shelf, sliding towards the sea about 400 metres a year.",
+      "say": "But the ground isn't ground. It's a floating ice shelf, sliding towards the sea about four hundred metres a year."
+    },
+    {
+      "id": "skis",
+      "text": "So you put skis on the legs, so a bulldozer can drag your house inland, away from the edge."
+    },
+    {
+      "id": "modules",
+      "text": "But nothing can drag a whole house. So you split it into eight modules, like train carriages, joined by short, flexible corridors that unhook."
+    },
+    {
+      "id": "cold",
+      "text": "Outside, it can hit minus 56, with winds over 160 kilometres an hour, and three months of darkness. So you make one module bright red: the cosy heart of the station, where everyone eats and hangs out.",
+      "say": "Outside, it can hit minus fifty-six, with winds over a hundred and sixty kilometres an hour, and three months of darkness. So you make one module bright red: the cosy heart of the station, where everyone eats and hangs out."
+    },
+    {
+      "id": "crack",
+      "text": "Then a crack in the ice, quiet for 35 years, starts to grow. So you unhook all eight modules, and tow them 23 kilometres to safety.",
+      "say": "Then a crack in the ice, quiet for thirty-five years, starts to grow. So you unhook all eight modules, and tow them twenty-three kilometres to safety."
+    },
+    {
+      "id": "reveal",
+      "text": "Congratulations! You've built Halley VI, the British research station that walks away from danger. And that crack? In 2023, it broke off an iceberg almost the size of Greater London.",
+      "say": "Congratulations! You've built Halley Six, the British research station that walks away from danger. And that crack? In twenty twenty-three, it broke off an iceberg almost the size of Greater London."
+    },
+    {
+      "id": "outro",
+      "text": "What should Capy build next? Tell me in the comments.",
+      "say": "What should Cappy build next? Tell me in the comments."
+    }
+  ]
+}

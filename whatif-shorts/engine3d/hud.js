@@ -76,7 +76,8 @@ export function richText(text, x, y, { size = 92, maxW = 840, lh = 1.08, color =
 }
 
 // ---------------------------------------------------------------- 1. title question
-export function titleCard(t, { text, t0 = 0, t1 = 4.2, y = 400, size = 96, maxW = 860 }) {
+// series: optional small label above the title, e.g. 'CAPY BUILDS · #1' (yellow chip)
+export function titleCard(t, { text, t0 = 0, t1 = 4.2, y = 400, size = 96, maxW = 860, series = '' }) {
   const a = vis(t, t0, t1, 0.3, 0.4);
   if (a <= 0) return;
   ctx.save();
@@ -84,6 +85,7 @@ export function titleCard(t, { text, t0 = 0, t1 = 4.2, y = 400, size = 96, maxW 
   shadow(true, 22, 5, 0.6);
   richText(text, W / 2, y + (1 - a) * 24, { size, maxW });
   ctx.restore();
+  if (series) chip(t, { text: series, t0, t1, y: y - size * 1.05, size: 32, fill: ACCENT, ink: INK });
 }
 
 // ---------------------------------------------------------------- tabular text (fixed-width digit cells)
@@ -170,7 +172,9 @@ export function chip(t, { text, t0, t1 = Infinity, x = W / 2, y = 1010, size = 3
 
 // ---------------------------------------------------------------- 4. end card
 // question: rich text (*accent*), ask: the one action (uppercase), sub: small line (e.g. "Sources in caption")
-export function endCard(t, { t0, question, ask, sub = '', y = 720 }) {
+// follow: draw an animated follow button under the ask (TikTok-style red "+" that is tapped and turns into a tick)
+export function endCard(t, { t0, question, ask, sub = '', y = 720, follow = false, followText = 'Follow for more what ifs' }) {
+  if (follow && t >= t0) return endCardFollow(t, { t0, question, ask, sub, y, followText });
   if (t < t0) return;
   const a = ease.out(prog(t, t0, t0 + 0.45));
   ctx.save();
@@ -186,6 +190,66 @@ export function endCard(t, { t0, question, ask, sub = '', y = 720 }) {
   if (sub) { ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = `500 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(sub, W / 2, ly + 130 + lines.length * 62); }
   ctx.restore();
 }
+function endCardFollow(t, { t0, question, ask, sub, y, followText }) {
+  const a = ease.out(prog(t, t0, t0 + 0.45));
+  ctx.save();
+  ctx.fillStyle = `rgba(8,9,12,${0.97 * a})`; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = ease.out(prog(t, t0 + 0.2, t0 + 0.6));
+  const hq = richText(question, W / 2, y, { size: 84, maxW: 820 });
+  let ly = y + hq + 10;
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(W / 2 - 60, ly, 120, 3);
+  ctx.globalAlpha = ease.out(prog(t, t0 + 0.5, t0 + 0.9));
+  ctx.fillStyle = ACCENT; ctx.textBaseline = 'alphabetic';
+  const lines = wrap(ask.toUpperCase(), `800 46px ${FONT}`, 820, 2);
+  lines.forEach((ln, i) => spaced(ln, W / 2, ly + 100 + i * 62, `800 46px ${FONT}`, 2));
+  ly += 100 + lines.length * 62;
+  // follow line + button: appears at +1.0 s, tapped at +1.9 s (squash), tick from +2.05 s
+  const fa = ease.out(prog(t, t0 + 1.0, t0 + 1.35));
+  ctx.globalAlpha = fa;
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  spaced(followText.toUpperCase(), W / 2, ly + 60, `700 32px ${FONT}`, 3);
+  const bx = W / 2, by = ly + 150, tap = t0 + 1.9, done = t >= tap + 0.15;
+  const k = ease.back(prog(t, t0 + 1.0, t0 + 1.35)) * (t > tap && t < tap + 0.3 ? 1 - 0.18 * Math.sin(Math.PI * (t - tap) / 0.3) : 1);
+  ctx.save(); ctx.translate(bx, by); ctx.scale(k, k);
+  shadow(true, 18, 4, 0.4);
+  ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fillStyle = done ? '#ffffff' : '#fe2c55'; ctx.fill();
+  shadow(false);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 9;
+  if (!done) { ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-18, 0); ctx.lineTo(18, 0); ctx.moveTo(0, -18); ctx.lineTo(0, 18); ctx.stroke(); }
+  else {
+    const p = ease.out(prog(t, tap + 0.15, tap + 0.4));
+    ctx.strokeStyle = '#fe2c55'; ctx.beginPath(); ctx.moveTo(-19, 1);
+    const pts = [[-19, 1], [-6, 14], [20, -13]], L1 = Math.hypot(13, 13), L2 = Math.hypot(26, 27), d = p * (L1 + L2);
+    if (d <= L1) ctx.lineTo(-19 + 13 * d / L1, 1 + 13 * d / L1);
+    else { ctx.lineTo(-6, 14); const q = (d - L1) / L2; ctx.lineTo(-6 + 26 * q, 14 - 27 * q); }
+    ctx.stroke();
+  }
+  ctx.restore();
+  if (sub) { ctx.globalAlpha = fa; ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = `500 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(sub, W / 2, by + 120); }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- 5. reveal stamp (rubber stamp slams onto the frame)
+export function stamp(t, { text, t0, t1 = Infinity, x = W / 2, y = 620, size = 88, rot = -0.12, color = '#e8392f', sub = '' }) {
+  if (t < t0 || t > t1) return;
+  const p = prog(t, t0, t0 + 0.22), k = lerp(2.2, 1, ease.inOut(p)) * (p >= 1 ? 1 + 0.04 * Math.exp(-(t - t0 - 0.22) * 12) : 1);
+  const a = Math.min(ease.out(prog(t, t0, t0 + 0.12)), vis(t, t0, t1, 0.01, 0.3) || 1);
+  ctx.save();
+  ctx.globalAlpha = a * 0.95; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  ctx.font = `900 ${size}px ${FONT}`; ctx.letterSpacing = '4px';
+  const tw = ctx.measureText(text).width, maxW = 860;
+  if (tw > maxW) { size = Math.floor(size * maxW / tw); ctx.font = `900 ${size}px ${FONT}`; }
+  const w = ctx.measureText(text).width + size * 0.9, h = size * 1.45 + (sub ? size * 0.55 : 0);
+  ctx.lineWidth = size * 0.09; ctx.strokeStyle = color;
+  rr(-w / 2, -h / 2, w, h, size * 0.18); ctx.stroke();
+  rr(-w / 2 + size * 0.14, -h / 2 + size * 0.14, w - size * 0.28, h - size * 0.28, size * 0.1); ctx.lineWidth = size * 0.03; ctx.stroke();
+  ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 2, sub ? -size * 0.22 : 2);
+  if (sub) { ctx.font = `800 ${Math.round(size * 0.34)}px ${FONT}`; ctx.letterSpacing = '3px'; ctx.fillText(sub, 2, size * 0.5); }
+  ctx.letterSpacing = '0px';
+  ctx.restore();
+}
+
 function wrap(text, font, maxW, spacing = 0) {
   ctx.font = font; ctx.letterSpacing = `${spacing}px`;
   const out = []; let cur = '';

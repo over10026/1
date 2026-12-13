@@ -217,7 +217,7 @@ function scrim(a) {
   ctx.fillStyle = gr; ctx.fillRect(0, 220, W, 700);
 }
 function hud(t) {
-  titleCard(t, { text: SCRIPT.titleCard, t0: 0, t1: wt('hook', 'not') + 0.4, y: 330, size: 88 });
+  titleCard(t, { text: SCRIPT.titleCard, t0: 0, t1: wt('hook', 'not') + 0.4, y: 330, size: 88, series: 'FOR N SECONDS · #3' });
   countdown(t);
   const ca = vis(t, T_DARK + 0.1, T_SEE + 1.3);
   scrim(ca);
@@ -234,7 +234,7 @@ function hud(t) {
   chip(t, { text: 'SIGHT IS BACK', t0: T_SEE + 1.0, t1: wt('back', 'For') - 0.1, y: TOP_CHIP, fill: '#3ecf8e', ink: '#0d2a1d' });
   readouts(t, [{ label: 'BLIND EVERY DAY', value: '43 million', unit: 'people' }], { t0: wt('twist', '43') - 0.1, t1: BEAT.outro.start, y: 560, size: 80 });
   flash(t, T_SEE, 0.45, '255,255,255', 0.8);
-  endCard(t, { t0: BEAT.outro.start, ...SCRIPT.endCard });
+  endCard(t, { t0: BEAT.outro.start, ...SCRIPT.endCard, follow: true });
 }
 
 // ---------------------------------------------------------------- sound

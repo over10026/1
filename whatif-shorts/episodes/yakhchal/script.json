@@ -1,0 +1,62 @@
+{
+  "title": "What if you needed ice in the desert, with no electricity?",
+  "titleCard": "What if you needed *ice* in the desert, with no electricity?",
+  "series": "CAPY BUILDS · #1",
+  "endCard": {
+    "question": "What should *Capy* build next?",
+    "ask": "Comment a place",
+    "sub": "Sources in the caption"
+  },
+  "end_pad": 3.0,
+  "voice": {
+    "scratch_voice": "bm_fable",
+    "scratch_speed": 1.05,
+    "scratch_lang": "en-gb",
+    "beat_gap": 0.3,
+    "sentence_pause": 0.2,
+    "clause_pause": 0.07
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "text": "If you need ice in the desert, with no electricity, you'll have to make it yourself. But it's 40 degrees out here.",
+      "say": "If you need ice in the desert, with no electricity, you'll have to make it yourself. But it's forty degrees out here."
+    },
+    {
+      "id": "pool",
+      "text": "So you wait for winter, and flood a shallow pool at night. The clear, dry desert sky pulls the heat out of the water, until it freezes."
+    },
+    {
+      "id": "shade",
+      "text": "But by noon, the sun melts it again. So you build a tall wall on the sunny side, and the pool sits in its shadow all day."
+    },
+    {
+      "id": "pit",
+      "text": "Before sunrise, you break the ice into blocks. But you need it in summer. So you dig a deep pit, and stack the blocks with straw in between."
+    },
+    {
+      "id": "dome",
+      "text": "But the desert sun bakes everything. So you cover the pit with a giant dome, up to 18 metres tall, with walls 2 metres thick at the base.",
+      "say": "But the desert sun bakes everything. So you cover the pit with a giant dome, up to eighteen metres tall, with walls two metres thick at the base."
+    },
+    {
+      "id": "mortar",
+      "text": "But ordinary mud lets the heat creep through. So you use sarooj, a mortar of sand, clay, lime, ash, goat hair… and egg whites.",
+      "say": "But ordinary mud lets the heat creep through. So you use sarooj, a mortar of sand, clay, lime, ash, goat hair… and egg whites."
+    },
+    {
+      "id": "air",
+      "text": "And the dome shape helps too: the hottest air rises to the top, while the cold air sinks and stays with the ice."
+    },
+    {
+      "id": "reveal",
+      "text": "Now it's 40 degrees outside, and you still have ice. Congratulations! You've built a yakhchal. Persians built these about 2,400 years ago.",
+      "say": "Now it's forty degrees outside, and you still have ice. Congratulations! You've built a yak-chaal. Persians built these about two thousand four hundred years ago."
+    },
+    {
+      "id": "outro",
+      "text": "What should Capy build next? Tell me in the comments.",
+      "say": "What should Cappy build next? Tell me in the comments."
+    }
+  ]
+}

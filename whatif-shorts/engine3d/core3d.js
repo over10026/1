@@ -115,17 +115,32 @@ export function drawCaptions(t, y = 1335) {
   if (EP.captionsOff && EP.captionsOff(t)) return;
   const txt = c.words.map(w => w.w.replace(/…$/, '...')).join(' ');
   if (line) return drawLine(txt, t, c, y);
-  let size = 66;
+  let size = EP.captionSize || 66;
   ctx.font = `800 ${size}px ${FONT}`;
   const w = ctx.measureText(txt).width;
   if (w > 860) { size *= 860 / w; ctx.font = `800 ${size}px ${FONT}`; }
   const pop = lerp(0.85, 1, ease.out(prog(t, c.s, c.s + 0.1)));
   ctx.save();
   ctx.translate(W / 2, y); ctx.scale(pop, pop);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillText(txt, 3, 6);
-  ctx.strokeStyle = '#141414'; ctx.lineWidth = size * 0.2; ctx.strokeText(txt, 0, 0);
-  ctx.fillStyle = '#fff'; ctx.fillText(txt, 0, 0);
+  ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  if (EP.captionHi) {            // karaoke: draw word by word, the word being spoken in yellow
+    const sp = ctx.measureText(' ').width, ws = c.words.map(x => ({ x, s: x.w.replace(/…$/, '...'), w: ctx.measureText(x.w.replace(/…$/, '...')).width }));
+    let cx = -(ws.reduce((a, q) => a + q.w, 0) + sp * (ws.length - 1)) / 2;
+    ctx.textAlign = 'left';
+    let cur = -1; ws.forEach((q, i) => { if (t >= q.x.s - 0.03) cur = i; });
+    for (const [i, q] of ws.entries()) {
+      const on = i === cur;
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillText(q.s, cx + 3, 6);
+      ctx.strokeStyle = '#141414'; ctx.lineWidth = size * 0.2; ctx.strokeText(q.s, cx, 0);
+      ctx.fillStyle = on ? (EP.captionHi === true ? '#FFD34D' : EP.captionHi) : '#fff'; ctx.fillText(q.s, cx, 0);
+      cx += q.w + sp;
+    }
+  } else {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillText(txt, 3, 6);
+    ctx.strokeStyle = '#141414'; ctx.lineWidth = size * 0.2; ctx.strokeText(txt, 0, 0);
+    ctx.fillStyle = '#fff'; ctx.fillText(txt, 0, 0);
+  }
   ctx.restore();
 }
 
