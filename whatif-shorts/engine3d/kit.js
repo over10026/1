@@ -293,8 +293,9 @@ export function makeStream(points /* Vector3[] */, n = 400, { size = 0.5, width 
 }
 
 // ---------------------------------------------------------------- mascot: low-poly capybara (faces +x, feet at y=0, ~1.9 tall)
-// update(t, { mood: 'calm'|'alarmed'|'happy', float: 0..1, blink: true })
-export function capybara({ scale = 1, fur = '#a8754a', seed = 1 } = {}) {
+// update(t, { mood: 'calm'|'alarmed'|'happy', float: 0..1, blink: true, lookUp, walk: 0..1 (trot in place) })
+// hat: true (yellow hard hat) or a colour
+export function capybara({ scale = 1, fur = '#a8754a', seed = 1, hat = false } = {}) {
   const g = new THREE.Group(), rig = new THREE.Group();
   g.add(rig);
   const F = mat(fur, { flatShading: true }), D = mat('#7a5233', { flatShading: true }), K = mat('#1a1411', { roughness: 0.35 }),
@@ -320,6 +321,13 @@ export function capybara({ scale = 1, fur = '#a8754a', seed = 1 } = {}) {
     rig.add(p); return p;
   });
   rig.add(body, head);
+  if (hat) {
+    const HM = mat(hat === true ? '#ffc21a' : hat, { roughness: 0.45, flatShading: true }), hh = new THREE.Group();
+    hh.add(mesh(new THREE.SphereGeometry(0.44, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), HM, { scale: [1.12, 0.78, 1] }));
+    hh.add(mesh(new THREE.CylinderGeometry(0.56, 0.58, 0.05, 14), HM, { pos: [0.08, 0.01, 0], scale: [1.15, 1, 1] }));
+    hh.add(mesh(new THREE.BoxGeometry(0.62, 0.07, 0.08), HM, { pos: [0, 0.32, 0] }));
+    hh.position.set(0.16, 0.36, 0); hh.rotation.z = -0.12; head.add(hh);
+  }
   g.scale.setScalar(scale);
   return {
     group: g,
@@ -339,9 +347,10 @@ export function capybara({ scale = 1, fur = '#a8754a', seed = 1 } = {}) {
       eyes.forEach(e => { const s = alarmed ? 1.35 : 1; e.eg.scale.set(s, s, s); });
       ears.forEach((e, i) => { e.rotation.x = (i ? -1 : 1) * (alarmed ? 0.5 : 0.15); e.position.y = alarmed ? 0.52 : 0.46; });
       // floating: legs splay, slow tumble
-      legs.forEach((p, i) => { p.rotation.z = fl * (i < 2 ? 0.6 : -0.6) * (1 + 0.15 * Math.sin(t * 3 + i)); p.rotation.x = fl * (i % 2 ? 0.3 : -0.3); });
-      rig.rotation.z = fl * 0.25 * Math.sin(t * 0.8);
-      rig.position.y = alarmed && !fl ? Math.abs(Math.sin(t * 9)) * 0.08 : 0;
+      const wk = st.walk || 0, gait = t * 9 + seed;
+      legs.forEach((p, i) => { p.rotation.z = fl * (i < 2 ? 0.6 : -0.6) * (1 + 0.15 * Math.sin(t * 3 + i)) + wk * 0.55 * Math.sin(gait + (i === 0 || i === 3 ? 0 : Math.PI)); p.rotation.x = fl * (i % 2 ? 0.3 : -0.3); });
+      rig.rotation.z = fl * 0.25 * Math.sin(t * 0.8) + wk * 0.04 * Math.sin(gait * 2);
+      rig.position.y = (alarmed && !fl ? Math.abs(Math.sin(t * 9)) * 0.08 : 0) + wk * 0.07 * Math.abs(Math.sin(gait));
     },
   };
 }
